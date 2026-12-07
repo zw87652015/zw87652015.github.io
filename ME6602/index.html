@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>第 (ii) 问：n 和 m 的归一化概率分布</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, { delimiters: [ { left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false } ], throwOnError: false })"></script>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+    main { max-width: 1080px; margin: 0 auto; padding: 24px 24px 80px; }
+    h1 { font-size: 1.6em; }
+    h2 { font-size: 1.25em; margin-top: 2.2em; }
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 32px;
+      align-items: start;
+    }
+    .row > figure { margin: 0.6em 0 0; position: sticky; top: 16px; }
+    @media (max-width: 860px) {
+      .row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .row > figure { position: static; }
+    }
+    figure canvas { display: block; width: 100%; }
+    figcaption { font-size: 0.88em; line-height: 1.6; margin-top: 0.4em; opacity: 0.8; }
+    .katex-display { margin: 0.7em 0; overflow-x: auto; overflow-y: hidden; }
+
+    .qa-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.3em; height: 1.3em; margin: 0 0.25em; padding: 0;
+      border: 1.5px solid #2563eb; border-radius: 50%;
+      background: transparent; color: #2563eb;
+      font: 700 0.78em/1 sans-serif; cursor: pointer; vertical-align: 0.12em;
+    }
+    .qa-btn:hover, .qa-btn[aria-expanded="true"] { background: #2563eb; color: #fff; }
+    .qa-demo { cursor: default; }
+    .qa-demo:hover { background: transparent; color: #2563eb; }
+    @media (prefers-color-scheme: dark) {
+      .qa-btn, .qa-demo:hover { border-color: #60a5fa; color: #60a5fa; }
+      .qa-btn:hover, .qa-btn[aria-expanded="true"] { background: #60a5fa; color: #111; }
+    }
+    .qa-box {
+      position: absolute; z-index: 20; box-sizing: border-box;
+      width: min(460px, calc(100vw - 16px));
+      padding: 10px 14px 12px;
+      background: Canvas; color: CanvasText;
+      border: 1px solid rgba(128, 128, 128, 0.5); border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      font-size: 0.94em; line-height: 1.7;
+    }
+    .qa-box[hidden] { display: none; }
+    .qa-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; font-weight: 700; }
+    .qa-close {
+      flex: none; border: 0; background: transparent; color: inherit;
+      font-size: 1.35em; line-height: 1; padding: 0 2px; cursor: pointer; opacity: 0.7;
+    }
+    .qa-close:hover { opacity: 1; }
+    .qa-box p { margin: 0.5em 0 0; }
+  </style>
+</head>
+<body>
+<main>
+  <p><b>Question 1.</b> If $a$ and $b$ are random numbers uniformly distributed in $(0, 1)$ and $c = a^2 + b^2$. Answer the following questions:</p>
+  <p>(i) What is the normalized probability distribution function $P(c)$ of random number $c$?</p>
+  <p>(ii) What are the normalized probability distribution functions $P(n)$ and $P(m)$ for random numbers $n = a\sqrt{-2\frac{\ln c}{c}}$ and $m = b\sqrt{-2\frac{\ln c}{c}}$, respectively?</p>
+
+  <h1>第 (ii) 问：$n$ 和 $m$ 的归一化概率分布</h1>
+  <p>本页只讲第 (ii) 问。正文中的 <button type="button" class="qa-btn qa-demo" tabindex="-1" aria-hidden="true">?</button> 图标可以点开，里面是对该处的补充解释。</p>
+  <p>按这类题的常规假设，$a$ 与 $b$ 相互独立，所以点 $(a, b)$ 在单位正方形 $(0,1)^2$ 上均匀分布，联合概率密度 $p(a, b) = 1$。<button type="button" class="qa-btn" data-qa="qa-notation" aria-expanded="false" aria-label="疑问：为什么有这么多个 P？">?</button></p>
+  <div class="qa-box" id="qa-notation" role="dialog" aria-label="为什么有这么多个 P？" hidden>
+    <div class="qa-head"><span>为什么有这么多个 $P$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+    <p>下文的 $P(\,\cdot\,)$ 或 $p(\,\cdot\,)$ 都表示“括号里那个随机变量的概率密度”。$P(m)$、$P(n)$、$P(n, m)$、$p(a, b)$ 是不同的函数，只是共用了同一个字母，看括号里写的是谁就知道说的是哪一个。</p>
+  </div>
+
+  <h2>1. 什么叫 $m$ 的概率分布函数</h2>
+  <div class="row">
+    <div>
+      <p>如果 $a$ 和 $b$ 是固定的数，比如 $a = 0.4,\ b = 0.3$，算出来的 $m$ 也是一个固定的值，谈不上概率。但这里 $a$ 和 $b$ 是随机抽出来的。可以把 $m$ 的公式想成一台加工机器：每次随机抓一对 $(a, b)$ 放进去，机器按公式算出一个 $m$。重复抽一万次，就得到一万个不同的 $m$。所以 $m$ 本身也是一个随机变量。</p>
+      <p>输入的 $a, b$ 是均匀抽取的，但经过开方和对数的加工后，$m$ 不再均匀：$0$ 附近的值出现得多，$3$ 以上几乎不出现。$P(m)$ 描述的就是 $m$ 落在各个数值附近的密集程度：<button type="button" class="qa-btn" data-qa="qa-pdm" aria-expanded="false" aria-label="疑问：P(m) 不就是概率吗？为什么还要乘以 dm？">?</button></p>
+      <div class="qa-box" id="qa-pdm" role="dialog" aria-label="P(m) 不就是概率吗？" hidden>
+        <div class="qa-head"><span>$P(m)$ 不就是概率吗？为什么还要乘以 $dm$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>$P(m)$ 本身不是概率，而是概率密度，意思是“单位长度上的概率”。$m$ 可以取连续的任意实数，恰好取到某一个精确值（比如 $m = 1$ 一点不差）的概率是 $0$，所以只能问“$m$ 落在某个区间里的概率”。区间很窄时，这个概率与区间宽度成正比，比例系数就是 $P(m)$，所以要用密度乘以宽度 $dm$ 才得到概率。</p>
+        <p>这和质量密度是一个道理：细杆的线密度 $\rho(x)$ 不是质量，$\rho(x)\,dx$ 才是那一小段的质量。一般区间的概率是曲线下的面积：</p>
+        $$\Pr(m_1 \le m \le m_2) = \int_{m_1}^{m_2} P(m)\,dm.$$
+        <p>举个数：本题答案在 $m = 1$ 处 $P(1) \approx 0.484$，所以 $m$ 落在 $[1.00,\ 1.01]$ 内的概率约为 $0.484 \times 0.01 \approx 0.0048$。也因为它不是概率，$P(m)$ 的值可以大于 $1$，只要曲线下的总面积等于 $1$ 就行。</p>
+      </div>
+      $$\Pr\big(m \text{ 落在 } [m,\ m + dm] \text{ 内}\big) = P(m)\,dm$$
+      <p>把一万个 $m$ 值画成直方图，再把柱顶连成光滑曲线，这条曲线就是 $P(m)$。<button type="button" class="qa-btn" data-qa="qa-term" aria-expanded="false" aria-label="疑问：密度为什么叫“分布函数”？">?</button></p>
+      <div class="qa-box" id="qa-term" role="dialog" aria-label="密度为什么叫分布函数？" hidden>
+        <div class="qa-head"><span>密度为什么叫“分布函数”？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>数学里“分布函数”常指累积分布 $F(m) = \Pr(M \le m)$，而 $P(m)$ 叫概率密度函数。物理类试卷习惯把 $P(m)$ 也叫 probability distribution function。题目说 normalized 也说明它指的是密度，因为只有密度才需要归一化。</p>
+        <p>直方图要变成密度，每根柱子的高度应取“落进这根柱子的样本比例 ÷ 柱宽”。</p>
+      </div>
+    </div>
+    <figure>
+      <canvas id="fig-hist" height="260" aria-label="m 的直方图与 P(m) 曲线"></canvas>
+      <figcaption>2 万对随机 $(a, b)$ 算出的 $m$ 的直方图（柱高已除以样本数和柱宽），曲线是本题最终要求出的 $P(m)$。</figcaption>
+    </figure>
+  </div>
+
+  <h2>2. 什么叫归一化</h2>
+  <div class="row">
+    <div>
+      <p>归一化就是让所有可能情况的概率加起来恰好等于 $1$，也就是曲线 $P(m)$ 下方的总面积为 $1$：</p>
+      $$\int_{-\infty}^{+\infty} P(m)\,dm = 1$$
+      <p>它有两个作用。第一，确定曲线前面的常数。若推出 $P(m) \propto e^{-m^2/2}$，这只给出了形状；因为</p>
+      $$\int_0^{\infty} e^{-m^2/2}\,dm = \sqrt{\frac{\pi}{2}} \approx 1.253 \ne 1,$$
+      <p>还要再乘以 $\sqrt{2/\pi}$ 才能当概率用。</p>
+      <p>第二，这道题有一部分点被舍弃了。根号里是 $-2\ln c / c$，当 $c &gt; 1$ 时 $\ln c &gt; 0$，根号内为负，$m$ 不是实数。只有落在四分之一单位圆内（$c &lt; 1$）的点能算出 $m$，这部分面积是 $\pi/4 \approx 78.5\%$；其余约 $21.5\%$ 的点只能丢掉（$c = 1$ 的概率为零，一并丢掉）。如果不补回来，总面积只有 $\pi/4$。所以“归一化”在这里的意思是：只在能算出实数的有效样本里求分布，并把概率按比例放大，即除以 $\pi/4$。</p>
+    </div>
+    <figure>
+      <canvas id="fig-accept" height="300" aria-label="单位正方形内被保留和被舍弃的点"></canvas>
+      <figcaption>绿色点 $c &lt; 1$，能算出实数 $n, m$；红色点 $c \ge 1$，根号内为负，被舍弃。</figcaption>
+    </figure>
+  </div>
+
+  <h2>3. $n$ 和 $m$ 在几何上做了什么</h2>
+  <div class="row">
+    <div>
+      <p>题目的公式把每一对 $(a, b)$ 算成一对 $(n, m)$。把 $(a, b)$ 看成原平面上的输入点，把 $(n, m)$ 看成新平面上的输出点，这个从输入点到输出点的对应关系就叫变换。<button type="button" class="qa-btn" data-qa="qa-planes" aria-expanded="false" aria-label="疑问：原平面、新平面、新点 (n, m) 都是什么？">?</button></p>
+      <div class="qa-box" id="qa-planes" role="dialog" aria-label="原平面、新平面、新点是什么？" hidden>
+        <div class="qa-head"><span>“原平面”“新平面”“新点 $(n, m)$”都是什么？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>$n$ 和 $m$ 总是由同一对 $(a, b)$ 同时算出来的，所以可以把 $(n, m)$ 也看成一个点，画在另一张平面图上。这样每抽一次随机数，就同时得到两个点：</p>
+        <p>· 原平面里的输入点 $(a, b)$，横轴是 $a$，纵轴是 $b$；</p>
+        <p>· 新平面里的输出点 $(n, m)$，横轴是 $n$，纵轴是 $m$。</p>
+        <p>“新点 $(n, m)$”指的就是这个输出点。“变换”就是题目给的公式本身，不是另外引入的东西。于是整道题可以换一种说法：输入点在原平面的四分之一圆内均匀分布，问输出点在新平面里怎样分布。</p>
+      </div>
+      <p>用 $r$ 表示输入点到原点的距离，$\theta$ 表示它的方向角：<button type="button" class="qa-btn" data-qa="qa-polar" aria-expanded="false" aria-label="疑问：极坐标是又一个平面吗？">?</button></p>
+      <div class="qa-box" id="qa-polar" role="dialog" aria-label="极坐标是又一个平面吗？" hidden>
+        <div class="qa-head"><span>$(r, \theta)$ 是又一个平面吗？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>不是。描述平面上一个点的位置有两种方式：直角坐标（横坐标、纵坐标），或者极坐标（到原点的距离、方向角）。极坐标只是同一张图换一种描述方式。所以一共只有两个平面、四组坐标：</p>
+        <p>· 原平面：直角坐标 $(a, b)$，极坐标 $(r, \theta)$，$a = r\cos\theta,\ b = r\sin\theta$；</p>
+        <p>· 新平面：直角坐标 $(n, m)$，极坐标 $(R, \varphi)$，$n = R\cos\varphi,\ m = R\sin\varphi$。</p>
+        <p>下面会看到 $\varphi = \theta$，所以新平面也直接用 $\theta$。</p>
+      </div>
+      $$a = r\cos\theta, \qquad b = r\sin\theta, \qquad r^2 = a^2 + b^2 = c.$$
+      <p>把 $c = r^2$ 代入题目的公式：</p>
+      $$n = a\sqrt{-2\,\frac{\ln r^2}{r^2}} = \frac{a}{r}\sqrt{-4\ln r} = \sqrt{-4\ln r}\,\cos\theta$$
+      $$m = b\sqrt{-2\,\frac{\ln r^2}{r^2}} = \frac{b}{r}\sqrt{-4\ln r} = \sqrt{-4\ln r}\,\sin\theta$$
+      <p>这说明变换只做了一件事：方向 $\theta$ 不变，只把到原点的距离从 $r$ 换成<button type="button" class="qa-btn" data-qa="qa-R" aria-expanded="false" aria-label="疑问：R 是从哪里冒出来的？">?</button></p>
+      <div class="qa-box" id="qa-R" role="dialog" aria-label="R 是从哪里冒出来的？" hidden>
+        <div class="qa-head"><span>$R = \sqrt{-2\ln c}$ 是从哪里冒出来的？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>它不是额外做的变换，只是给输出点到原点的距离起了个名字，然后把它算出来。先看方向：</p>
+        $$\frac{m}{n} = \frac{b}{a}, \qquad n, m, a, b &gt; 0 \quad\Longrightarrow\quad \text{输出点与输入点方向相同}.$$
+        <p>再看距离：</p>
+        $$R^2 = n^2 + m^2 = (a^2 + b^2)\cdot\left(-2\,\frac{\ln c}{c}\right) = -2\ln c.$$
+        <p>用直角坐标看，题目的公式把 $a, b$ 搅在一起；用极坐标看，它只改距离、不改方向。这就是后面改用极坐标计算的原因：只需要处理“距离”一个量。</p>
+      </div>
+      $$R = \sqrt{-4\ln r} = \sqrt{-2\ln c}.$$
+      <p>$r \to 0$ 时 $R \to +\infty$；$r = 1$ 时 $R = 0$；$r &gt; 1$ 时根号内为负，没有实数解。越靠近原点的输入点，输出点被推得越远；靠近单位圆边上的输入点，输出点被拉到原点附近。输出点的极坐标就是 $(R, \theta)$，所以 $R^2 = n^2 + m^2$。输入点与输出点一一对应。<button type="button" class="qa-btn" data-qa="qa-bij" aria-expanded="false" aria-label="疑问：为什么一一对应？">?</button></p>
+      <div class="qa-box" id="qa-bij" role="dialog" aria-label="为什么一一对应？" hidden>
+        <div class="qa-head"><span>为什么输入点与输出点一一对应？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>方向不变；距离方面，$r$ 越大 $R$ 越小，一个 $r$ 只对应一个 $R$，反过来 $r = e^{-R^2/4}$ 也只有一个。所以一个输入点只对应一个输出点，一个输出点也只来自一个输入点。第 5 步说“两块的概率相等”就依赖这一点。</p>
+      </div>
+      <p>这就是 Marsaglia 极坐标法。它和 Box–Muller 变换 $x = \sqrt{-2\ln u_1}\cos(2\pi u_2)$ 本质相同，只是用 $a/r$、$b/r$ 代替了 $\cos\theta$、$\sin\theta$，所以不用计算三角函数。标准做法取 $a, b \in (-1, 1)$，得到全正态分布；本题 $a, b \in (0, 1)$，$n, m$ 恒为正，得到的是半正态分布。</p>
+    </div>
+    <figure>
+      <canvas id="fig-map" height="520" aria-label="同一方向上三个输入点与对应输出点"></canvas>
+      <figcaption>上：原平面中同一方向上的三个输入点，到原点的距离为 $r$。下：新平面中对应的三个输出点，方向相同，距离变为 $R = \sqrt{-4\ln r}$。$r$ 越小，$R$ 越大。</figcaption>
+    </figure>
+  </div>
+
+  <h2>4. 为什么不直接求 $P(m)$</h2>
+  <div class="row">
+    <div>
+      <p>如果只有一个随机变量，比如 $y = 2x$，可以直接写 $P(y)\,dy = P(x)\,dx$。但 $m$ 由两个随机数 $a, b$ 决定。在原平面上，所有让 $m$ 落在 $[m, m + dm]$ 内的输入点组成一条弯曲的带子，直接求它的面积很麻烦。</p>
+      <p>题目同时给了 $m$ 的搭档 $n$，这提供了一条更好走的路：</p>
+      <p>1. 先求输出点 $(n, m)$ 落在小方格 $[n, n + dn] \times [m, m + dm]$ 内的概率 $P(n, m)\,dn\,dm$；<button type="button" class="qa-btn" data-qa="qa-2d" aria-expanded="false" aria-label="疑问：二维密度 P(n, m) 是什么意思？">?</button></p>
+      <div class="qa-box" id="qa-2d" role="dialog" aria-label="二维密度是什么意思？" hidden>
+        <div class="qa-head"><span>二维密度 $P(n, m)$ 是什么意思？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>和一维完全类似：$P(n, m)$ 是新平面上“单位面积上的概率”。输出点落在一个面积为 $dA$ 的小块里的概率等于 $P(n, m)\,dA$。小块取成小方格 $[n, n + dn] \times [m, m + dm]$ 时，$dA = dn\,dm$。</p>
+      </div>
+      <p>2. 再把所有可能的 $n$ 积分掉，就得到只管 $m$、不管 $n$ 的概率 $P(m)\,dm$。</p>
+      <p>下面分三步完成。</p>
+    </div>
+    <figure>
+      <canvas id="fig-band" height="300" aria-label="(a,b) 平面中使 0.8 ≤ m < 0.9 的区域"></canvas>
+      <figcaption>原平面中满足 $0.8 \le m &lt; 0.9$ 的输入点。它是一条弯曲的带子，面积不好直接算。</figcaption>
+    </figure>
+  </div>
+
+  <h2>5. 第 1 步：原平面上一小块的概率</h2>
+  <div class="row">
+    <div>
+      <p>依据是概率守恒：新平面里一小块的概率，等于原平面里与它对应的那一小块的概率。<button type="button" class="qa-btn" data-qa="qa-conserve" aria-expanded="false" aria-label="疑问：为什么两块的概率相等？第 1、2 步在做什么？">?</button></p>
+      <div class="qa-box" id="qa-conserve" role="dialog" aria-label="为什么两块的概率相等？" hidden>
+        <div class="qa-head"><span>为什么两块的概率相等？第 1、2 步在做什么？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>输入点与输出点一一对应，所以新平面里的每个小块，在原平面里都有唯一一块与之对应。输出点落进新小块，当且仅当输入点落进对应的原小块，所以两块的概率相等。</p>
+        <p>目标是求新小块的概率。原小块的概率好算，因为输入点是均匀分布的。所以第 1 步先算原小块的概率，第 2 步再把结果改用新平面的坐标来写。</p>
+      </div>
+      <p>在原平面上，有效区域是四分之一单位圆，面积 $\pi/4$。归一化后的概率密度是<button type="button" class="qa-btn" data-qa="qa-4pi" aria-expanded="false" aria-label="疑问：为什么是 4/π？">?</button></p>
+      <div class="qa-box" id="qa-4pi" role="dialog" aria-label="为什么是 4/π？" hidden>
+        <div class="qa-head"><span>为什么是 $4/\pi$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>保留下来的输入点在四分之一圆内均匀分布，所以密度是一个常数。常数乘以面积 $\pi/4$ 必须等于总概率 $1$，所以这个常数是 $1/(\pi/4) = 4/\pi$。</p>
+      </div>
+      $$p(a, b \mid c &lt; 1) = \frac{1}{\pi/4} = \frac{4}{\pi}, \qquad a, b &gt; 0,\ a^2 + b^2 &lt; 1.$$
+      <p>用极坐标描述，取一小块扇环<button type="button" class="qa-btn" data-qa="qa-sector" aria-expanded="false" aria-label="疑问：为什么取扇环，不取小方格？">?</button>，它的面积是 $r\,dr\,d\theta$<button type="button" class="qa-btn" data-qa="qa-area" aria-expanded="false" aria-label="疑问：扇环面积为什么是 r dr dθ？">?</button>，所以它装的概率是</p>
+      <div class="qa-box" id="qa-sector" role="dialog" aria-label="为什么取扇环？" hidden>
+        <div class="qa-head"><span>为什么取扇环，不取小方格？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>变换只改距离、不改方向。所以“距离在 $[r, r + dr]$、方向在 $[\theta, \theta + d\theta]$”的扇环，正好对应新平面里“距离在 $[R, R + dR]$、方向在同一个 $[\theta, \theta + d\theta]$”的扇环，两边都容易算面积。如果取小方格，它在新平面里的像是弯曲的形状，不好算。</p>
+      </div>
+      <div class="qa-box" id="qa-area" role="dialog" aria-label="扇环面积为什么是 r dr dθ？" hidden>
+        <div class="qa-head"><span>扇环面积为什么是 $r\,dr\,d\theta$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>很薄的扇环可以近似看成小矩形：径向的边长是厚度 $dr$，沿圆弧方向的边长是弧长 $r\,d\theta$（半径乘以角度）。两者相乘就是面积。</p>
+      </div>
+      $$\frac{4}{\pi}\, r\,dr\,d\theta = \big(2r\,dr\big)\cdot\left(\frac{2}{\pi}\,d\theta\right).$$
+      <p>右边的拆分说明：方向 $\theta$ 在 $(0, \pi/2)$ 上均匀，密度 $2/\pi$；距离 $r$ 的密度是 $2r$，越靠外的圆弧越长，接住的点越多；两者互不相关。</p>
+    </div>
+    <figure>
+      <canvas id="fig-element" height="520" aria-label="原平面的扇环与它在新平面中的像"></canvas>
+      <figcaption>上：原平面中的一小块扇环，厚度 $dr$，张角 $d\theta$。下：它在新平面中对应的扇环，张角不变，厚度变为 $dR$。输入点落在上面这块，当且仅当输出点落在下面这块，所以两块的概率相同。</figcaption>
+    </figure>
+  </div>
+
+  <h2>6. 第 2 步：换成新平面的坐标</h2>
+  <div class="row">
+    <div>
+      <p>新小块与原小块方向相同，距离满足 $R = \sqrt{-4\ln r}$。反解出旧距离：</p>
+      $$R^2 = -4\ln r \quad\Longrightarrow\quad r = e^{-R^2/4}.$$
+      <p>求微分，看原扇环的厚度 $|dr|$ 对应新扇环的厚度 $dR$：<button type="button" class="qa-btn" data-qa="qa-abs" aria-expanded="false" aria-label="疑问：为什么要加绝对值？">?</button></p>
+      <div class="qa-box" id="qa-abs" role="dialog" aria-label="为什么要加绝对值？" hidden>
+        <div class="qa-head"><span>为什么要加绝对值？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>$r$ 增大时 $R$ 减小，所以 $dr$ 与 $dR$ 符号相反。但厚度和概率都是正数，这里只关心厚度的大小，所以取绝对值。</p>
+      </div>
+      $$|dr| = \frac{R}{2}\, e^{-R^2/4}\, dR.$$
+      <p>把 $r$ 和 $|dr|$ 代入第 1 步的概率：</p>
+      $$\begin{aligned}
+        \frac{4}{\pi}\, r\,|dr|\,d\theta
+        &amp;= \frac{4}{\pi}\cdot e^{-R^2/4}\cdot \frac{R}{2}\, e^{-R^2/4}\, dR\, d\theta \\
+        &amp;= \frac{2}{\pi}\, e^{-R^2/2}\,\big(R\,dR\,d\theta\big).
+      \end{aligned}$$
+      <p>括号里的 $R\,dR\,d\theta$ 正是新扇环的面积，而 $R^2 = n^2 + m^2$。于是<button type="button" class="qa-btn" data-qa="qa-read" aria-expanded="false" aria-label="疑问：为什么凑出 R dR dθ 就能读出 P(n, m)？">?</button></p>
+      <div class="qa-box" id="qa-read" role="dialog" aria-label="为什么能读出 P(n, m)？" hidden>
+        <div class="qa-head"><span>为什么凑出 $R\,dR\,d\theta$ 就能读出 $P(n, m)$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>按第 1 步同样的道理，新扇环的面积是 $dA = R\,dR\,d\theta$。按二维密度的定义，新小块的概率 $= P(n, m) \times dA$。上式左边是这块的概率，右边写成了“某个函数 $\times\ dA$”，那个函数就是 $P(n, m)$。</p>
+        <p>只看距离也能检查：对 $\theta$ 积分后，$r$ 的密度 $2r$ 变成 $R$ 的密度 $R\,e^{-R^2/2}$，满足 $2r\,|dr| = R\,e^{-R^2/2}\,dR$，即同一个圆环在两边的概率相等，见右图。</p>
+      </div>
+      $$P(n, m)\,dn\,dm = \frac{2}{\pi}\, e^{-(n^2 + m^2)/2}\, dn\,dm, \qquad n, m &gt; 0.$$
+      <p>这一步等价于计算雅可比行列式 $P(n, m) = p(a, b)\left|\det \dfrac{\partial(a, b)}{\partial(n, m)}\right|$，但用极坐标微元 $r\,dr\,d\theta \to R\,dR\,d\theta$ 更快，也不容易算错。</p>
+    </div>
+    <figure>
+      <canvas id="fig-radial" height="420" aria-label="距离 r 的密度与距离 R 的密度"></canvas>
+      <figcaption>上：$r$ 的密度 $2r$。下：$R$ 的密度 $R\,e^{-R^2/2}$（已对 $\theta$ 积分）。橙色是第 1 步那个扇环对应的两段，面积都等于 $0.65^2 - 0.55^2 = 0.120$，这就是概率守恒。</figcaption>
+    </figure>
+  </div>
+
+  <h2>7. 第 3 步：把 $n$ 积分掉</h2>
+  <div class="row">
+    <div>
+      <p>$m$ 落在 $[m, m + dm]$ 内的概率 $P(m)\,dm$，等于横跨整个 $n \in (0, +\infty)$、宽度为 $dm$ 的长条上所有小方格的概率之和：<button type="button" class="qa-btn" data-qa="qa-marg" aria-expanded="false" aria-label="疑问：为什么积分掉 n 就得到 P(m)？">?</button></p>
+      <div class="qa-box" id="qa-marg" role="dialog" aria-label="为什么积分掉 n 就得到 P(m)？" hidden>
+        <div class="qa-head"><span>为什么积分掉 $n$ 就得到 $P(m)$？为什么从 $0$ 积到 $\infty$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>“$m$ 落在 $[m, m + dm]$ 内”这件事不管 $n$ 是多少，对应新平面里的一条横条：$m$ 在 $[m, m + dm]$，$n$ 取遍所有可能的值。把横条切成许多小方格，横条的概率就是所有小方格概率之和，求和就是积分。</p>
+        <p>因为 $a &gt; 0$，$n$ 总是正的，所以 $n$ 的范围是 $(0, +\infty)$。</p>
+      </div>
+      $$P(m)\,dm = \int_{0}^{+\infty} \frac{2}{\pi}\, e^{-(n^2 + m^2)/2}\, dn\; dm.$$
+      <p>把只和 $m$ 有关的因子提到积分号外：</p>
+      $$P(m)\,dm = \left(\frac{2}{\pi}\, e^{-m^2/2}\, dm\right) \int_0^{+\infty} e^{-n^2/2}\, dn.$$
+      <p>代入高斯积分 $\displaystyle\int_0^{+\infty} e^{-n^2/2}\, dn = \sqrt{\frac{\pi}{2}}$：<button type="button" class="qa-btn" data-qa="qa-gauss" aria-expanded="false" aria-label="疑问：这个积分是怎么来的？">?</button></p>
+      <div class="qa-box" id="qa-gauss" role="dialog" aria-label="高斯积分是怎么来的？" hidden>
+        <div class="qa-head"><span>这个积分是怎么来的？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>记 $I = \int_0^{\infty} e^{-x^2/2}\,dx$。单独算 $I$ 算不出来，但 $I^2$ 可以写成第一象限上的二重积分，再用和第 5 步一样的极坐标面积 $R\,dR\,d\theta$：</p>
+        $$I^2 = \int_0^{\infty}\!\!\int_0^{\infty} e^{-(x^2 + y^2)/2}\,dx\,dy = \int_0^{\pi/2}\!\! d\theta \int_0^{\infty} e^{-R^2/2}\, R\,dR = \frac{\pi}{2},$$
+        <p>所以 $I = \sqrt{\pi/2}$。</p>
+      </div>
+      $$P(m)\,dm = \frac{2}{\pi}\sqrt{\frac{\pi}{2}}\; e^{-m^2/2}\, dm = \sqrt{\frac{2}{\pi}}\; e^{-m^2/2}\, dm.$$
+      <p>两边约去 $dm$ 即得 $P(m)$。把上面的积分改成对 $m$ 积分，同理得到 $P(n)$。</p>
+    </div>
+    <figure>
+      <canvas id="fig-strip" height="520" aria-label="P(n,m) 与横条积分得到 P(m)"></canvas>
+      <figcaption>上：$P(n, m)$ 的分布，颜色越深密度越大；橙色横条是 $m \in [1.0, 1.1]$。下：把横条里的概率沿 $n$ 全部加起来，就是 $P(m)$ 曲线下对应的一小条面积 $P(m)\,dm$。</figcaption>
+    </figure>
+  </div>
+
+  <h2>8. 结果</h2>
+  $$P(n) = \begin{cases} \sqrt{\dfrac{2}{\pi}}\, e^{-n^2/2}, &amp; n &gt; 0 \\[6pt] 0, &amp; n \le 0 \end{cases}
+    \qquad
+    P(m) = \begin{cases} \sqrt{\dfrac{2}{\pi}}\, e^{-m^2/2}, &amp; m &gt; 0 \\[6pt] 0, &amp; m \le 0 \end{cases}$$
+  <p>$n \le 0$、$m \le 0$ 时密度为 $0$。<button type="button" class="qa-btn" data-qa="qa-neg" aria-expanded="false" aria-label="疑问：为什么 n ≤ 0 时为 0？">?</button></p>
+  <div class="qa-box" id="qa-neg" role="dialog" aria-label="为什么 n ≤ 0 时为 0？" hidden>
+    <div class="qa-head"><span>为什么 $n \le 0$ 时为 $0$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+    <p>$a, b &gt; 0$，根号又不小于 $0$，所以算出来的 $n, m$ 不可能是负数，负半轴上没有概率。</p>
+  </div>
+  <p>检验归一化：</p>
+  $$\int_0^{\infty} \sqrt{\frac{2}{\pi}}\, e^{-n^2/2}\, dn = \sqrt{\frac{2}{\pi}}\cdot\sqrt{\frac{\pi}{2}} = 1.$$
+  <p>并且 $P(n, m) = P(n)\,P(m)$，说明 $n$ 和 $m$ 相互独立。它们服从半正态分布：标准正态分布 $\mathcal{N}(0, 1)$ 只保留正半轴，再乘以 $2$ 使总面积回到 $1$。所以系数是 $\sqrt{2/\pi}$，而不是全正态的 $1/\sqrt{2\pi}$。</p>
+</main>
+<script>
+(() => {
+  'use strict';
+
+  const COLORS = {
+    blue: '#2563eb',
+    orange: '#d97706',
+    green: '#16a34a',
+    red: '#dc2626',
+  };
+  const DARK_COLORS = {
+    blue: '#60a5fa',
+    orange: '#fbbf24',
+    green: '#4ade80',
+    red: '#f87171',
+  };
+  const records = [];
+  const darkMode = window.matchMedia('(prefers-color-scheme: dark)');
+  const TAU = Math.PI * 2;
+
+  function theme() {
+    const dark = darkMode.matches;
+    return {
+      text: dark ? '#ddd' : '#333',
+      grid: dark ? 'rgba(221,221,221,0.16)' : 'rgba(51,51,51,0.13)',
+      guide: dark ? 'rgba(221,221,221,0.45)' : 'rgba(51,51,51,0.38)',
+      colors: dark ? DARK_COLORS : COLORS,
+    };
+  }
+
+  function mulberry32(seed) {
+    return function random() {
+      let value = seed += 0x6d2b79f5;
+      value = Math.imul(value ^ (value >>> 15), value | 1);
+      value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+      return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function getSize(canvas) {
+    let height = Number(canvas.dataset.cssHeight);
+    if (!Number.isFinite(height) || height <= 0) {
+      const heightAttribute = canvas.getAttribute('height');
+      height = Number(heightAttribute) || canvas.height || 1;
+      canvas.dataset.cssHeight = String(height);
+    }
+
+    canvas.style.height = `${height}px`;
+    canvas.style.width = '100%';
+    canvas.style.display = 'block';
+    const width = Math.max(240, Math.round(canvas.getBoundingClientRect().width));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    return { ctx, width, height, dpr };
+  }
+
+  function squarePlot(width, height, top = 20, bottomPad = 43) {
+    const size = Math.max(40, Math.min(width - 80, height - top - bottomPad));
+    return {
+      left: (width - size) / 2,
+      top,
+      size,
+      right: (width + size) / 2,
+      bottom: top + size,
+    };
+  }
+
+  function stackedSquarePlot(width, cellTop, cellHeight) {
+    const size = Math.max(40, Math.min(width - 80, cellHeight - 48));
+    const top = cellTop + 12;
+    return {
+      left: (width - size) / 2,
+      top,
+      size,
+      right: (width + size) / 2,
+      bottom: top + size,
+    };
+  }
+
+  function mapPoint(plot, x, y, maxX, maxY = maxX) {
+    return {
+      x: plot.left + (x / maxX) * plot.size,
+      y: plot.bottom - (y / maxY) * plot.size,
+    };
+  }
+
+  function drawPixelLayer(ctx, plot, dpr, color, alphaAt) {
+    const pixelSize = Math.max(1, Math.round(plot.size * dpr));
+    const layer = document.createElement('canvas');
+    layer.width = pixelSize;
+    layer.height = pixelSize;
+    const layerCtx = layer.getContext('2d');
+    const image = layerCtx.createImageData(pixelSize, pixelSize);
+    const colorValue = Number.parseInt(color.slice(1), 16);
+    const red = (colorValue >> 16) & 255;
+    const green = (colorValue >> 8) & 255;
+    const blue = colorValue & 255;
+    const cssPixelSize = plot.size / pixelSize;
+
+    for (let y = 0; y < pixelSize; y += 1) {
+      for (let x = 0; x < pixelSize; x += 1) {
+        const alpha = alphaAt(x * cssPixelSize, y * cssPixelSize, cssPixelSize);
+        if (alpha <= 0) continue;
+        const offset = (y * pixelSize + x) * 4;
+        image.data[offset] = red;
+        image.data[offset + 1] = green;
+        image.data[offset + 2] = blue;
+        image.data[offset + 3] = Math.round(Math.min(1, alpha) * 255);
+      }
+    }
+
+    layerCtx.putImageData(image, 0, 0);
+    ctx.drawImage(layer, plot.left, plot.top, plot.size, plot.size);
+  }
+
+  function drawSquareAxes(ctx, plot, maxValue, xTicks, yTicks, xLabel, t) {
+    ctx.save();
+    ctx.lineWidth = 1;
+    ctx.font = '12px sans-serif';
+    ctx.fillStyle = t.text;
+    ctx.strokeStyle = t.grid;
+
+    yTicks.forEach((value) => {
+      const point = mapPoint(plot, 0, value, maxValue);
+      ctx.beginPath();
+      ctx.moveTo(plot.left, point.y);
+      ctx.lineTo(plot.right, point.y);
+      ctx.stroke();
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(value), plot.left - 7, point.y);
+      ctx.beginPath();
+      ctx.moveTo(plot.left - 3, point.y);
+      ctx.lineTo(plot.left, point.y);
+      ctx.strokeStyle = t.text;
+      ctx.stroke();
+      ctx.strokeStyle = t.grid;
+    });
+
+    xTicks.forEach((value) => {
+      const point = mapPoint(plot, value, 0, maxValue);
+      ctx.beginPath();
+      ctx.moveTo(point.x, plot.top);
+      ctx.lineTo(point.x, plot.bottom);
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText(String(value), point.x, plot.bottom + 5);
+      ctx.beginPath();
+      ctx.moveTo(point.x, plot.bottom);
+      ctx.lineTo(point.x, plot.bottom + 3);
+      ctx.strokeStyle = t.text;
+      ctx.stroke();
+      ctx.strokeStyle = t.grid;
+    });
+
+    ctx.strokeStyle = t.text;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(plot.left, plot.top);
+    ctx.lineTo(plot.left, plot.bottom);
+    ctx.lineTo(plot.right, plot.bottom);
+    ctx.stroke();
+
+    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText(xLabel, (plot.left + plot.right) / 2, plot.bottom + 21);
+    ctx.restore();
+  }
+
+  function drawCornerLabel(ctx, plot, text, t) {
+    ctx.save();
+    ctx.font = '12px sans-serif';
+    ctx.fillStyle = t.text;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText(text, plot.left + 7, plot.top + 6);
+    ctx.restore();
+  }
+
+  function drawQuarterCircle(ctx, plot, radius, maxValue, color, dash = []) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(plot.left, plot.bottom, (radius / maxValue) * plot.size, -Math.PI / 2, 0);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+    ctx.setLineDash(dash);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawRay(ctx, plot, angle, maxValue, color, dash = [], radiusLimit = null) {
+    const endRadius = radiusLimit ?? Math.min(
+      maxValue / Math.cos(angle),
+      maxValue / Math.sin(angle),
+    );
+    const end = mapPoint(
+      plot,
+      endRadius * Math.cos(angle),
+      endRadius * Math.sin(angle),
+      maxValue,
+    );
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(plot.left, plot.bottom);
+    ctx.lineTo(end.x, end.y);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+    ctx.setLineDash(dash);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function labelAt(ctx, plot, x, y, maxValue, text, color, dx = 6, dy = -6) {
+    const point = mapPoint(plot, x, y, maxValue);
+    ctx.save();
+    ctx.font = '12px sans-serif';
+    ctx.fillStyle = color;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, point.x + dx, point.y + dy);
+    ctx.restore();
+  }
+
+  function drawGraphAxes(ctx, plot, xMax, yMax, xTicks, yTicks, xLabel, t) {
+    ctx.save();
+    ctx.font = '12px sans-serif';
+    ctx.fillStyle = t.text;
+    ctx.strokeStyle = t.grid;
+    ctx.lineWidth = 1;
+    yTicks.forEach((value) => {
+      const y = plot.bottom - (value / yMax) * (plot.bottom - plot.top);
+      ctx.beginPath();
+      ctx.moveTo(plot.left, y);
+      ctx.lineTo(plot.right, y);
+      ctx.stroke();
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(value), plot.left - 7, y);
+      ctx.beginPath();
+      ctx.moveTo(plot.left - 3, y);
+      ctx.lineTo(plot.left, y);
+      ctx.strokeStyle = t.text;
+      ctx.stroke();
+      ctx.strokeStyle = t.grid;
+    });
+    xTicks.forEach((value) => {
+      const x = plot.left + (value / xMax) * (plot.right - plot.left);
+      ctx.beginPath();
+      ctx.moveTo(x, plot.top);
+      ctx.lineTo(x, plot.bottom);
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText(String(value), x, plot.bottom + 4);
+      ctx.beginPath();
+      ctx.moveTo(x, plot.bottom);
+      ctx.lineTo(x, plot.bottom + 3);
+      ctx.strokeStyle = t.text;
+      ctx.stroke();
+      ctx.strokeStyle = t.grid;
+    });
+    ctx.strokeStyle = t.text;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(plot.left, plot.top);
+    ctx.lineTo(plot.left, plot.bottom);
+    ctx.lineTo(plot.right, plot.bottom);
+    ctx.stroke();
+    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText(xLabel, (plot.left + plot.right) / 2, plot.bottom + 19);
+    ctx.restore();
+  }
+
+  function addCanvas(id, draw) {
+    const canvas = document.getElementById(id);
+    if (!canvas) return;
+    records.push({ canvas, draw });
+  }
+
+  addCanvas('fig-hist', (canvas) => {
+    const { ctx, width, height } = getSize(canvas);
+    const t = theme();
+    const plot = { left: 54, right: width - 20, top: 28, bottom: height - 42 };
+    const xMax = 3.6;
+    const yMax = 0.9;
+    const binWidth = 0.15;
+    const bins = new Array(24).fill(0);
+    const random = mulberry32(1);
+    let accepted = 0;
+    for (let i = 0; i < 20000; i += 1) {
+      const a = random();
+      const b = random();
+      const c = a * a + b * b;
+      if (c > 0 && c < 1) {
+        accepted += 1;
+        const m = b * Math.sqrt(-2 * Math.log(c) / c);
+        const index = Math.floor(m / binWidth);
+        if (index >= 0 && index < bins.length) bins[index] += 1;
+      }
+    }
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(plot.left, plot.top, plot.right - plot.left, plot.bottom - plot.top);
+    ctx.clip();
+    bins.forEach((count, index) => {
+      const x0 = plot.left + (index * binWidth / xMax) * (plot.right - plot.left);
+      const x1 = plot.left + ((index + 1) * binWidth / xMax) * (plot.right - plot.left);
+      const density = count / (accepted * binWidth);
+      const y = plot.bottom - (density / yMax) * (plot.bottom - plot.top);
+      ctx.fillStyle = 'rgba(96,165,250,0.30)';
+      ctx.strokeStyle = t.colors.blue;
+      ctx.lineWidth = 0.8;
+      ctx.fillRect(x0, y, Math.max(0, x1 - x0), plot.bottom - y);
+      ctx.strokeRect(x0, y, Math.max(0, x1 - x0), plot.bottom - y);
+    });
+    ctx.beginPath();
+    for (let i = 0; i <= 240; i += 1) {
+      const m = (i / 240) * xMax;
+      const density = Math.sqrt(2 / Math.PI) * Math.exp(-(m * m) / 2);
+      const x = plot.left + (m / xMax) * (plot.right - plot.left);
+      const y = plot.bottom - (density / yMax) * (plot.bottom - plot.top);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = t.colors.orange;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+
+    drawGraphAxes(ctx, plot, xMax, yMax, [0, 1, 2, 3], [0, 0.4, 0.8], 'm', t);
+    ctx.save();
+    ctx.font = '12px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    const legendX = Math.max(plot.left + 8, width - 178);
+    const legendY = plot.top + 9;
+    ctx.fillStyle = t.text;
+    ctx.fillText('直方图', legendX + 21, legendY);
+    ctx.fillStyle = 'rgba(96,165,250,0.4)';
+    ctx.fillRect(legendX, legendY - 5, 13, 10);
+    ctx.strokeStyle = t.colors.orange;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(legendX, legendY + 14);
+    ctx.lineTo(legendX + 15, legendY + 14);
+    ctx.stroke();
+    ctx.fillStyle = t.text;
+    ctx.fillText('√(2/π) e^(−m²/2)', legendX + 21, legendY + 14);
+    ctx.restore();
+  });
+
+  addCanvas('fig-map', (canvas) => {
+    const { ctx, width, height } = getSize(canvas);
+    const t = theme();
+    const angle = (35 * Math.PI) / 180;
+    const top = stackedSquarePlot(width, 0, height / 2);
+    const bottom = stackedSquarePlot(width, height / 2, height / 2);
+    drawSquareAxes(ctx, top, 1, [0, 0.5, 1], [0, 0.5, 1], 'a', t);
+    ctx.save();
+    ctx.translate(top.left - 30, (top.top + top.bottom) / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
+    ctx.fillStyle = t.text;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('b', 0, 0);
+    ctx.restore();
+    drawCornerLabel(ctx, top, '(a, b) 平面', t);
+    drawQuarterCircle(ctx, top, 1, 1, t.guide, [5, 4]);
+    drawRay(ctx, top, angle, 1, t.guide, [], 1);
+    [
+      { r: 0.3, color: t.colors.blue },
+      { r: 0.6, color: t.colors.orange },
+      { r: 0.9, color: t.colors.green },
+    ].forEach(({ r, color }) => {
+      const point = mapPoint(top, r * Math.cos(angle), r * Math.sin(angle), 1);
+      ctx.beginPath();
+      ctx.arc(point.x, point.y, 3.6, 0, TAU);
+      ctx.fillStyle = color;
+      ctx.fill();
+      labelAt(ctx, top, r * Math.cos(angle), r * Math.sin(angle), 1, `r=${r.toFixed(1)}`, color);
+    });
+
+    drawSquareAxes(ctx, bottom, 3, [0, 1, 2, 3], [0, 1, 2, 3], 'n', t);
+    ctx.save();
+    ctx.translate(bottom.left - 30, (bottom.top + bottom.bottom) / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
+    ctx.fillStyle = t.text;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('m', 0, 0);
+    ctx.restore();
+    drawCornerLabel(ctx, bottom, '(n, m) 平面', t);
+    [1, 2, 3].forEach((radius) => drawQuarterCircle(ctx, bottom, radius, 3, t.grid, [4, 4]));
+    drawRay(ctx, bottom, angle, 3, t.guide);
+    [
+      { r: 0.3, color: t.colors.blue },
+      { r: 0.6, color: t.colors.orange },
+      { r: 0.9, color: t.colors.green },
+    ].forEach(({ r, color }) => {
+      const radius = Math.sqrt(-4 * Math.log(r));
+      const x = radius * Math.cos(angle);
+      const y = radius * Math.sin(angle);
+      const point = mapPoint(bottom, x, y, 3);
+      ctx.beginPath();
+      ctx.arc(point.x, point.y, 3.6, 0, TAU);
+      ctx.fillStyle = color;
+      ctx.fill();
+      labelAt(ctx, bottom, x, y, 3, `R=${radius.toFixed(2)}`, color);
+    });
+  });
+
+  addCanvas('fig-accept', (canvas) => {
+    const { ctx, width, height } = getSize(canvas);
+    const t = theme();
+    const plot = squarePlot(width, height, 22, 52);
+    drawSquareAxes(ctx, plot, 1, [0, 0.5, 1], [0, 0.5, 1], 'a', t);
+    ctx.save();
+    ctx.translate(plot.left - 30, (plot.top + plot.bottom) / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
+    ctx.fillStyle = t.text;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('b', 0, 0);
+    ctx.restore();
+
+    const random = mulberry32(2);
+    for (let i = 0; i < 1500; i += 1) {
+      const a = random();
+      const b = random();
+      const point = mapPoint(plot, a, b, 1);
+      ctx.beginPath();
+      ctx.arc(point.x, point.y, 1.6, 0, TAU);
+      ctx.fillStyle = a * a + b * b < 1
+        ? `${t.colors.green}b3`
+        : `${t.colors.red}b3`;
+      ctx.fill();
+    }
+    drawQuarterCircle(ctx, plot, 1, 1, t.text);
+  });
+
+  addCanvas('fig-band', (canvas) => {
+    const { ctx, width, height, dpr } = getSize(canvas);
+    const t = theme();
+    const plot = squarePlot(width, height, 22, 52);
+    drawSquareAxes(ctx, plot, 1, [0, 0.5, 1], [0, 0.5, 1], 'a', t);
+    ctx.save();
+    ctx.translate(plot.left - 30, (plot.top + plot.bottom) / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
+    ctx.fillStyle = t.text;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('b', 0, 0);
+    ctx.restore();
+
+    drawPixelLayer(ctx, plot, dpr, t.colors.blue, (x0, y0, pixelSize) => {
+      let inside = 0;
+      for (let sy = 0; sy < 2; sy += 1) {
+        for (let sx = 0; sx < 2; sx += 1) {
+          const a = (x0 + ((sx + 0.5) * pixelSize) / 2) / plot.size;
+          const b = 1 - (y0 + ((sy + 0.5) * pixelSize) / 2) / plot.size;
+          const c = a * a + b * b;
+          if (c > 0 && c < 1) {
+            const m = b * Math.sqrt(-2 * Math.log(c) / c);
+            if (m >= 0.8 && m < 0.9) inside += 1;
+          }
+        }
+      }
+      return (inside / 4) * 0.55;
+    });
+    drawQuarterCircle(ctx, plot, 1, 1, t.guide);
+    const label = mapPoint(plot, 0.48, 0.74, 1);
+    ctx.save();
+    ctx.font = '12px sans-serif';
+    ctx.fillStyle = t.colors.blue;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('0.8 ≤ m < 0.9', label.x + 5, label.y);
+    ctx.restore();
+  });
+
+  function drawSector(ctx, plot, innerRadius, outerRadius, startAngle, endAngle, maxValue, color) {
+    const inner = (innerRadius / maxValue) * plot.size;
+    const outer = (outerRadius / maxValue) * plot.size;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(plot.left, plot.bottom, outer, -startAngle, -endAngle, true);
+    ctx.lineTo(plot.left + inner * Math.cos(endAngle), plot.bottom - inner * Math.sin(endAngle));
+    ctx.arc(plot.left, plot.bottom, inner, -endAngle, -startAngle, false);
+    ctx.closePath();
+    ctx.fillStyle = `${color}99`;
+    ctx.fill();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawElementLabels(ctx, plot, maxValue, innerRadius, outerRadius, t, radialLabel) {
+    const middleAngle = (35 * Math.PI) / 180;
+    const radialPoint = mapPoint(
+      plot,
+      (outerRadius + 0.1) * Math.cos(middleAngle),
+      (outerRadius + 0.1) * Math.sin(middleAngle),
+      maxValue,
+    );
+    ctx.save();
+    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
+    ctx.fillStyle = t.text;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(radialLabel, radialPoint.x + 5, radialPoint.y);
+
+    const arcRadius = 0.22 * plot.size;
+    ctx.beginPath();
+    ctx.arc(plot.left, plot.bottom, arcRadius, -(30 * Math.PI) / 180, -(40 * Math.PI) / 180, true);
+    ctx.strokeStyle = t.text;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    const arcPoint = mapPoint(
+      plot,
+      0.24 * maxValue * Math.cos(middleAngle),
+      0.24 * maxValue * Math.sin(middleAngle),
+      maxValue,
+    );
+    ctx.fillText('dθ', arcPoint.x + 3, arcPoint.y);
+    ctx.restore();
+  }
+
+  addCanvas('fig-element', (canvas) => {
+    const { ctx, width, height } = getSize(canvas);
+    const t = theme();
+    const start = (30 * Math.PI) / 180;
+    const end = (40 * Math.PI) / 180;
+    const top = stackedSquarePlot(width, 0, height / 2);
+    const bottom = stackedSquarePlot(width, height / 2, height / 2);
+    drawSquareAxes(ctx, top, 1, [0, 0.5, 1], [0, 0.5, 1], 'a', t);
+    ctx.save();
+    ctx.translate(top.left - 30, (top.top + top.bottom) / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
+    ctx.fillStyle = t.text;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('b', 0, 0);
+    ctx.restore();
+    drawCornerLabel(ctx, top, '(a, b) 平面', t);
+    drawQuarterCircle(ctx, top, 1, 1, t.grid, [4, 4]);
+    drawSector(ctx, top, 0.55, 0.65, start, end, 1, t.colors.orange);
+    drawRay(ctx, top, start, 1, t.guide, [4, 4]);
+    drawRay(ctx, top, end, 1, t.guide, [4, 4]);
+    drawElementLabels(ctx, top, 1, 0.55, 0.65, t, 'dr');
+
+    drawSquareAxes(ctx, bottom, 3, [0, 1, 2, 3], [0, 1, 2, 3], 'n', t);
+    ctx.save();
+    ctx.translate(bottom.left - 30, (bottom.top + bottom.bottom) / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
+    ctx.fillStyle = t.text;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('m', 0, 0);
+    ctx.restore();
+    drawCornerLabel(ctx, bottom, '(n, m) 平面', t);
+    [1, 2, 3].forEach((radius) => drawQuarterCircle(ctx, bottom, radius, 3, t.grid, [4, 4]));
+    const inner = Math.sqrt(-4 * Math.log(0.65));
+    const outer = Math.sqrt(-4 * Math.log(0.55));
+    drawSector(ctx, bottom, inner, outer, start, end, 3, t.colors.orange);
+    drawRay(ctx, bottom, start, 3, t.guide, [4, 4]);
+    drawRay(ctx, bottom, end, 3, t.guide, [4, 4]);
+    drawElementLabels(ctx, bottom, 3, inner, outer, t, 'dR');
+  });
+
+  function graphPlot(width, cellTop, cellHeight) {
+    return {
+      left: 55,
+      right: width - 20,
+      top: cellTop + 20,
+      bottom: cellTop + cellHeight - 35,
+    };
+  }
+
+  function fillUnderCurve(ctx, plot, xMin, xMax, xLimit, yMax, fn, fill) {
+    ctx.beginPath();
+    const x0 = plot.left + (xMin / xLimit) * (plot.right - plot.left);
+    const x1 = plot.left + (xMax / xLimit) * (plot.right - plot.left);
+    ctx.moveTo(x0, plot.bottom);
+    for (let i = 0; i <= 80; i += 1) {
+      const x = xMin + ((xMax - xMin) * i) / 80;
+      const y = fn(x);
+      const px = plot.left + (x / xLimit) * (plot.right - plot.left);
+      const py = plot.bottom - (y / yMax) * (plot.bottom - plot.top);
+      ctx.lineTo(px, py);
+    }
+    ctx.lineTo(x1, plot.bottom);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+
+  function drawFunction(ctx, plot, xMax, yMax, fn, color, curveMax = xMax) {
+    ctx.beginPath();
+    for (let i = 0; i <= 240; i += 1) {
+      const x = (i / 240) * curveMax;
+      const y = fn(x);
+      const px = plot.left + (x / xMax) * (plot.right - plot.left);
+      const py = plot.bottom - (y / yMax) * (plot.bottom - plot.top);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  addCanvas('fig-radial', (canvas) => {
+    const { ctx, width, height } = getSize(canvas);
+    const t = theme();
+    const cellHeight = height / 2;
+    const rLow = 0.55;
+    const rHigh = 0.65;
+    const areaR = rHigh * rHigh - rLow * rLow;
+    const R1 = Math.sqrt(-4 * Math.log(rHigh));
+    const R2 = Math.sqrt(-4 * Math.log(rLow));
+    const areaRImage = Math.exp(-(R1 * R1) / 2) - Math.exp(-(R2 * R2) / 2);
+    if (Math.abs(areaR - 0.12) > 1e-9 || Math.abs(areaRImage - 0.12) > 1e-9) {
+      console.warn('Radial image area check failed', { areaR, areaRImage });
+    }
+
+    const top = graphPlot(width, 0, cellHeight);
+    const topFn = (r) => 2 * r;
+    drawGraphAxes(ctx, top, 1.05, 2.2, [0, 0.5, 1], [0, 1, 2], 'r', t);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(top.left, top.top, top.right - top.left, top.bottom - top.top);
+    ctx.clip();
+    fillUnderCurve(ctx, top, rLow, rHigh, 1.05, 2.2, topFn, `${t.colors.orange}66`);
+    drawFunction(ctx, top, 1.05, 2.2, topFn, t.colors.blue, 1);
+    ctx.restore();
+    ctx.save();
+    ctx.font = '12px sans-serif';
+    ctx.fillStyle = t.text;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(`面积 = ${areaR.toFixed(3)}`, top.left + ((rLow + rHigh) / 2 / 1.05) * (top.right - top.left) + 8, top.top + 33);
+    ctx.restore();
+
+    const bottom = graphPlot(width, cellHeight, cellHeight);
+    const bottomFn = (R) => R * Math.exp(-(R * R) / 2);
+    drawGraphAxes(ctx, bottom, 4, 0.7, [0, 1, 2, 3, 4], [0, 0.2, 0.4, 0.6], 'R', t);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(bottom.left, bottom.top, bottom.right - bottom.left, bottom.bottom - bottom.top);
+    ctx.clip();
+    fillUnderCurve(ctx, bottom, R1, R2, 4, 0.7, bottomFn, `${t.colors.orange}66`);
+    drawFunction(ctx, bottom, 4, 0.7, bottomFn, t.colors.blue);
+    ctx.restore();
+    ctx.save();
+    ctx.font = '12px sans-serif';
+    ctx.fillStyle = t.text;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(`面积 = ${areaRImage.toFixed(3)}`, bottom.left + ((R2 + 0.18) / 4) * (bottom.right - bottom.left), bottom.top + 37);
+    ctx.restore();
+  });
+
+  addCanvas('fig-strip', (canvas) => {
+    const { ctx, width, height, dpr } = getSize(canvas);
+    const t = theme();
+    const cellHeight = height / 2;
+    const top = stackedSquarePlot(width, 0, cellHeight);
+    drawSquareAxes(ctx, top, 3.2, [0, 1, 2, 3], [0, 1, 2, 3], 'n', t);
+    ctx.save();
+    ctx.translate(top.left - 30, (top.top + top.bottom) / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
+    ctx.fillStyle = t.text;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('m', 0, 0);
+    ctx.restore();
+
+    drawPixelLayer(ctx, top, dpr, t.colors.blue, (x0, y0, pixelSize) => {
+      const n = ((x0 + pixelSize / 2) / top.size) * 3.2;
+      const m = (1 - (y0 + pixelSize / 2) / top.size) * 3.2;
+      return 0.75 * Math.exp(-((n * n + m * m) / 2));
+    });
+    ctx.save();
+    const stripTop = top.bottom - (1.1 / 3.2) * top.size;
+    const stripBottom = top.bottom - (1.0 / 3.2) * top.size;
+    ctx.fillStyle = `${t.colors.orange}30`;
+    ctx.fillRect(top.left, stripTop, top.size, stripBottom - stripTop);
+    ctx.strokeStyle = t.colors.orange;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(top.left, stripTop, top.size, stripBottom - stripTop);
+    ctx.restore();
+    ctx.save();
+    ctx.font = '12px sans-serif';
+    ctx.fillStyle = t.colors.orange;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('m ∈ [1.0, 1.1]', top.right - 4, stripTop - 4);
+    ctx.restore();
+
+    const bottom = graphPlot(width, cellHeight, cellHeight);
+    const density = (m) => Math.sqrt(2 / Math.PI) * Math.exp(-(m * m) / 2);
+    drawGraphAxes(ctx, bottom, 3.2, 0.9, [0, 1, 2, 3], [0, 0.4, 0.8], 'm', t);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(bottom.left, bottom.top, bottom.right - bottom.left, bottom.bottom - bottom.top);
+    ctx.clip();
+    fillUnderCurve(ctx, bottom, 1.0, 1.1, 3.2, 0.9, density, `${t.colors.orange}66`);
+    drawFunction(ctx, bottom, 3.2, 0.9, density, t.colors.blue);
+    ctx.restore();
+    ctx.save();
+    ctx.font = '12px sans-serif';
+    ctx.fillStyle = t.colors.orange;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('P(m)·dm', bottom.left + (1.14 / 3.2) * (bottom.right - bottom.left), bottom.top + 37);
+    ctx.restore();
+  });
+
+  function redraw() {
+    records.forEach(({ canvas, draw }) => draw(canvas));
+  }
+
+  let framePending = false;
+  function scheduleRedraw() {
+    if (framePending) return;
+    framePending = true;
+    window.requestAnimationFrame(() => {
+      framePending = false;
+      redraw();
+    });
+  }
+
+  if (typeof ResizeObserver !== 'undefined' && document.body) {
+    const resizeObserver = new ResizeObserver(scheduleRedraw);
+    resizeObserver.observe(document.body);
+  }
+  if (typeof darkMode.addEventListener === 'function') {
+    darkMode.addEventListener('change', scheduleRedraw);
+  } else if (typeof darkMode.addListener === 'function') {
+    darkMode.addListener(scheduleRedraw);
+  }
+
+  redraw();
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+  let open = null;
+
+  function place(box, btn) {
+    const r = btn.getBoundingClientRect();
+    const w = box.offsetWidth;
+    const docW = document.documentElement.clientWidth;
+    let left = r.left + window.scrollX - 24;
+    left = Math.max(window.scrollX + 8, Math.min(left, window.scrollX + docW - w - 8));
+    box.style.left = left + 'px';
+    box.style.top = (r.bottom + window.scrollY + 8) + 'px';
+  }
+
+  function close() {
+    if (!open) return;
+    open.box.hidden = true;
+    open.btn.setAttribute('aria-expanded', 'false');
+    const btn = open.btn;
+    open = null;
+    return btn;
+  }
+
+  function show(btn) {
+    const box = document.getElementById(btn.dataset.qa);
+    if (box.parentElement !== document.body) document.body.appendChild(box);
+    box.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    open = { btn, box };
+    place(box, btn);
+    box.querySelector('.qa-close').focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.qa-btn[data-qa]');
+    if (btn) {
+      const same = open && open.btn === btn;
+      close();
+      if (!same) show(btn);
+      return;
+    }
+    if (e.target.closest('.qa-close')) {
+      const b = close();
+      if (b) b.focus({ preventScroll: true });
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && open) {
+      const b = close();
+      if (b) b.focus({ preventScroll: true });
+    }
+  });
+
+  window.addEventListener('resize', () => { if (open) place(open.box, open.btn); });
+})();
+</script>
+</body>
+</html>
