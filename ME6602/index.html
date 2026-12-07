@@ -85,19 +85,14 @@
   <p>按这类题的常规假设，$a$ 与 $b$ 相互独立，所以点 $(a, b)$ 在单位正方形 $(0,1)^2$ 上均匀分布，联合概率密度 $p(a, b) = 1$。<button type="button" class="qa-btn" data-qa="qa-notation" aria-expanded="false" aria-label="疑问：为什么有这么多个 P？">?</button></p>
   <div class="qa-box" id="qa-notation" role="dialog" aria-label="为什么有这么多个 P？" hidden>
     <div class="qa-head"><span>为什么有这么多个 $P$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-    <p>下文的 $P(\,\cdot\,)$ 或 $p(\,\cdot\,)$ 都表示“括号里那个随机变量的概率密度”。$P(c)$、$P(r)$、$P(m)$、$P(n)$、$P(n, m)$、$p(a, b)$ 是不同的函数，只是共用了同一个字母，看括号里写的是谁就知道说的是哪一个。</p>
+    <p>下文的 $P(\,\cdot\,)$ 或 $p(\,\cdot\,)$ 都表示“括号里那个随机变量的概率密度”（例如 $P(c)$、$P(m)$、$p(a, b)$，以及后面引入的 $P(r)$、$P(n, m)$ 等），只是共用了同一个字母，看括号里写的是谁就知道说的是哪一个。</p>
   </div>
 
   <h2>第一部分 · 第 (i) 问：$c = a^2 + b^2$ 的归一化概率分布 $P(c)$</h2>
 
-  <h3>1. 样本范围与“距离 $r$”视角</h3>
-  <p>第 (i) 问只求 $c = a^2 + b^2$ 的分布。不管 $(a, b)$ 落在 $(0, 1)^2$ 的哪个角落，平方相加都是正实数，因此这里<strong>不舍弃点</strong>，整个正方形内的点都保留，$c$ 的取值范围是 $(0, 2)$。<button type="button" class="qa-btn" data-qa="qa-p1-range" aria-expanded="false" aria-label="疑问：为什么第(i)问不用丢掉 c ≥ 1 的点？">?</button></p>
-  <div class="qa-box" id="qa-p1-range" role="dialog" aria-label="为什么第(i)问不用丢掉 c ≥ 1 的点？" hidden>
-    <div class="qa-head"><span>为什么第 (i) 问不用丢掉 $c \ge 1$ 的点？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-    <p>第 (i) 问只定义到 $c = a^2 + b^2$，题干并没有附加 $c &lt; 1$ 的条件，所有 $a, b \in (0, 1)$ 都能算出合法的 $c \in (0, 2)$。只有到第 (ii) 问出现 $\sqrt{-2\ln c / c}$ 时，$c &gt; 1$ 才会让根号内为负，所以那时才需要把 $c \ge 1$ 舍弃。</p>
-    <p>（注：若题目本意是在第 (i) 问就仅考虑圆内 $0 &lt; c &lt; 1$ 的条件分布，把 $P(c)=\pi/4$ 除以圆面积 $\pi/4$ 归一化，便直接得到均匀分布 $P(c \mid c &lt; 1) = 1$。）</p>
-  </div>
-  <p>思考和画图时，把点 $(a, b)$ 到原点的距离记作 $r$，于是 $r^2 = a^2 + b^2 = c$，距离的范围是 $r \in (0, \sqrt{2})$。我们先求距离 $r$ 的密度 $P(r)$，再换回 $c = r^2$ 的密度 $P(c)$。</p>
+  <h3>1. 取值范围与“距离 $r$”视角</h3>
+  <p>因为 $a, b \in (0, 1)$，所以 $c = a^2 + b^2$ 的取值范围是 $(0, 2)$（点 $(a, b)$ 铺满整个单位正方形 $(0, 1)^2$）。</p>
+  <p>思考和画图时，把点 $(a, b)$ 到原点的距离记作 $r$，于是 $r^2 = a^2 + b^2 = c$，距离的取值范围就是 $(0, \sqrt{2})$。我们先求距离 $r$ 的密度 $P(r)$，再换回 $c = r^2$ 的密度 $P(c)$。</p>
 
   <h3>2. 为什么 $P(r)$ 就等于正方形内的圆弧长</h3>
   <div class="row">
@@ -107,7 +102,7 @@
       <p>看右图，弧长 $L(r)$ 按半径是否超出正方形边界分成两段：</p>
       <p><strong>第一段 $0 &lt; r \le 1$（即 $0 &lt; c \le 1$）：</strong>四分之一圆弧全部落在正方形内部，圆心角是完整的 $\dfrac{\pi}{2}$，所以弧长是</p>
       $$P(r) = L(r) = \frac{\pi}{2} r.$$
-      <p><strong>第二段 $1 &lt; r &lt; \sqrt{2}$（即 $1 &lt; c &lt; 2$）：</strong>圆弧太长，左右穿出 $a = 1$、上下穿出 $b = 1$。在右边界 $a = 1$ 处，$\cos\alpha = \dfrac{1}{r}$，所以上下两端各被截掉角度 $\alpha = \arccos\!\left(\dfrac{1}{r}\right)$，正方形内剩下的圆心角为 $\Delta\theta = \dfrac{\pi}{2} - 2\alpha$，弧长是<button type="button" class="qa-btn" data-qa="qa-p1-cdf" aria-expanded="false" aria-label="疑问：用面积求导法怎么算第(i)问？">?</button></p>
+      <p><strong>第二段 $1 &lt; r &lt; \sqrt{2}$（即 $1 &lt; c &lt; 2$）：</strong>圆弧两端分别穿出右边界 $a = 1$ 和上边界 $b = 1$。在右边界 $a = 1$ 处，$\cos\alpha = \dfrac{1}{r}$，所以上下两端各被截掉角度 $\alpha = \arccos\!\left(\dfrac{1}{r}\right)$，正方形内剩下的圆心角为 $\Delta\theta = \dfrac{\pi}{2} - 2\alpha$，弧长是<button type="button" class="qa-btn" data-qa="qa-p1-cdf" aria-expanded="false" aria-label="疑问：用面积求导法怎么算第(i)问？">?</button></p>
       <div class="qa-box" id="qa-p1-cdf" role="dialog" aria-label="用面积求导法怎么算第(i)问？" hidden>
         <div class="qa-head"><span>也可以用累积面积 $F(c)$ 求导来算吗？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
         <p>可以，两种方法结果完全相同。设 $F(c) = \Pr(a^2+b^2 \le c)$：</p>
@@ -125,11 +120,10 @@
   <h3>3. 从 $P(r)$ 换算回 $P(c)$</h3>
   <div class="row">
     <div>
-      <p>同一个薄圆环，写成距离是 $[r,\ r+dr]$，写成 $c = r^2$ 是 $[c,\ c+dc]$。两边微分得 $dc = 2r\,dr$，即 $dr = \dfrac{dc}{2r}$。由概率相等 $P(c)\,dc = P(r)\,dr$，只需把上面两段的 $P(r)$ <strong>除以 $2r$</strong>：<button type="button" class="qa-btn" data-qa="qa-p1-2r" aria-expanded="false" aria-label="疑问：为什么除以 2r 就能得到 P(c)？怎么检验归一化？">?</button></p>
+      <p>同一个薄圆环，写成距离是 $[r,\ r+dr]$，写成 $c = r^2$ 是 $[c,\ c+dc]$。两边微分得 $dc = 2r\,dr$，即 $dr = \dfrac{dc}{2r}$。由概率相等 $P(c)\,dc = P(r)\,dr$，只需把上面两段的 $P(r)$ <strong>除以 $2r$</strong>：<button type="button" class="qa-btn" data-qa="qa-p1-2r" aria-expanded="false" aria-label="疑问：为什么除以 2r 就能得到 P(c)？">?</button></p>
       <div class="qa-box" id="qa-p1-2r" role="dialog" aria-label="为什么除以 2r 就能得到 P(c)？" hidden>
-        <div class="qa-head"><span>为什么除以 $2r$？怎么检验 $P(c)$ 已归一化？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>区间 $[r, r+dr]$ 换成 $c = r^2$ 后，区间宽度变成了 $dc = 2r\,dr$（放大了 $2r$ 倍），但装在里面的总概率不变，所以“单位长度上的密度”必须缩小 $2r$ 倍。</p>
-        <p>检验总积分：第一段 $\int_0^1 \frac{\pi}{4}\,dc = \frac{\pi}{4}$；第二段令 $u = \arccos(c^{-1/2})$（即 $c = \sec^2 u$），分部积分可得 $\int_1^2 \big[\frac{\pi}{4} - \arccos(c^{-1/2})\big]\,dc = 1 - \frac{\pi}{4}$。两段相加恰好等于 $1$。</p>
+        <div class="qa-head"><span>为什么除以 $2r$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>区间 $[r, r+dr]$ 换成 $c = r^2$ 后，区间宽度变成了 $dc = 2r\,dr$（变为原来的 $2r$ 倍），但装在里面的总概率不变，所以“单位长度上的密度”要变为原来的 $1/(2r)$。</p>
       </div>
       <p>· <strong>当 $0 &lt; c \le 1$ 时：</strong></p>
       $$P(c) = \frac{\frac{\pi}{2}r}{2r} = \frac{\pi}{4}.$$
@@ -145,44 +139,35 @@
 
   <h3>4. 第 (i) 问结果</h3>
   $$P(c) = \begin{cases} \dfrac{\pi}{4}, &amp; 0 &lt; c \le 1 \\[6pt] \dfrac{\pi}{4} - \arccos\!\left(\dfrac{1}{\sqrt{c}}\right), &amp; 1 &lt; c &lt; 2 \\[6pt] 0, &amp; \text{其他} \end{cases}$$
+  <p>检验归一化：<button type="button" class="qa-btn" data-qa="qa-p1-norm" aria-expanded="false" aria-label="疑问：第二段怎么积分？">?</button></p>
+  <div class="qa-box" id="qa-p1-norm" role="dialog" aria-label="第二段怎么积分？" hidden>
+    <div class="qa-head"><span>第二段 $\int_1^2 \arccos(1/\sqrt{c})\,dc$ 怎么算？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+    <p>令 $u = \arccos(c^{-1/2})$，即 $c = \sec^2 u$，当 $c$ 从 $1$ 走到 $2$ 时 $u$ 从 $0$ 走到 $\frac{\pi}{4}$。分部积分得 $\int_0^{\pi/4} u\,d(\sec^2 u) = [u\sec^2 u]_0^{\pi/4} - \int_0^{\pi/4} \sec^2 u\,du = \frac{\pi}{2} - 1$，于是第二段积分是 $\frac{\pi}{4} - (\frac{\pi}{2} - 1) = 1 - \frac{\pi}{4}$。</p>
+  </div>
+  $$\int_0^1 \frac{\pi}{4}\,dc + \int_1^2 \left[\frac{\pi}{4} - \arccos\!\left(\frac{1}{\sqrt{c}}\right)\right]dc = \frac{\pi}{4} + \left(1 - \frac{\pi}{4}\right) = 1.$$
 
   <h2>第二部分 · 第 (ii) 问：$n$ 和 $m$ 的归一化概率分布</h2>
 
-  <h3>1. 什么叫 $m$ 的概率分布函数</h3>
-  <div class="row">
-    <div>
-      <p>如果 $a$ 和 $b$ 是固定的数，比如 $a = 0.4,\ b = 0.3$，算出来的 $m$ 也是一个固定的值，谈不上概率。但这里 $a$ 和 $b$ 是随机抽出来的。可以把 $m$ 的公式想成一台加工机器：每次随机抓一对 $(a, b)$ 放进去，机器按公式算出一个 $m$。重复抽一万次，就得到一万个不同的 $m$。所以 $m$ 本身也是一个随机变量。</p>
-      <p>输入的 $a, b$ 是均匀抽取的，但经过开方和对数的加工后，$m$ 不再均匀：$0$ 附近的值出现得多，$3$ 以上几乎不出现。$P(m)$ 描述的就是 $m$ 落在各个数值附近的密集程度：<button type="button" class="qa-btn" data-qa="qa-pdm" aria-expanded="false" aria-label="疑问：P(m) 不就是概率吗？为什么还要乘以 dm？">?</button></p>
-      <div class="qa-box" id="qa-pdm" role="dialog" aria-label="P(m) 不就是概率吗？" hidden>
-        <div class="qa-head"><span>$P(m)$ 不就是概率吗？为什么还要乘以 $dm$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>$P(m)$ 本身不是概率，而是概率密度，意思是“单位长度上的概率”。$m$ 可以取连续的任意实数，恰好取到某一个精确值（比如 $m = 1$ 一点不差）的概率是 $0$，所以只能问“$m$ 落在某个区间里的概率”。区间很窄时，这个概率与区间宽度成正比，比例系数就是 $P(m)$，所以要用密度乘以宽度 $dm$ 才得到概率。</p>
-        <p>这和质量密度是一个道理：细杆的线密度 $\rho(x)$ 不是质量，$\rho(x)\,dx$ 才是那一小段的质量。一般区间的概率是曲线下的面积：</p>
-        $$\Pr(m_1 \le m \le m_2) = \int_{m_1}^{m_2} P(m)\,dm.$$
-        <p>举个数：本题答案在 $m = 1$ 处 $P(1) \approx 0.484$，所以 $m$ 落在 $[1.00,\ 1.01]$ 内的概率约为 $0.484 \times 0.01 \approx 0.0048$。也因为它不是概率，$P(m)$ 的值可以大于 $1$，只要曲线下的总面积等于 $1$ 就行。</p>
-      </div>
-      $$\Pr\big(m \text{ 落在 } [m,\ m + dm] \text{ 内}\big) = P(m)\,dm$$
-      <p>把一万个 $m$ 值画成直方图，再把柱顶连成光滑曲线，这条曲线就是 $P(m)$。<button type="button" class="qa-btn" data-qa="qa-term" aria-expanded="false" aria-label="疑问：密度为什么叫“分布函数”？">?</button></p>
-      <div class="qa-box" id="qa-term" role="dialog" aria-label="密度为什么叫分布函数？" hidden>
-        <div class="qa-head"><span>密度为什么叫“分布函数”？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>数学里“分布函数”常指累积分布 $F(m) = \Pr(M \le m)$，而 $P(m)$ 叫概率密度函数。物理类试卷习惯把 $P(m)$ 也叫 probability distribution function。题目说 normalized 也说明它指的是密度，因为只有密度才需要归一化。</p>
-        <p>直方图要变成密度，每根柱子的高度应取“落进这根柱子的样本比例 ÷ 柱宽”。</p>
-      </div>
-    </div>
-    <figure>
-      <canvas id="fig-hist" height="260" aria-label="m 的直方图与 P(m) 曲线"></canvas>
-      <figcaption>2 万对随机 $(a, b)$ 算出的 $m$ 的直方图（柱高已除以样本数和柱宽），曲线是本题最终要求出的 $P(m)$。</figcaption>
-    </figure>
+  <h3>1. 式子 $m$ 为什么也是随机变量</h3>
+  <p>如果 $a$ 和 $b$ 是固定的数，比如 $a = 0.4,\ b = 0.3$，算出来的 $m$ 也是一个固定的值，谈不上概率。但这里 $a$ 和 $b$ 是随机抽出来的。可以把 $m$ 的公式想成一台加工机器：每次随机抓一对 $(a, b)$ 放进去，机器按公式算出一个 $m$。重复抽很多次，就得到一系列不同的 $m$ 值。所以 $m$ 本身也是一个随机变量。</p>
+  <p>和第 (i) 问里的 $P(c)$ 一样，$P(m)$ 是概率密度函数（而不是某一点的概率）：<button type="button" class="qa-btn" data-qa="qa-pdm" aria-expanded="false" aria-label="疑问：为什么说 P(m) 是密度，且必须乘以 dm？">?</button> <button type="button" class="qa-btn" data-qa="qa-term" aria-expanded="false" aria-label="疑问：密度为什么叫“分布函数”？">?</button></p>
+  <div class="qa-box" id="qa-pdm" role="dialog" aria-label="P(m) 不就是概率吗？" hidden>
+    <div class="qa-head"><span>$P(m)$ 不就是概率吗？为什么还要乘以 $dm$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+    <p>连续变量恰好取到某一个精确值的概率是 $0$，只能问“落在某个窄区间里的概率”。用第 (i) 问的结果举个例子：$c = 0.5$ 处的密度 $P(0.5) = \pi/4 \approx 0.785$，所以 $c$ 落在 $[0.50,\ 0.51]$ 内的概率约是 $0.785 \times 0.01 \approx 0.00785$。同样地，求 $m$ 也必须用密度乘以宽度 $dm$ 才得到区间概率。</p>
   </div>
+  <div class="qa-box" id="qa-term" role="dialog" aria-label="密度为什么叫分布函数？" hidden>
+    <div class="qa-head"><span>密度为什么叫“分布函数”？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+    <p>数学里“分布函数”常指累积分布 $F(m) = \Pr(M \le m)$，而 $P(m)$ 叫概率密度函数。物理类试卷习惯把 $P(m)$ 也叫 probability distribution function。题目说 normalized 也说明它指的是密度，因为只有密度才需要归一化。</p>
+  </div>
+  $$\Pr\big(m \text{ 落在 } [m,\ m + dm] \text{ 内}\big) = P(m)\,dm.$$
 
-  <h3>2. 什么叫归一化</h3>
+  <h3>2. 舍弃无效点与重新归一化</h3>
+  <p>和第 (i) 问一样，归一化要求所有可能情况的总概率（曲线下面积）等于 $1$。但到了第 (ii) 问，遇到了一个新情况：根号里是 $-2\ln c / c$。当 $c &gt; 1$ 时 $\ln c &gt; 0$，根号内为负，$m$ 和 $n$ 不是实数。只有落在四分之一单位圆内（$c &lt; 1$）的点能算出实数，这部分面积是 $\pi/4 \approx 78.5\%$；其余约 $21.5\%$ 的点只能丢掉（$c = 1$ 的概率为零，一并丢掉）。</p>
   <div class="row">
     <div>
-      <p>归一化就是让所有可能情况的概率加起来恰好等于 $1$，也就是曲线 $P(m)$ 下方的总面积为 $1$：</p>
-      $$\int_{-\infty}^{+\infty} P(m)\,dm = 1$$
-      <p>它有两个作用。第一，确定曲线前面的常数。若推出 $P(m) \propto e^{-m^2/2}$，这只给出了形状；因为</p>
-      $$\int_0^{\infty} e^{-m^2/2}\,dm = \sqrt{\frac{\pi}{2}} \approx 1.253 \ne 1,$$
-      <p>还要再乘以 $\sqrt{2/\pi}$ 才能当概率用。</p>
-      <p>第二，这道题有一部分点被舍弃了。根号里是 $-2\ln c / c$，当 $c &gt; 1$ 时 $\ln c &gt; 0$，根号内为负，$m$ 不是实数。只有落在四分之一单位圆内（$c &lt; 1$）的点能算出 $m$，这部分面积是 $\pi/4 \approx 78.5\%$；其余约 $21.5\%$ 的点只能丢掉（$c = 1$ 的概率为零，一并丢掉）。如果不补回来，总面积只有 $\pi/4$。所以“归一化”在这里的意思是：只在能算出实数的有效样本里求分布，并把概率按比例放大，即除以 $\pi/4$。</p>
+      <p>如果不把这丢掉的 $21.5\%$ 补回来，算出来的总概率就只有 $\pi/4$ 而不是 $1$。所以“归一化”在这里有两层含义：</p>
+      <p>· <strong>第一步就补回总面积</strong>：只在能算出实数的四分之一圆（$c &lt; 1$）里求分布，把总概率从 $\pi/4$ 放大回 $1$（即除以 $\pi/4$）；</p>
+      <p>· <strong>保证最终积分等于 $1$</strong>：推出来的 $P(n)$ 和 $P(m)$ 系数已经包含这一放大，在 $(0, +\infty)$ 上总积分恰好为 $1$。</p>
     </div>
     <figure>
       <canvas id="fig-accept" height="300" aria-label="单位正方形内被保留和被舍弃的点"></canvas>
@@ -201,7 +186,7 @@
         <p>· 新平面里的输出点 $(n, m)$，横轴是 $n$，纵轴是 $m$。</p>
         <p>“新点 $(n, m)$”指的就是这个输出点。“变换”就是题目给的公式本身，不是另外引入的东西。于是整道题可以换一种说法：输入点在原平面的四分之一圆内均匀分布，问输出点在新平面里怎样分布。</p>
       </div>
-      <p>用 $r$ 表示输入点到原点的距离，$\theta$ 表示它的方向角：<button type="button" class="qa-btn" data-qa="qa-polar" aria-expanded="false" aria-label="疑问：极坐标是又一个平面吗？">?</button></p>
+      <p>沿用第 (i) 问定义的距离 $r$，再补上方向角 $\theta$ 来写出极坐标：<button type="button" class="qa-btn" data-qa="qa-polar" aria-expanded="false" aria-label="疑问：极坐标是又一个平面吗？">?</button></p>
       <div class="qa-box" id="qa-polar" role="dialog" aria-label="极坐标是又一个平面吗？" hidden>
         <div class="qa-head"><span>$(r, \theta)$ 是又一个平面吗？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
         <p>不是。描述平面上一个点的位置有两种方式：直角坐标（横坐标、纵坐标），或者极坐标（到原点的距离、方向角）。极坐标只是同一张图换一种描述方式。所以一共只有两个平面、四组坐标：</p>
@@ -226,9 +211,9 @@
       <p>$r \to 0$ 时 $R \to +\infty$；$r = 1$ 时 $R = 0$；$r &gt; 1$ 时根号内为负，没有实数解。越靠近原点的输入点，输出点被推得越远；靠近单位圆边上的输入点，输出点被拉到原点附近。输出点的极坐标就是 $(R, \theta)$，所以 $R^2 = n^2 + m^2$。输入点与输出点一一对应。<button type="button" class="qa-btn" data-qa="qa-bij" aria-expanded="false" aria-label="疑问：为什么一一对应？">?</button></p>
       <div class="qa-box" id="qa-bij" role="dialog" aria-label="为什么一一对应？" hidden>
         <div class="qa-head"><span>为什么输入点与输出点一一对应？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>方向不变；距离方面，$r$ 越大 $R$ 越小，一个 $r$ 只对应一个 $R$，反过来 $r = e^{-R^2/4}$ 也只有一个。所以一个输入点只对应一个输出点，一个输出点也只来自一个输入点。第 5 步说“两块的概率相等”就依赖这一点。</p>
+        <p>方向不变；距离方面，$r$ 越大 $R$ 越小，一个 $r$ 只对应一个 $R$，反过来 $r = e^{-R^2/4}$ 也只有一个。所以一个输入点只对应一个输出点，一个输出点也只来自一个输入点。后面的第 1 步说“两块的概率相等”就依赖这一点。</p>
       </div>
-      <p>这就是 Marsaglia 极坐标法。它和 Box–Muller 变换 $x = \sqrt{-2\ln u_1}\cos(2\pi u_2)$ 本质相同，只是用 $a/r$、$b/r$ 代替了 $\cos\theta$、$\sin\theta$，所以不用计算三角函数。标准做法取 $a, b \in (-1, 1)$，得到全正态分布；本题 $a, b \in (0, 1)$，$n, m$ 恒为正，得到的是半正态分布。</p>
+      <p>这就是 Marsaglia 极坐标法。它和 Box–Muller 变换 $x = \sqrt{-2\ln u_1}\cos(2\pi u_2)$ 本质相同，只是用 $a/r$、$b/r$ 代替了 $\cos\theta$、$\sin\theta$，所以不用计算三角函数。标准做法取 $a, b \in (-1, 1)$，后面会推导出它产生全正态分布；本题限制 $a, b \in (0, 1)$，因此 $n, m$ 恒为正，最终会得到只取正半轴的半正态分布。</p>
     </div>
     <figure>
       <canvas id="fig-map" height="520" aria-label="同一方向上三个输入点与对应输出点"></canvas>
@@ -239,7 +224,7 @@
   <h3>4. 为什么不直接求 $P(m)$</h3>
   <div class="row">
     <div>
-      <p>如果只有一个随机变量，比如 $y = 2x$，可以直接写 $P(y)\,dy = P(x)\,dx$。但 $m$ 由两个随机数 $a, b$ 决定。在原平面上，所有让 $m$ 落在 $[m, m + dm]$ 内的输入点组成一条弯曲的带子，直接求它的面积很麻烦。</p>
+      <p>在第 (i) 问里，$c = r^2$ 只随一个变量 $r$ 变化，所以可以直接写 $P(c)\,dc = P(r)\,dr$。但这里 $m$ 同时由两个随机数 $a, b$ 决定。在原平面上，所有让 $m$ 落在 $[m, m + dm]$ 内的输入点组成一条弯曲的带子，直接求它的面积很麻烦。</p>
       <p>题目同时给了 $m$ 的搭档 $n$，这提供了一条更好走的路：</p>
       <p>1. 先求输出点 $(n, m)$ 落在小方格 $[n, n + dn] \times [m, m + dm]$ 内的概率 $P(n, m)\,dn\,dm$；<button type="button" class="qa-btn" data-qa="qa-2d" aria-expanded="false" aria-label="疑问：二维密度 P(n, m) 是什么意思？">?</button></p>
       <div class="qa-box" id="qa-2d" role="dialog" aria-label="二维密度是什么意思？" hidden>
@@ -316,7 +301,7 @@
     </div>
     <figure>
       <canvas id="fig-radial" height="420" aria-label="距离 r 的密度与距离 R 的密度"></canvas>
-      <figcaption>上：$r$ 的密度 $2r$。下：$R$ 的密度 $R\,e^{-R^2/2}$（已对 $\theta$ 积分）。橙色是第 1 步那个扇环对应的两段，面积都等于 $0.65^2 - 0.55^2 = 0.120$，这就是概率守恒。</figcaption>
+      <figcaption>上：$r$ 的密度 $2r$。下：$R$ 的密度 $R\,e^{-R^2/2}$（已对 $\theta$ 积分）。橙色对应第 1 步所取的半径区间 $r \in [0.55, 0.65]$（对 $\theta$ 从 $0$ 积到 $\pi/2$ 后代表整个圆环，而不是 $10^\circ$ 的小扇环），两段面积都等于 $0.65^2 - 0.55^2 = 0.120$，这就是概率守恒。</figcaption>
     </figure>
   </div>
 
@@ -338,7 +323,7 @@
       <p>代入高斯积分 $\displaystyle\int_0^{+\infty} e^{-n^2/2}\, dn = \sqrt{\frac{\pi}{2}}$：<button type="button" class="qa-btn" data-qa="qa-gauss" aria-expanded="false" aria-label="疑问：这个积分是怎么来的？">?</button></p>
       <div class="qa-box" id="qa-gauss" role="dialog" aria-label="高斯积分是怎么来的？" hidden>
         <div class="qa-head"><span>这个积分是怎么来的？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>记 $I = \int_0^{\infty} e^{-x^2/2}\,dx$。单独算 $I$ 算不出来，但 $I^2$ 可以写成第一象限上的二重积分，再用和第 5 步一样的极坐标面积 $R\,dR\,d\theta$：</p>
+        <p>记 $I = \int_0^{\infty} e^{-x^2/2}\,dx$。单独算 $I$ 算不出来，但 $I^2$ 可以写成第一象限上的二重积分，再用和第 1 步一样的极坐标面积 $R\,dR\,d\theta$：</p>
         $$I^2 = \int_0^{\infty}\!\!\int_0^{\infty} e^{-(x^2 + y^2)/2}\,dx\,dy = \int_0^{\pi/2}\!\! d\theta \int_0^{\infty} e^{-R^2/2}\, R\,dR = \frac{\pi}{2},$$
         <p>所以 $I = \sqrt{\pi/2}$。</p>
       </div>
@@ -352,17 +337,25 @@
   </div>
 
   <h3>8. 结果</h3>
-  $$P(n) = \begin{cases} \sqrt{\dfrac{2}{\pi}}\, e^{-n^2/2}, &amp; n &gt; 0 \\[6pt] 0, &amp; n \le 0 \end{cases}
-    \qquad
-    P(m) = \begin{cases} \sqrt{\dfrac{2}{\pi}}\, e^{-m^2/2}, &amp; m &gt; 0 \\[6pt] 0, &amp; m \le 0 \end{cases}$$
-  <p>$n \le 0$、$m \le 0$ 时密度为 $0$。<button type="button" class="qa-btn" data-qa="qa-neg" aria-expanded="false" aria-label="疑问：为什么 n ≤ 0 时为 0？">?</button></p>
-  <div class="qa-box" id="qa-neg" role="dialog" aria-label="为什么 n ≤ 0 时为 0？" hidden>
-    <div class="qa-head"><span>为什么 $n \le 0$ 时为 $0$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-    <p>$a, b &gt; 0$，根号又不小于 $0$，所以算出来的 $n, m$ 不可能是负数，负半轴上没有概率。</p>
+  <div class="row">
+    <div>
+      $$P(n) = \begin{cases} \sqrt{\dfrac{2}{\pi}}\, e^{-n^2/2}, &amp; n &gt; 0 \\[6pt] 0, &amp; n \le 0 \end{cases}
+        \qquad
+        P(m) = \begin{cases} \sqrt{\dfrac{2}{\pi}}\, e^{-m^2/2}, &amp; m &gt; 0 \\[6pt] 0, &amp; m \le 0 \end{cases}$$
+      <p>$n \le 0$、$m \le 0$ 时密度为 $0$。<button type="button" class="qa-btn" data-qa="qa-neg" aria-expanded="false" aria-label="疑问：为什么 n ≤ 0 时为 0？">?</button></p>
+      <div class="qa-box" id="qa-neg" role="dialog" aria-label="为什么 n ≤ 0 时为 0？" hidden>
+        <div class="qa-head"><span>为什么 $n \le 0$ 时为 $0$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>$a, b &gt; 0$，根号又不小于 $0$，所以算出来的 $n, m$ 不可能是负数，负半轴上没有概率。</p>
+      </div>
+      <p>检验归一化：</p>
+      $$\int_0^{\infty} \sqrt{\frac{2}{\pi}}\, e^{-n^2/2}\, dn = \sqrt{\frac{2}{\pi}}\cdot\sqrt{\frac{\pi}{2}} = 1.$$
+      <p>并且 $P(n, m) = P(n)\,P(m)$，说明 $n$ 和 $m$ 相互独立。它们服从半正态分布：标准正态分布 $\mathcal{N}(0, 1)$ 只保留正半轴，再乘以 $2$ 使总面积回到 $1$。所以系数是 $\sqrt{2/\pi}$，而不是全正态的 $1/\sqrt{2\pi}$。</p>
+    </div>
+    <figure>
+      <canvas id="fig-hist" height="260" aria-label="m 的实验直方图与半正态曲线对比"></canvas>
+      <figcaption>投掷 2 万对随机 $(a, b)$ 中落在 $c &lt; 1$ 内的约 $1.57$ 万个有效点算出的 $m$ 直方图（柱高 $=$ 落入该柱的有效样本比例 $\div$ 柱宽），橙色曲线是本节推导出的 $P(m)$。</figcaption>
+    </figure>
   </div>
-  <p>检验归一化：</p>
-  $$\int_0^{\infty} \sqrt{\frac{2}{\pi}}\, e^{-n^2/2}\, dn = \sqrt{\frac{2}{\pi}}\cdot\sqrt{\frac{\pi}{2}} = 1.$$
-  <p>并且 $P(n, m) = P(n)\,P(m)$，说明 $n$ 和 $m$ 相互独立。它们服从半正态分布：标准正态分布 $\mathcal{N}(0, 1)$ 只保留正半轴，再乘以 $2$ 使总面积回到 $1$。所以系数是 $\sqrt{2/\pi}$，而不是全正态的 $1/\sqrt{2\pi}$。</p>
 </main>
 <script>
 (() => {
@@ -744,7 +737,7 @@
         ctx.lineWidth = 3;
         ctx.stroke();
         ctx.restore();
-        labelAt(ctx, plot, 0.84, 0.84, maxCoord, 'L(r)', arcColor, 6, -4);
+        labelAt(ctx, plot, 0.74, 0.74, maxCoord, 'L(r)', arcColor, -28, 0);
         labelAt(ctx, plot, 1.0, yInt, maxCoord, 'a=1', t.text, 4, 0);
       }
 
@@ -853,7 +846,7 @@
       const d = cnt / (total * binW);
       const y = bottom.bottom - (d / yMaxC) * (bottom.bottom - bottom.top);
       const barColor = idx < 10 ? t.colors.blue : t.colors.orange;
-      ctx.fillStyle = idx < 10 ? 'rgba(96,165,250,0.28)' : 'rgba(251,191,36,0.28)';
+      ctx.fillStyle = `${barColor}47`;
       ctx.strokeStyle = barColor;
       ctx.lineWidth = 0.8;
       ctx.fillRect(x0, y, Math.max(0, x1 - x0), bottom.bottom - y);
