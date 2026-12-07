@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>第 (ii) 问：n 和 m 的归一化概率分布</title>
+  <title>Question 1：c 的分布与 n, m 的半正态分布</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -19,7 +19,13 @@
     }
     main { max-width: 1080px; margin: 0 auto; padding: 24px 24px 80px; }
     h1 { font-size: 1.6em; }
-    h2 { font-size: 1.25em; margin-top: 2.2em; }
+    h2 {
+      font-size: 1.36em;
+      margin-top: 2.5em;
+      padding-top: 0.9em;
+      border-top: 1px solid rgba(128, 128, 128, 0.3);
+    }
+    h3 { font-size: 1.18em; margin-top: 2em; }
     .row {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 380px;
@@ -74,15 +80,75 @@
   <p>(i) What is the normalized probability distribution function $P(c)$ of random number $c$?</p>
   <p>(ii) What are the normalized probability distribution functions $P(n)$ and $P(m)$ for random numbers $n = a\sqrt{-2\frac{\ln c}{c}}$ and $m = b\sqrt{-2\frac{\ln c}{c}}$, respectively?</p>
 
-  <h1>第 (ii) 问：$n$ 和 $m$ 的归一化概率分布</h1>
-  <p>本页只讲第 (ii) 问。正文中的 <button type="button" class="qa-btn qa-demo" tabindex="-1" aria-hidden="true">?</button> 图标可以点开，里面是对该处的补充解释。</p>
+  <h1>Question 1：随机变量 $c$、$n$ 和 $m$ 的归一化概率分布</h1>
+  <p>本页依次讲解第 (i) 问与第 (ii) 问。正文中的 <button type="button" class="qa-btn qa-demo" tabindex="-1" aria-hidden="true">?</button> 图标可以点开，里面是对该处的补充解释。</p>
   <p>按这类题的常规假设，$a$ 与 $b$ 相互独立，所以点 $(a, b)$ 在单位正方形 $(0,1)^2$ 上均匀分布，联合概率密度 $p(a, b) = 1$。<button type="button" class="qa-btn" data-qa="qa-notation" aria-expanded="false" aria-label="疑问：为什么有这么多个 P？">?</button></p>
   <div class="qa-box" id="qa-notation" role="dialog" aria-label="为什么有这么多个 P？" hidden>
     <div class="qa-head"><span>为什么有这么多个 $P$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-    <p>下文的 $P(\,\cdot\,)$ 或 $p(\,\cdot\,)$ 都表示“括号里那个随机变量的概率密度”。$P(m)$、$P(n)$、$P(n, m)$、$p(a, b)$ 是不同的函数，只是共用了同一个字母，看括号里写的是谁就知道说的是哪一个。</p>
+    <p>下文的 $P(\,\cdot\,)$ 或 $p(\,\cdot\,)$ 都表示“括号里那个随机变量的概率密度”。$P(c)$、$P(r)$、$P(m)$、$P(n)$、$P(n, m)$、$p(a, b)$ 是不同的函数，只是共用了同一个字母，看括号里写的是谁就知道说的是哪一个。</p>
   </div>
 
-  <h2>1. 什么叫 $m$ 的概率分布函数</h2>
+  <h2>第一部分 · 第 (i) 问：$c = a^2 + b^2$ 的归一化概率分布 $P(c)$</h2>
+
+  <h3>1. 样本范围与“距离 $r$”视角</h3>
+  <p>第 (i) 问只求 $c = a^2 + b^2$ 的分布。不管 $(a, b)$ 落在 $(0, 1)^2$ 的哪个角落，平方相加都是正实数，因此这里<strong>不舍弃点</strong>，整个正方形内的点都保留，$c$ 的取值范围是 $(0, 2)$。<button type="button" class="qa-btn" data-qa="qa-p1-range" aria-expanded="false" aria-label="疑问：为什么第(i)问不用丢掉 c ≥ 1 的点？">?</button></p>
+  <div class="qa-box" id="qa-p1-range" role="dialog" aria-label="为什么第(i)问不用丢掉 c ≥ 1 的点？" hidden>
+    <div class="qa-head"><span>为什么第 (i) 问不用丢掉 $c \ge 1$ 的点？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+    <p>第 (i) 问只定义到 $c = a^2 + b^2$，题干并没有附加 $c &lt; 1$ 的条件，所有 $a, b \in (0, 1)$ 都能算出合法的 $c \in (0, 2)$。只有到第 (ii) 问出现 $\sqrt{-2\ln c / c}$ 时，$c &gt; 1$ 才会让根号内为负，所以那时才需要把 $c \ge 1$ 舍弃。</p>
+    <p>（注：若题目本意是在第 (i) 问就仅考虑圆内 $0 &lt; c &lt; 1$ 的条件分布，把 $P(c)=\pi/4$ 除以圆面积 $\pi/4$ 归一化，便直接得到均匀分布 $P(c \mid c &lt; 1) = 1$。）</p>
+  </div>
+  <p>思考和画图时，把点 $(a, b)$ 到原点的距离记作 $r$，于是 $r^2 = a^2 + b^2 = c$，距离的范围是 $r \in (0, \sqrt{2})$。我们先求距离 $r$ 的密度 $P(r)$，再换回 $c = r^2$ 的密度 $P(c)$。</p>
+
+  <h3>2. 为什么 $P(r)$ 就等于正方形内的圆弧长</h3>
+  <div class="row">
+    <div>
+      <p>取一个很窄的距离区间 $[r,\ r + dr]$，它在平面上是一个极薄的圆环条带。设这段圆弧落在单位正方形 $(0, 1)^2$ 内部的长度为 $L(r)$。这块薄条带的面积约等于“弧长 $\times$ 厚度 $= L(r)\,dr$”。因为正方形内密度 $p(a, b) = 1$，面积就是概率，所以：</p>
+      $$P(r)\,dr = L(r)\,dr \quad\Longrightarrow\quad P(r) = L(r).$$
+      <p>看右图，弧长 $L(r)$ 按半径是否超出正方形边界分成两段：</p>
+      <p><strong>第一段 $0 &lt; r \le 1$（即 $0 &lt; c \le 1$）：</strong>四分之一圆弧全部落在正方形内部，圆心角是完整的 $\dfrac{\pi}{2}$，所以弧长是</p>
+      $$P(r) = L(r) = \frac{\pi}{2} r.$$
+      <p><strong>第二段 $1 &lt; r &lt; \sqrt{2}$（即 $1 &lt; c &lt; 2$）：</strong>圆弧太长，左右穿出 $a = 1$、上下穿出 $b = 1$。在右边界 $a = 1$ 处，$\cos\alpha = \dfrac{1}{r}$，所以上下两端各被截掉角度 $\alpha = \arccos\!\left(\dfrac{1}{r}\right)$，正方形内剩下的圆心角为 $\Delta\theta = \dfrac{\pi}{2} - 2\alpha$，弧长是<button type="button" class="qa-btn" data-qa="qa-p1-cdf" aria-expanded="false" aria-label="疑问：用面积求导法怎么算第(i)问？">?</button></p>
+      <div class="qa-box" id="qa-p1-cdf" role="dialog" aria-label="用面积求导法怎么算第(i)问？" hidden>
+        <div class="qa-head"><span>也可以用累积面积 $F(c)$ 求导来算吗？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>可以，两种方法结果完全相同。设 $F(c) = \Pr(a^2+b^2 \le c)$：</p>
+        <p>· 当 $0 &lt; c \le 1$ 时，$F(c) = \frac{\pi}{4}c$，求导得 $P(c) = \frac{\pi}{4}$。</p>
+        <p>· 当 $1 &lt; c &lt; 2$ 时，阴影由两个直角边为 $1$ 和 $\sqrt{c-1}$ 的三角形加上中间夹角为 $\frac{\pi}{2}-2\alpha$ 的扇形拼成，即 $F(c) = \sqrt{c-1} + \frac{\pi c}{4} - c\arccos(c^{-1/2})$。对 $c$ 求导时 $\frac{1}{2\sqrt{c-1}}$ 正好抵消，同样得到 $\frac{\pi}{4} - \arccos(1/\sqrt{c})$。</p>
+      </div>
+      $$P(r) = L(r) = r\left(\frac{\pi}{2} - 2\arccos\frac{1}{r}\right).$$
+    </div>
+    <figure>
+      <canvas id="fig-p1-geom" height="520" aria-label="第(i)问单位正方形内圆弧长度两段情况"></canvas>
+      <figcaption>上：$0 &lt; r \le 1$，四分之一圆弧全在正方形内，弧长 $(\pi/2)r$。下：$1 &lt; r &lt; \sqrt{2}$，红色虚线部分超出正方形被截掉，只剩中间橙色圆弧。</figcaption>
+    </figure>
+  </div>
+
+  <h3>3. 从 $P(r)$ 换算回 $P(c)$</h3>
+  <div class="row">
+    <div>
+      <p>同一个薄圆环，写成距离是 $[r,\ r+dr]$，写成 $c = r^2$ 是 $[c,\ c+dc]$。两边微分得 $dc = 2r\,dr$，即 $dr = \dfrac{dc}{2r}$。由概率相等 $P(c)\,dc = P(r)\,dr$，只需把上面两段的 $P(r)$ <strong>除以 $2r$</strong>：<button type="button" class="qa-btn" data-qa="qa-p1-2r" aria-expanded="false" aria-label="疑问：为什么除以 2r 就能得到 P(c)？怎么检验归一化？">?</button></p>
+      <div class="qa-box" id="qa-p1-2r" role="dialog" aria-label="为什么除以 2r 就能得到 P(c)？" hidden>
+        <div class="qa-head"><span>为什么除以 $2r$？怎么检验 $P(c)$ 已归一化？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p>区间 $[r, r+dr]$ 换成 $c = r^2$ 后，区间宽度变成了 $dc = 2r\,dr$（放大了 $2r$ 倍），但装在里面的总概率不变，所以“单位长度上的密度”必须缩小 $2r$ 倍。</p>
+        <p>检验总积分：第一段 $\int_0^1 \frac{\pi}{4}\,dc = \frac{\pi}{4}$；第二段令 $u = \arccos(c^{-1/2})$（即 $c = \sec^2 u$），分部积分可得 $\int_1^2 \big[\frac{\pi}{4} - \arccos(c^{-1/2})\big]\,dc = 1 - \frac{\pi}{4}$。两段相加恰好等于 $1$。</p>
+      </div>
+      <p>· <strong>当 $0 &lt; c \le 1$ 时：</strong></p>
+      $$P(c) = \frac{\frac{\pi}{2}r}{2r} = \frac{\pi}{4}.$$
+      <p>（$P(r)$ 里的 $r$ 恰好被 $2r$ 约掉了，因此圆内 $P(c)$ 变成一段平直的常数！）</p>
+      <p>· <strong>当 $1 &lt; c &lt; 2$ 时：</strong></p>
+      $$P(c) = \frac{r\left(\frac{\pi}{2} - 2\arccos\frac{1}{r}\right)}{2r} = \frac{\pi}{4} - \arccos\left(\frac{1}{\sqrt{c}}\right).$$
+    </div>
+    <figure>
+      <canvas id="fig-p1-curves" height="520" aria-label="P(r) 与 P(c) 密度曲线及直方图验证"></canvas>
+      <figcaption>上：距离密度 $P(r)$，先线性上升到 $r=1$ 再下降到 $\sqrt{2}$。下：除以 $2r$ 后的 $P(c)$ 曲线，叠加 2 万个随机点 $c=a^2+b^2$ 的直方图验证。</figcaption>
+    </figure>
+  </div>
+
+  <h3>4. 第 (i) 问结果</h3>
+  $$P(c) = \begin{cases} \dfrac{\pi}{4}, &amp; 0 &lt; c \le 1 \\[6pt] \dfrac{\pi}{4} - \arccos\!\left(\dfrac{1}{\sqrt{c}}\right), &amp; 1 &lt; c &lt; 2 \\[6pt] 0, &amp; \text{其他} \end{cases}$$
+
+  <h2>第二部分 · 第 (ii) 问：$n$ 和 $m$ 的归一化概率分布</h2>
+
+  <h3>1. 什么叫 $m$ 的概率分布函数</h3>
   <div class="row">
     <div>
       <p>如果 $a$ 和 $b$ 是固定的数，比如 $a = 0.4,\ b = 0.3$，算出来的 $m$ 也是一个固定的值，谈不上概率。但这里 $a$ 和 $b$ 是随机抽出来的。可以把 $m$ 的公式想成一台加工机器：每次随机抓一对 $(a, b)$ 放进去，机器按公式算出一个 $m$。重复抽一万次，就得到一万个不同的 $m$。所以 $m$ 本身也是一个随机变量。</p>
@@ -108,7 +174,7 @@
     </figure>
   </div>
 
-  <h2>2. 什么叫归一化</h2>
+  <h3>2. 什么叫归一化</h3>
   <div class="row">
     <div>
       <p>归一化就是让所有可能情况的概率加起来恰好等于 $1$，也就是曲线 $P(m)$ 下方的总面积为 $1$：</p>
@@ -124,7 +190,7 @@
     </figure>
   </div>
 
-  <h2>3. $n$ 和 $m$ 在几何上做了什么</h2>
+  <h3>3. $n$ 和 $m$ 在几何上做了什么</h3>
   <div class="row">
     <div>
       <p>题目的公式把每一对 $(a, b)$ 算成一对 $(n, m)$。把 $(a, b)$ 看成原平面上的输入点，把 $(n, m)$ 看成新平面上的输出点，这个从输入点到输出点的对应关系就叫变换。<button type="button" class="qa-btn" data-qa="qa-planes" aria-expanded="false" aria-label="疑问：原平面、新平面、新点 (n, m) 都是什么？">?</button></p>
@@ -170,7 +236,7 @@
     </figure>
   </div>
 
-  <h2>4. 为什么不直接求 $P(m)$</h2>
+  <h3>4. 为什么不直接求 $P(m)$</h3>
   <div class="row">
     <div>
       <p>如果只有一个随机变量，比如 $y = 2x$，可以直接写 $P(y)\,dy = P(x)\,dx$。但 $m$ 由两个随机数 $a, b$ 决定。在原平面上，所有让 $m$ 落在 $[m, m + dm]$ 内的输入点组成一条弯曲的带子，直接求它的面积很麻烦。</p>
@@ -189,7 +255,7 @@
     </figure>
   </div>
 
-  <h2>5. 第 1 步：原平面上一小块的概率</h2>
+  <h3>5. 第 1 步：原平面上一小块的概率</h3>
   <div class="row">
     <div>
       <p>依据是概率守恒：新平面里一小块的概率，等于原平面里与它对应的那一小块的概率。<button type="button" class="qa-btn" data-qa="qa-conserve" aria-expanded="false" aria-label="疑问：为什么两块的概率相等？第 1、2 步在做什么？">?</button></p>
@@ -222,7 +288,7 @@
     </figure>
   </div>
 
-  <h2>6. 第 2 步：换成新平面的坐标</h2>
+  <h3>6. 第 2 步：换成新平面的坐标</h3>
   <div class="row">
     <div>
       <p>新小块与原小块方向相同，距离满足 $R = \sqrt{-4\ln r}$。反解出旧距离：</p>
@@ -254,7 +320,7 @@
     </figure>
   </div>
 
-  <h2>7. 第 3 步：把 $n$ 积分掉</h2>
+  <h3>7. 第 3 步：把 $n$ 积分掉</h3>
   <div class="row">
     <div>
       <p>$m$ 落在 $[m, m + dm]$ 内的概率 $P(m)\,dm$，等于横跨整个 $n \in (0, +\infty)$、高度固定为 $dm$ 的长条上所有小方格的概率之和（把长条沿 $n$ 切开并求和，只留 $m$）：<button type="button" class="qa-btn" data-qa="qa-marg" aria-expanded="false" aria-label="疑问：为什么 P(m) dm 等于积分，为什么对 n 积分？">?</button></p>
@@ -285,7 +351,7 @@
     </figure>
   </div>
 
-  <h2>8. 结果</h2>
+  <h3>8. 结果</h3>
   $$P(n) = \begin{cases} \sqrt{\dfrac{2}{\pi}}\, e^{-n^2/2}, &amp; n &gt; 0 \\[6pt] 0, &amp; n \le 0 \end{cases}
     \qquad
     P(m) = \begin{cases} \sqrt{\dfrac{2}{\pi}}\, e^{-m^2/2}, &amp; m &gt; 0 \\[6pt] 0, &amp; m \le 0 \end{cases}$$
@@ -584,6 +650,250 @@
     if (!canvas) return;
     records.push({ canvas, draw });
   }
+
+  addCanvas('fig-p1-geom', (canvas) => {
+    const { ctx, width, height } = getSize(canvas);
+    const t = theme();
+    const cellHeight = height / 2;
+    const maxCoord = 1.45;
+
+    function drawPart1Cell(cellTop, r, title, fillColor, arcColor, clippedMode) {
+      const plot = stackedSquarePlot(width, cellTop, cellHeight);
+      drawSquareAxes(ctx, plot, maxCoord, [0, 0.5, 1], [0, 0.5, 1], 'a', t);
+      ctx.save();
+      ctx.translate(plot.left - 30, (plot.top + plot.bottom) / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
+      ctx.fillStyle = t.text;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('b', 0, 0);
+      ctx.restore();
+
+      const unitEnd = mapPoint(plot, 1, 1, maxCoord);
+      const unitW = unitEnd.x - plot.left;
+      const unitH = plot.bottom - unitEnd.y;
+      const rPx = (r / maxCoord) * plot.size;
+
+      // Fill {a^2 + b^2 <= r^2} \cap [0, 1]^2
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(plot.left, unitEnd.y, unitW, unitH);
+      ctx.clip();
+      ctx.beginPath();
+      ctx.moveTo(plot.left, plot.bottom);
+      ctx.arc(plot.left, plot.bottom, rPx, 0, -Math.PI / 2, true);
+      ctx.closePath();
+      ctx.fillStyle = `${fillColor}29`;
+      ctx.fill();
+      ctx.restore();
+
+      // Unit square boundary [0, 1]^2
+      ctx.save();
+      ctx.strokeStyle = t.text;
+      ctx.lineWidth = 1.3;
+      ctx.strokeRect(plot.left, unitEnd.y, unitW, unitH);
+      ctx.restore();
+
+      if (!clippedMode) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(plot.left, plot.bottom, rPx, 0, -Math.PI / 2, true);
+        ctx.strokeStyle = arcColor;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+        ctx.restore();
+        labelAt(ctx, plot, 0.52, 0.52, maxCoord, 'L(r) = (π/2)r', arcColor, 4, -4);
+      } else {
+        drawQuarterCircle(ctx, plot, 1, maxCoord, t.grid, [4, 4]);
+        const alpha = Math.acos(1 / r);
+        const yInt = Math.sqrt(r * r - 1);
+
+        // Clipped-out red dashed arcs
+        ctx.save();
+        ctx.strokeStyle = t.colors.red;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.arc(plot.left, plot.bottom, rPx, 0, -alpha, true);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(plot.left, plot.bottom, rPx, -(Math.PI / 2 - alpha), -Math.PI / 2, true);
+        ctx.stroke();
+        ctx.restore();
+
+        // Rays to square intersections
+        drawRay(ctx, plot, alpha, maxCoord, t.guide, [3, 3], r);
+        drawRay(ctx, plot, Math.PI / 2 - alpha, maxCoord, t.guide, [3, 3], r);
+
+        // Angle arc for alpha
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(plot.left, plot.bottom, 0.28 * plot.size, 0, -alpha, true);
+        ctx.strokeStyle = t.colors.red;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+        labelAt(ctx, plot, 0.43 * Math.cos(alpha * 0.5), 0.43 * Math.sin(alpha * 0.5), maxCoord, 'α', t.colors.red, 2, 0);
+
+        // Kept arc inside square
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(plot.left, plot.bottom, rPx, -alpha, -(Math.PI / 2 - alpha), true);
+        ctx.strokeStyle = arcColor;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.restore();
+        labelAt(ctx, plot, 0.84, 0.84, maxCoord, 'L(r)', arcColor, 6, -4);
+        labelAt(ctx, plot, 1.0, yInt, maxCoord, 'a=1', t.text, 4, 0);
+      }
+
+      drawCornerLabel(ctx, plot, title, t);
+    }
+
+    drawPart1Cell(0, 0.70, '0 < r ≤ 1（全在正方形内）', t.colors.blue, t.colors.blue, false);
+    drawPart1Cell(cellHeight, 1.15, '1 < r < √2（两端被截断）', t.colors.orange, t.colors.orange, true);
+  });
+
+  addCanvas('fig-p1-curves', (canvas) => {
+    const { ctx, width, height } = getSize(canvas);
+    const t = theme();
+    const cellHeight = height / 2;
+
+    // Top: P(r)
+    const top = graphPlot(width, 0, cellHeight);
+    const prFn = (r) => {
+      if (r <= 0 || r >= Math.SQRT2) return 0;
+      if (r <= 1) return (Math.PI / 2) * r;
+      return r * (Math.PI / 2 - 2 * Math.acos(Math.min(1, 1 / r)));
+    };
+    drawGraphAxes(ctx, top, 1.5, 1.8, [0, 0.5, 1], [0, 0.8, 1.6], 'r', t);
+    ctx.save();
+    ctx.font = '12px sans-serif';
+    ctx.fillStyle = t.text;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText('√2', top.left + (Math.SQRT2 / 1.5) * (top.right - top.left), top.bottom + 4);
+    ctx.restore();
+
+    // r = 1 vertical guide
+    const r1X = top.left + (1 / 1.5) * (top.right - top.left);
+    ctx.save();
+    ctx.strokeStyle = t.guide;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(r1X, top.top);
+    ctx.lineTo(r1X, top.bottom);
+    ctx.stroke();
+    ctx.restore();
+
+    // Draw P(r) in two colored segments
+    ctx.save();
+    ctx.beginPath();
+    for (let i = 0; i <= 100; i += 1) {
+      const r = i / 100;
+      const x = top.left + (r / 1.5) * (top.right - top.left);
+      const y = top.bottom - (prFn(r) / 1.8) * (top.bottom - top.top);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = t.colors.blue;
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    ctx.beginPath();
+    for (let i = 0; i <= 100; i += 1) {
+      const r = 1 + (i / 100) * (Math.SQRT2 - 1);
+      const x = top.left + (r / 1.5) * (top.right - top.left);
+      const y = top.bottom - (prFn(r) / 1.8) * (top.bottom - top.top);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = t.colors.orange;
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.save();
+    ctx.font = '12px sans-serif';
+    ctx.fillStyle = t.text;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('P(r) = 弧长 L(r)', top.left + 8, top.top + 4);
+    ctx.restore();
+
+    // Bottom: P(c) + Monte Carlo histogram
+    const bottom = graphPlot(width, cellHeight, cellHeight);
+    const pcFn = (c) => {
+      if (c <= 0 || c >= 2) return 0;
+      if (c <= 1) return Math.PI / 4;
+      return Math.PI / 4 - Math.acos(Math.min(1, 1 / Math.sqrt(c)));
+    };
+    const xMaxC = 2.1;
+    const yMaxC = 1.05;
+    const binW = 0.1;
+    const binsC = new Array(20).fill(0);
+    const rng = mulberry32(3);
+    const total = 20000;
+    for (let i = 0; i < total; i += 1) {
+      const a = rng();
+      const b = rng();
+      const c = a * a + b * b;
+      const idx = Math.min(19, Math.floor(c / binW));
+      binsC[idx] += 1;
+    }
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(bottom.left, bottom.top, bottom.right - bottom.left, bottom.bottom - bottom.top);
+    ctx.clip();
+    binsC.forEach((cnt, idx) => {
+      const x0 = bottom.left + ((idx * binW) / xMaxC) * (bottom.right - bottom.left);
+      const x1 = bottom.left + (((idx + 1) * binW) / xMaxC) * (bottom.right - bottom.left);
+      const d = cnt / (total * binW);
+      const y = bottom.bottom - (d / yMaxC) * (bottom.bottom - bottom.top);
+      const barColor = idx < 10 ? t.colors.blue : t.colors.orange;
+      ctx.fillStyle = idx < 10 ? 'rgba(96,165,250,0.28)' : 'rgba(251,191,36,0.28)';
+      ctx.strokeStyle = barColor;
+      ctx.lineWidth = 0.8;
+      ctx.fillRect(x0, y, Math.max(0, x1 - x0), bottom.bottom - y);
+      ctx.strokeRect(x0, y, Math.max(0, x1 - x0), bottom.bottom - y);
+    });
+
+    // Theoretical P(c) line segments
+    const c1X = bottom.left + (1 / xMaxC) * (bottom.right - bottom.left);
+    const pi4Y = bottom.bottom - (Math.PI / 4 / yMaxC) * (bottom.bottom - bottom.top);
+    ctx.beginPath();
+    ctx.moveTo(bottom.left, pi4Y);
+    ctx.lineTo(c1X, pi4Y);
+    ctx.strokeStyle = t.colors.blue;
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+
+    ctx.beginPath();
+    for (let i = 0; i <= 100; i += 1) {
+      const c = 1 + (i / 100);
+      const x = bottom.left + (c / xMaxC) * (bottom.right - bottom.left);
+      const y = bottom.bottom - (pcFn(c) / yMaxC) * (bottom.bottom - bottom.top);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = t.colors.orange;
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+    ctx.restore();
+
+    drawGraphAxes(ctx, bottom, xMaxC, yMaxC, [0, 0.5, 1, 1.5, 2], [0, 0.4, 0.8], 'c = r²', t);
+    ctx.save();
+    ctx.font = '12px sans-serif';
+    ctx.fillStyle = t.text;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'top';
+    ctx.fillText('P(c) = P(r)/(2r) vs 直方图', bottom.right - 6, bottom.top + 4);
+    ctx.fillStyle = t.colors.blue;
+    ctx.fillText('π/4 ≈ 0.785', c1X - 4, pi4Y - 16);
+    ctx.restore();
+  });
 
   addCanvas('fig-hist', (canvas) => {
     const { ctx, width, height } = getSize(canvas);
