@@ -257,13 +257,16 @@
   <h2>7. 第 3 步：把 $n$ 积分掉</h2>
   <div class="row">
     <div>
-      <p>$m$ 落在 $[m, m + dm]$ 内的概率 $P(m)\,dm$，等于横跨整个 $n \in (0, +\infty)$、宽度为 $dm$ 的长条上所有小方格的概率之和：<button type="button" class="qa-btn" data-qa="qa-marg" aria-expanded="false" aria-label="疑问：为什么积分掉 n 就得到 P(m)？">?</button></p>
-      <div class="qa-box" id="qa-marg" role="dialog" aria-label="为什么积分掉 n 就得到 P(m)？" hidden>
-        <div class="qa-head"><span>为什么积分掉 $n$ 就得到 $P(m)$？为什么从 $0$ 积到 $\infty$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>“$m$ 落在 $[m, m + dm]$ 内”这件事不管 $n$ 是多少，对应新平面里的一条横条：$m$ 在 $[m, m + dm]$，$n$ 取遍所有可能的值。把横条切成许多小方格，横条的概率就是所有小方格概率之和，求和就是积分。</p>
-        <p>因为 $a &gt; 0$，$n$ 总是正的，所以 $n$ 的范围是 $(0, +\infty)$。</p>
+      <p>$m$ 落在 $[m, m + dm]$ 内的概率 $P(m)\,dm$，等于横跨整个 $n \in (0, +\infty)$、高度固定为 $dm$ 的长条上所有小方格的概率之和（把长条沿 $n$ 切开并求和，只留 $m$）：<button type="button" class="qa-btn" data-qa="qa-marg" aria-expanded="false" aria-label="疑问：为什么 P(m) dm 等于积分，为什么对 n 积分？">?</button></p>
+      <div class="qa-box" id="qa-marg" role="dialog" aria-label="为什么 P(m) dm 等于积分，为什么对 n 积分？" hidden>
+        <div class="qa-head"><span>为什么 $P(m)\,dm = \int P(n, m)\,dn\,dm$？为什么对 $n$ 积分？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
+        <p><strong>1. 为什么等于这个积分？</strong></p>
+        <p>“$m$ 落在 $[m, m + dm]$ 内”只卡住纵坐标，不管横坐标 $n$ 在哪，所以它就是右图上方整条橙色横条的总概率。把横条沿横轴切成一排互不重叠的小方格，每格面积 $dn\,dm$，概率是 $P(n, m)\,dn\,dm$。整条长条的概率等于所有小格概率之和，切细取极限就是 $\int_0^{+\infty} P(n, m)\,dn\,dm$。</p>
+        <p>式子右边虽然有两个微分号，但只有一个积分号——因为 $dm$ 是长条统一固定的高度，没有参与积分，真正沿横条累加的是 $dn$。把 $dm$ 提到积分外写成 $\big(\int_0^{+\infty} P(n, m)\,dn\big)\,dm$，左右就完全对等了。</p>
+        <p><strong>2. 为什么是对 $n$ 积分（而不是对 $m$）？</strong></p>
+        <p>因为这里要求的是 $P(m)$，$m$ 被钉死在 $[m, m + dm]$ 这一段高度里，长条内能自由变化的只有 $n$（$a &gt; 0 \implies n \in (0, +\infty)$）。把 $n$ 的所有可能取值加总消掉，结果里才只剩 $m$。求 $P(n)$ 时反过来：把 $n$ 钉死成竖条，对 $m$ 从 $0$ 积到 $+\infty$。</p>
       </div>
-      $$P(m)\,dm = \int_{0}^{+\infty} \frac{2}{\pi}\, e^{-(n^2 + m^2)/2}\, dn\; dm.$$
+      $$P(m)\,dm = \int_{0}^{+\infty} P(n, m)\,dn\,dm = \int_{0}^{+\infty} \frac{2}{\pi}\, e^{-(n^2 + m^2)/2}\, dn\; dm.$$
       <p>把只和 $m$ 有关的因子提到积分号外：</p>
       $$P(m)\,dm = \left(\frac{2}{\pi}\, e^{-m^2/2}\, dm\right) \int_0^{+\infty} e^{-n^2/2}\, dn.$$
       <p>代入高斯积分 $\displaystyle\int_0^{+\infty} e^{-n^2/2}\, dn = \sqrt{\frac{\pi}{2}}$：<button type="button" class="qa-btn" data-qa="qa-gauss" aria-expanded="false" aria-label="疑问：这个积分是怎么来的？">?</button></p>
@@ -278,7 +281,7 @@
     </div>
     <figure>
       <canvas id="fig-strip" height="520" aria-label="P(n,m) 与横条积分得到 P(m)"></canvas>
-      <figcaption>上：$P(n, m)$ 的分布，颜色越深密度越大；橙色横条是 $m \in [1.0, 1.1]$。下：把横条里的概率沿 $n$ 全部加起来，就是 $P(m)$ 曲线下对应的一小条面积 $P(m)\,dm$。</figcaption>
+      <figcaption>上：$P(n, m)$ 的分布，颜色越深密度越大；橙色横条是 $m \in [1.0, 1.1]$，沿 $n$ 切成一个个小方格，每格概率是 $P(n,m)\,dn\,dm$。下：把横条里所有小方格沿 $n$ 全部加起来，就是 $P(m)$ 曲线下对应的一小条面积 $P(m)\,dm$。</figcaption>
     </figure>
   </div>
 
@@ -999,15 +1002,37 @@
     const stripBottom = top.bottom - (1.0 / 3.2) * top.size;
     ctx.fillStyle = `${t.colors.orange}30`;
     ctx.fillRect(top.left, stripTop, top.size, stripBottom - stripTop);
+    // Vertical slice dividers along n to show bricks of width dn and height dm
+    ctx.strokeStyle = `${t.colors.orange}88`;
+    ctx.lineWidth = 1;
+    for (let nv = 0.2; nv < 3.19; nv += 0.2) {
+      const vx = top.left + (nv / 3.2) * top.size;
+      ctx.beginPath();
+      ctx.moveTo(vx, stripTop);
+      ctx.lineTo(vx, stripBottom);
+      ctx.stroke();
+    }
+    // Highlight one brick P(n,m)·dn·dm
+    const cellX0 = top.left + (0.8 / 3.2) * top.size;
+    const cellX1 = top.left + (1.0 / 3.2) * top.size;
+    const cellMid = (cellX0 + cellX1) / 2;
+    ctx.fillStyle = `${t.colors.orange}cc`;
+    ctx.fillRect(cellX0, stripTop, cellX1 - cellX0, stripBottom - stripTop);
     ctx.strokeStyle = t.colors.orange;
     ctx.lineWidth = 1.5;
     ctx.strokeRect(top.left, stripTop, top.size, stripBottom - stripTop);
+    ctx.beginPath();
+    ctx.moveTo(cellMid, stripTop);
+    ctx.lineTo(cellMid, stripTop - 16);
+    ctx.stroke();
     ctx.restore();
     ctx.save();
     ctx.font = '12px sans-serif';
     ctx.fillStyle = t.colors.orange;
-    ctx.textAlign = 'right';
+    ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
+    ctx.fillText('P(n,m)·dn·dm', cellMid, stripTop - 19);
+    ctx.textAlign = 'right';
     ctx.fillText('m ∈ [1.0, 1.1]', top.right - 4, stripTop - 4);
     ctx.restore();
 
