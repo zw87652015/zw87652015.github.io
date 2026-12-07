@@ -72,6 +72,45 @@
     }
     .qa-close:hover { opacity: 1; }
     .qa-box p { margin: 0.5em 0 0; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+    [id] { scroll-margin-top: 18px; }
+    .sol-box {
+      margin-top: 1em;
+      padding: 14px 20px;
+      border-left: 3px solid #2563eb;
+      background: rgba(128, 128, 128, 0.06);
+      border-radius: 0 8px 8px 0;
+    }
+    .sol-box h3 { margin-top: 1.3em; }
+    .sol-box h3:first-child { margin-top: 0.2em; }
+    .sol-step { margin: 0.7em 0; }
+    .step-link, .back-link {
+      font-size: 0.78em;
+      font-weight: 500;
+      margin-left: 0.45em;
+      color: #2563eb;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .step-link:hover, .back-link:hover { text-decoration: underline; }
+    .step-link:focus-visible, .back-link:focus-visible, .qa-btn:focus-visible, .qa-close:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+    @media (prefers-color-scheme: dark) {
+      .sol-box { border-left-color: #60a5fa; background: rgba(160, 174, 192, 0.08); }
+      .step-link, .back-link { color: #60a5fa; }
+      .step-link:focus-visible, .back-link:focus-visible, .qa-btn:focus-visible, .qa-close:focus-visible {
+        outline-color: #60a5fa;
+      }
+    }
+    @media (forced-colors: active) {
+      .sol-box { border-left-color: Highlight; border: 1px solid CanvasText; border-left-width: 3px; }
+    }
   </style>
 </head>
 <body>
@@ -81,20 +120,54 @@
   <p>(ii) What are the normalized probability distribution functions $P(n)$ and $P(m)$ for random numbers $n = a\sqrt{-2\frac{\ln c}{c}}$ and $m = b\sqrt{-2\frac{\ln c}{c}}$, respectively?</p>
 
   <h1>Question 1：随机变量 $c$、$n$ 和 $m$ 的归一化概率分布</h1>
-  <p>本页依次讲解第 (i) 问与第 (ii) 问。正文中的 <button type="button" class="qa-btn qa-demo" tabindex="-1" aria-hidden="true">?</button> 图标可以点开，里面是对该处的补充解释。</p>
+  <p>本页先给出完整的解题过程（为便于理解引入距离 $r$，与下文详解采用同一套思路和符号），随后是带配图的分步详解。解答中每步后的“详解 ↓”可直接跳到对应段落，正文中的 <button type="button" class="qa-btn qa-demo" tabindex="-1" aria-hidden="true">?</button> 图标可点开查看补充解释。</p>
   <p>按这类题的常规假设，$a$ 与 $b$ 相互独立，所以点 $(a, b)$ 在单位正方形 $(0,1)^2$ 上均匀分布，联合概率密度 $p(a, b) = 1$。<button type="button" class="qa-btn" data-qa="qa-notation" aria-expanded="false" aria-label="疑问：为什么有这么多个 P？">?</button></p>
   <div class="qa-box" id="qa-notation" role="dialog" aria-label="为什么有这么多个 P？" hidden>
     <div class="qa-head"><span>为什么有这么多个 $P$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
     <p>下文的 $P(\,\cdot\,)$ 或 $p(\,\cdot\,)$ 都表示“括号里那个随机变量的概率密度”（例如 $P(c)$、$P(m)$、$p(a, b)$，以及后面引入的 $P(r)$、$P(n, m)$ 等），只是共用了同一个字母，看括号里写的是谁就知道说的是哪一个。</p>
   </div>
 
-  <h2>第一部分 · 第 (i) 问：$c = a^2 + b^2$ 的归一化概率分布 $P(c)$</h2>
+  <section id="solution" aria-labelledby="sol-heading">
+    <h2 id="sol-heading">完整解题过程</h2>
+    <div class="sol-box">
+      <h3 id="sol-1">(i) 求 $P(c)$</h3>
+      <p class="sol-step" id="sol-1-s1"><strong>1. 引入距离变量：</strong>记点 $(a, b)$ 到原点的距离为 $r$，满足 $r^2 = a^2 + b^2 = c$。由 $a, b \in (0, 1)$ 知 $r \in (0, \sqrt{2})$，$c \in (0, 2)$。<a class="step-link" href="#p1-s1" aria-label="详解：第(i)问取值范围与距离视角">详解 ↓</a></p>
+      <p class="sol-step" id="sol-1-s2"><strong>2. 求距离 $r$ 的密度 $P(r)$：</strong>在单位正方形 $(0, 1)^2$ 内，距离区间 $[r, r + dr]$ 对应的薄圆环面积为 $L(r)\,dr$，其中 $L(r)$ 为半径 $r$ 的圆弧落在正方形内部的长度。因 $p(a, b) = 1$，故 $P(r)\,dr = L(r)\,dr \implies P(r) = L(r)$：<a class="step-link" href="#p1-s2" aria-label="详解：为什么 P(r) 等于正方形内的圆弧长">详解 ↓</a></p>
+      $$P(r) = L(r) = \begin{cases}
+        \dfrac{\pi}{2}r, &amp; 0 &lt; r \le 1 \text{（圆弧全在正方形内，张角 }\dfrac{\pi}{2}\text{）}, \\[6pt]
+        r\left(\dfrac{\pi}{2} - 2\arccos\dfrac{1}{r}\right), &amp; 1 &lt; r &lt; \sqrt{2} \text{（两端被 }a=1,\ b=1\text{ 截掉角度 }\alpha=\arccos\dfrac{1}{r}\text{，剩 }\Delta\theta=\dfrac{\pi}{2}-2\alpha\text{）}.
+      \end{cases}$$
+      <p class="sol-step" id="sol-1-s3"><strong>3. 换算回 $P(c)$：</strong>由 $c = r^2$ 得 $dc = 2r\,dr$。按概率相等 $P(c)\,dc = P(r)\,dr$，有 $P(c) = \dfrac{P(r)}{2r}$。将 $r = \sqrt{c}$ 代入上述两段，得<a class="step-link" href="#p1-s3" aria-label="详解：从 P(r) 换算回 P(c)">详解 ↓</a></p>
+      $$P(c) = \begin{cases}
+        \dfrac{\pi}{4}, &amp; 0 &lt; c \le 1, \\[6pt]
+        \dfrac{\pi}{4} - \arccos\!\left(\dfrac{1}{\sqrt{c}}\right), &amp; 1 &lt; c &lt; 2, \\[6pt]
+        0, &amp; \text{其他}.
+      \end{cases}$$
+      <p class="sol-step" id="sol-1-s4"><strong>4. 归一化检验：</strong>$\displaystyle\int_0^1 \frac{\pi}{4}\,dc + \int_1^2 \left[\frac{\pi}{4} - \arccos\!\left(\frac{1}{\sqrt{c}}\right)\right]dc = \frac{\pi}{4} + \left(1 - \frac{\pi}{4}\right) = 1$。<a class="step-link" href="#p1-s4" aria-label="详解：第(i)问结果与归一化检验">详解 ↓</a></p>
 
-  <h3>1. 取值范围与“距离 $r$”视角</h3>
+      <h3 id="sol-2">(ii) 求 $P(n)$ 与 $P(m)$</h3>
+      <p class="sol-step" id="sol-2-s2"><strong>1. 有效域与条件归一化：</strong>为使 $n, m$ 为实数，需 $-2\dfrac{\ln c}{c} \ge 0$。因 $c &gt; 0$，要求 $0 &lt; c \le 1$；边界 $c = 1$ 概率为零，故有效输入域为四分之一单位圆 $D = \{(a, b) : a, b &gt; 0,\ a^2 + b^2 &lt; 1\}$，面积为 $\dfrac{\pi}{4}$。在 $D$ 上归一化得联合密度 $p(a, b \mid c &lt; 1) = \dfrac{1}{\pi/4} = \dfrac{4}{\pi}$。<a class="step-link" href="#p2-s2" aria-label="详解：舍弃无效点与重新归一化">详解 ↓</a></p>
+      <p class="sol-step" id="sol-2-s3"><strong>2. 极坐标表示与一一对应：</strong>沿用距离 $r = \sqrt{c} \in (0, 1)$，引入方向角 $\theta \in (0, \pi/2)$，令 $a = r\cos\theta,\ b = r\sin\theta$。代入题设公式得 $n = \sqrt{-4\ln r}\,\cos\theta,\ m = \sqrt{-4\ln r}\,\sin\theta$。记 $R = \sqrt{-4\ln r} \in (0, +\infty)$，则 $(R, \theta)$ 为输出点 $(n, m)$ 在第一象限 $(0, +\infty)^2$ 的极坐标（$R^2 = n^2 + m^2$）。方向 $\theta$ 不变且 $r \mapsto R$ 严格单调递减，故映射 $(a, b) \mapsto (n, m)$ 一一对应。<a class="step-link" href="#p2-s3" aria-label="详解：n 和 m 的几何变换">详解 ↓</a></p>
+      <p class="sol-step" id="sol-2-s5"><strong>3. 原平面扇环的概率：</strong>因直接求单个变量的原像面积困难，先求二维联合密度 $P(n, m)$（<a class="step-link" href="#p2-s4" style="margin-left:0" aria-label="详解：为什么不直接求 P(m)（原因）">原因 ↓</a>）。在 $D$ 内取极坐标扇环 $[r, r + dr] \times [\theta, \theta + d\theta]$，面积为 $r\,dr\,d\theta$，其概率为 $\dfrac{4}{\pi}\,r\,dr\,d\theta$。<a class="step-link" href="#p2-s5" aria-label="详解：原平面一小块的概率">详解 ↓</a></p>
+      <p class="sol-step" id="sol-2-s6"><strong>4. 换元求联合密度 $P(n, m)$：</strong>由 $R = \sqrt{-4\ln r}$ 反解得 $r = e^{-R^2/4}$，微分得 $|dr| = \dfrac{R}{2}\,e^{-R^2/4}\,dR$。由概率守恒，将原扇环概率改用 $(R, \theta)$ 表示：<a class="step-link" href="#p2-s6" aria-label="详解：换成新平面坐标求 P(n, m)">详解 ↓</a></p>
+      $$\frac{4}{\pi}\,r\,|dr|\,d\theta = \frac{4}{\pi}\cdot e^{-R^2/4}\cdot \frac{R}{2}\,e^{-R^2/4}\,dR\,d\theta = \frac{2}{\pi}\,e^{-R^2/2}\,\big(R\,dR\,d\theta\big).$$
+      <p>因 $R\,dR\,d\theta$ 为新平面面积微元（对应直角坐标 $dn\,dm$）且 $R^2 = n^2 + m^2$，故 $P(n, m)\,dn\,dm = \dfrac{2}{\pi}\,e^{-(n^2 + m^2)/2}\,dn\,dm$（$n, m &gt; 0$）。</p>
+      <p class="sol-step" id="sol-2-s7"><strong>5. 对 $n$ 积分求边缘密度 $P(m)$：</strong>固定 $m &gt; 0$，将 $n \in (0, +\infty)$ 方向上各小方格的概率相加（积分），并代入高斯积分 $\displaystyle\int_0^{+\infty} e^{-n^2/2}\,dn = \sqrt{\frac{\pi}{2}}$：<a class="step-link" href="#p2-s7" aria-label="详解：把 n 积分掉求 P(m)">详解 ↓</a></p>
+      $$P(m)\,dm = \int_0^{+\infty} P(n, m)\,dn\,dm = \left(\frac{2}{\pi}\,e^{-m^2/2}\,dm\right)\int_0^{+\infty} e^{-n^2/2}\,dn = \sqrt{\frac{2}{\pi}}\,e^{-m^2/2}\,dm.$$
+      <p>两边约去 $dm$ 得 $P(m) = \sqrt{\dfrac{2}{\pi}}\,e^{-m^2/2}$（$m &gt; 0$）。由 $a, b$ 的对称性，对 $m$ 积分同理得 $P(n) = \sqrt{\dfrac{2}{\pi}}\,e^{-n^2/2}$（$n &gt; 0$）。</p>
+      <p class="sol-step" id="sol-2-s8"><strong>6. 结论与检验：</strong>因 $a, b &gt; 0$ 且根号非负，$n, m \le 0$ 时密度为 $0$，故<a class="step-link" href="#p2-s8" aria-label="详解：第(ii)问最终结果与直方图验证">详解 ↓</a></p>
+      $$P(n) = \begin{cases} \sqrt{\dfrac{2}{\pi}}\,e^{-n^2/2}, &amp; n &gt; 0, \\[6pt] 0, &amp; n \le 0, \end{cases} \qquad P(m) = \begin{cases} \sqrt{\dfrac{2}{\pi}}\,e^{-m^2/2}, &amp; m &gt; 0, \\[6pt] 0, &amp; m \le 0. \end{cases}$$
+      <p>归一化检验：$\displaystyle\int_0^{+\infty} \sqrt{\frac{2}{\pi}}\,e^{-n^2/2}\,dn = 1$（$P(m)$ 同理），且 $P(n, m) = P(n)\,P(m)$，二者相互独立，服从半正态分布。</p>
+    </div>
+  </section>
+
+  <h2 id="detail-1">分步图文详解 · 第 (i) 问：$c = a^2 + b^2$ 的归一化概率分布 $P(c)$</h2>
+
+  <h3 id="p1-s1">1. 取值范围与“距离 $r$”视角 <a class="back-link" href="#sol-1-s1" aria-label="返回解答：第(i)问引入距离变量">↑ 解答</a></h3>
   <p>因为 $a, b \in (0, 1)$，所以 $c = a^2 + b^2$ 的取值范围是 $(0, 2)$（点 $(a, b)$ 铺满整个单位正方形 $(0, 1)^2$）。</p>
   <p>思考和画图时，把点 $(a, b)$ 到原点的距离记作 $r$，于是 $r^2 = a^2 + b^2 = c$，距离的取值范围就是 $(0, \sqrt{2})$。我们先求距离 $r$ 的密度 $P(r)$，再换回 $c = r^2$ 的密度 $P(c)$。</p>
 
-  <h3>2. 为什么 $P(r)$ 就等于正方形内的圆弧长</h3>
+  <h3 id="p1-s2">2. 为什么 $P(r)$ 就等于正方形内的圆弧长 <a class="back-link" href="#sol-1-s2" aria-label="返回解答：求距离 r 的密度 P(r)">↑ 解答</a></h3>
   <div class="row">
     <div>
       <p>取一个很窄的距离区间 $[r,\ r + dr]$，它在平面上是一个极薄的圆环条带。设这段圆弧落在单位正方形 $(0, 1)^2$ 内部的长度为 $L(r)$。这块薄条带的面积约等于“弧长 $\times$ 厚度 $= L(r)\,dr$”。因为正方形内密度 $p(a, b) = 1$，面积就是概率，所以：</p>
@@ -117,7 +190,7 @@
     </figure>
   </div>
 
-  <h3>3. 从 $P(r)$ 换算回 $P(c)$</h3>
+  <h3 id="p1-s3">3. 从 $P(r)$ 换算回 $P(c)$ <a class="back-link" href="#sol-1-s3" aria-label="返回解答：换算回 P(c)">↑ 解答</a></h3>
   <div class="row">
     <div>
       <p>同一个薄圆环，写成距离是 $[r,\ r+dr]$，写成 $c = r^2$ 是 $[c,\ c+dc]$。两边微分得 $dc = 2r\,dr$，即 $dr = \dfrac{dc}{2r}$。由概率相等 $P(c)\,dc = P(r)\,dr$，只需把上面两段的 $P(r)$ <strong>除以 $2r$</strong>：<button type="button" class="qa-btn" data-qa="qa-p1-2r" aria-expanded="false" aria-label="疑问：为什么除以 2r 就能得到 P(c)？">?</button></p>
@@ -137,7 +210,7 @@
     </figure>
   </div>
 
-  <h3>4. 第 (i) 问结果</h3>
+  <h3 id="p1-s4">4. 第 (i) 问结果 <a class="back-link" href="#sol-1-s4" aria-label="返回解答：第(i)问归一化检验">↑ 解答</a></h3>
   $$P(c) = \begin{cases} \dfrac{\pi}{4}, &amp; 0 &lt; c \le 1 \\[6pt] \dfrac{\pi}{4} - \arccos\!\left(\dfrac{1}{\sqrt{c}}\right), &amp; 1 &lt; c &lt; 2 \\[6pt] 0, &amp; \text{其他} \end{cases}$$
   <p>检验归一化：<button type="button" class="qa-btn" data-qa="qa-p1-norm" aria-expanded="false" aria-label="疑问：第二段怎么积分？">?</button></p>
   <div class="qa-box" id="qa-p1-norm" role="dialog" aria-label="第二段怎么积分？" hidden>
@@ -146,9 +219,9 @@
   </div>
   $$\int_0^1 \frac{\pi}{4}\,dc + \int_1^2 \left[\frac{\pi}{4} - \arccos\!\left(\frac{1}{\sqrt{c}}\right)\right]dc = \frac{\pi}{4} + \left(1 - \frac{\pi}{4}\right) = 1.$$
 
-  <h2>第二部分 · 第 (ii) 问：$n$ 和 $m$ 的归一化概率分布</h2>
+  <h2 id="detail-2">分步图文详解 · 第 (ii) 问：$n$ 和 $m$ 的归一化概率分布</h2>
 
-  <h3>1. 式子 $m$ 为什么也是随机变量</h3>
+  <h3 id="p2-s1">1. 式子 $m$ 为什么也是随机变量 <a class="back-link" href="#sol-2" aria-label="返回解答：第(ii)问解答开头">↑ 解答</a></h3>
   <p>如果 $a$ 和 $b$ 是固定的数，比如 $a = 0.4,\ b = 0.3$，算出来的 $m$ 也是一个固定的值，谈不上概率。但这里 $a$ 和 $b$ 是随机抽出来的。可以把 $m$ 的公式想成一台加工机器：每次随机抓一对 $(a, b)$ 放进去，机器按公式算出一个 $m$。重复抽很多次，就得到一系列不同的 $m$ 值。所以 $m$ 本身也是一个随机变量。</p>
   <p>和第 (i) 问里的 $P(c)$ 一样，$P(m)$ 是概率密度函数（而不是某一点的概率）：<button type="button" class="qa-btn" data-qa="qa-pdm" aria-expanded="false" aria-label="疑问：为什么说 P(m) 是密度，且必须乘以 dm？">?</button> <button type="button" class="qa-btn" data-qa="qa-term" aria-expanded="false" aria-label="疑问：密度为什么叫“分布函数”？">?</button></p>
   <div class="qa-box" id="qa-pdm" role="dialog" aria-label="P(m) 不就是概率吗？" hidden>
@@ -161,7 +234,7 @@
   </div>
   $$\Pr\big(m \text{ 落在 } [m,\ m + dm] \text{ 内}\big) = P(m)\,dm.$$
 
-  <h3>2. 舍弃无效点与重新归一化</h3>
+  <h3 id="p2-s2">2. 舍弃无效点与重新归一化 <a class="back-link" href="#sol-2-s2" aria-label="返回解答：有效域与条件归一化">↑ 解答</a></h3>
   <p>和第 (i) 问一样，归一化要求所有可能情况的总概率（曲线下面积）等于 $1$。但到了第 (ii) 问，遇到了一个新情况：根号里是 $-2\ln c / c$。当 $c &gt; 1$ 时 $\ln c &gt; 0$，根号内为负，$m$ 和 $n$ 不是实数。只有落在四分之一单位圆内（$c &lt; 1$）的点能算出实数，这部分面积是 $\pi/4 \approx 78.5\%$；其余约 $21.5\%$ 的点只能丢掉（$c = 1$ 的概率为零，一并丢掉）。</p>
   <div class="row">
     <div>
@@ -175,7 +248,7 @@
     </figure>
   </div>
 
-  <h3>3. $n$ 和 $m$ 在几何上做了什么</h3>
+  <h3 id="p2-s3">3. $n$ 和 $m$ 在几何上做了什么 <a class="back-link" href="#sol-2-s3" aria-label="返回解答：极坐标表示与一一对应">↑ 解答</a></h3>
   <div class="row">
     <div>
       <p>题目的公式把每一对 $(a, b)$ 算成一对 $(n, m)$。把 $(a, b)$ 看成原平面上的输入点，把 $(n, m)$ 看成新平面上的输出点，这个从输入点到输出点的对应关系就叫变换。<button type="button" class="qa-btn" data-qa="qa-planes" aria-expanded="false" aria-label="疑问：原平面、新平面、新点 (n, m) 都是什么？">?</button></p>
@@ -221,7 +294,7 @@
     </figure>
   </div>
 
-  <h3>4. 为什么不直接求 $P(m)$</h3>
+  <h3 id="p2-s4">4. 为什么不直接求 $P(m)$ <a class="back-link" href="#sol-2-s5" aria-label="返回解答：原平面扇环的概率">↑ 解答</a></h3>
   <div class="row">
     <div>
       <p>在第 (i) 问里，$c = r^2$ 只随一个变量 $r$ 变化，所以可以直接写 $P(c)\,dc = P(r)\,dr$。但这里 $m$ 同时由两个随机数 $a, b$ 决定。在原平面上，所有让 $m$ 落在 $[m, m + dm]$ 内的输入点组成一条弯曲的带子，直接求它的面积很麻烦。</p>
@@ -240,7 +313,7 @@
     </figure>
   </div>
 
-  <h3>5. 第 1 步：原平面上一小块的概率</h3>
+  <h3 id="p2-s5">5. 第 1 步：原平面上一小块的概率 <a class="back-link" href="#sol-2-s5" aria-label="返回解答：原平面扇环的概率">↑ 解答</a></h3>
   <div class="row">
     <div>
       <p>依据是概率守恒：新平面里一小块的概率，等于原平面里与它对应的那一小块的概率。<button type="button" class="qa-btn" data-qa="qa-conserve" aria-expanded="false" aria-label="疑问：为什么两块的概率相等？第 1、2 步在做什么？">?</button></p>
@@ -273,7 +346,7 @@
     </figure>
   </div>
 
-  <h3>6. 第 2 步：换成新平面的坐标</h3>
+  <h3 id="p2-s6">6. 第 2 步：换成新平面的坐标 <a class="back-link" href="#sol-2-s6" aria-label="返回解答：换元求联合密度 P(n, m)">↑ 解答</a></h3>
   <div class="row">
     <div>
       <p>新小块与原小块方向相同，距离满足 $R = \sqrt{-4\ln r}$。反解出旧距离：</p>
@@ -305,7 +378,7 @@
     </figure>
   </div>
 
-  <h3>7. 第 3 步：把 $n$ 积分掉</h3>
+  <h3 id="p2-s7">7. 第 3 步：把 $n$ 积分掉 <a class="back-link" href="#sol-2-s7" aria-label="返回解答：对 n 积分求边缘密度 P(m)">↑ 解答</a></h3>
   <div class="row">
     <div>
       <p>$m$ 落在 $[m, m + dm]$ 内的概率 $P(m)\,dm$，等于横跨整个 $n \in (0, +\infty)$、高度固定为 $dm$ 的长条上所有小方格的概率之和（把长条沿 $n$ 切开并求和，只留 $m$）：<button type="button" class="qa-btn" data-qa="qa-marg" aria-expanded="false" aria-label="疑问：为什么 P(m) dm 等于积分，为什么对 n 积分？">?</button></p>
@@ -336,7 +409,7 @@
     </figure>
   </div>
 
-  <h3>8. 结果</h3>
+  <h3 id="p2-s8">8. 结果 <a class="back-link" href="#sol-2-s8" aria-label="返回解答：第(ii)问结论与检验">↑ 解答</a></h3>
   <div class="row">
     <div>
       $$P(n) = \begin{cases} \sqrt{\dfrac{2}{\pi}}\, e^{-n^2/2}, &amp; n &gt; 0 \\[6pt] 0, &amp; n \le 0 \end{cases}
