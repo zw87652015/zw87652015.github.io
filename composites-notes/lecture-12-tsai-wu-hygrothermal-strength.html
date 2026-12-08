@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lecture 12</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, { delimiters: [ { left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false } ], throwOnError: false })"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="top-nav" aria-label="页面导航">
+      <a href="index.html">← 返回首页</a>
+      <span class="badge">Lecture 12</span>
+    </nav>
+
+    <section class="panel panel-problem" id="problem" aria-labelledby="prob-heading">
+      <h2 id="prob-heading">题目</h2>
+<p>A symmetric AS4/3501-6 laminate has the stacking sequence</p>
+<div class="math-block">$$[+45^\circ / -45^\circ]_s = [+45^\circ / -45^\circ / -45^\circ / +45^\circ].$$</div>
+<p>Each ply has a thickness of $125\ \mu\text{m}$.</p>
+<p>The lamina properties are</p>
+<div class="math-block">$$E_1 = 126\text{ GPa},\ E_2 = 11\text{ GPa},\ \nu_{12} = 0.28,\ G_{12} = 6.6\text{ GPa},$$</div>
+<p>and the lamina strengths are</p>
+<div class="math-block">$$F_{1T} = 1950,\ F_{1C} = 1480,\ F_{2T} = 48,\ F_{2C} = 200,\ F_{12} = 79\text{ (MPa)}.$$</div>
+<p>The reference loading is</p>
+<div class="math-block">$$N_x = 1\text{ N/m},\ N_y = N_{xy} = M_x = M_y = M_{xy} = 0.$$</div>
+<p>Assume linear elasticity. Using the <strong>Tsai–Wu first-ply-failure criterion</strong>:</p>
+<p>(1) No thermal or moisture stresses. Determine the laminate strengths $\bar{F}_{xt}$ and the governing ply orientation for each loading direction.</p>
+<p>(2) For this exercise, assume the thermal expansion coefficients</p>
+<div class="math-block">$$\alpha_1 = 0,\ \alpha_2 = 30\times 10^{-6}\text{ K}^{-1}.$$</div>
+<p>The laminate undergoes uniform cooling from a stress-free reference temperature:</p>
+<div class="math-block">$$\Delta T = -50\text{ K}.$$</div>
+<p>Determine the laminate strengths $\bar{F}_{xt}$.</p>
+    </section>
+
+    <section class="panel panel-solution" id="solution" aria-labelledby="sol-heading">
+      <h2 id="sol-heading">解答过程</h2>
+<h3>解题思路与基础参数</h3>
+<p>整体推导思路：先建立单层刚度 $[Q]$、偏轴刚度 $[\bar{Q}]^{(\pm 45)}$ 与层合板面内刚度 $[A]$，算出参考载荷 $N_x^{\text{ref}} = 1\text{ N/m}$ 下的各层局部应力与 Tsai–Wu 强度参数；然后第 (1) 问求解安全系数 $S_f$ 与单轴强度；第 (2) 问展示<strong>方法 1（机械应力与热残余应力直接线性叠加）</strong>和<strong>方法 2（总中面应变减自由热应变）</strong>两种等价写法。</p>
+
+<h3>基础准备：刚度矩阵 $[Q],\ [\bar{Q}],\ [A]$ 与参考载荷机械应力</h3>
+<p>1. <strong>单层主轴刚度 $[Q]$</strong>：次泊松比 $\nu_{21} = \nu_{12}\frac{E_2}{E_1} = 0.28\times\frac{11}{126} = 0.02444$，$1-\nu_{12}\nu_{21} = 0.993156$，层合板总厚度 $h = 4t = 4\times 0.125 = 0.500\text{ mm}$：</p>
+<div class="math-block">$$[Q] = \begin{bmatrix} 126.868 &amp; 3.101 &amp; 0 \\ 3.101 &amp; 11.076 &amp; 0 \\ 0 &amp; 0 &amp; 6.600 \end{bmatrix}\text{ GPa}$$</div>
+<p>2. <strong>偏轴刚度 $[\bar{Q}]^{(\pm 45)}$ 与层合板 $[A]$</strong>（对称且平衡，故 $[B]=0,\ [\kappa]=0,\ A_{16}=A_{26}=0$）：</p>
+<div class="math-block">$$[\bar{Q}]^{(\pm 45)} = \begin{bmatrix} 42.6365 &amp; 29.4365 &amp; \pm 28.948 \\ 29.4365 &amp; 42.6365 &amp; \pm 28.948 \\ \pm 28.948 &amp; \pm 28.948 &amp; 32.9355 \end{bmatrix}\text{ GPa}$$</div>
+<div class="math-block">$$[A] = 2t\left([\bar{Q}]^{(+45)}+[\bar{Q}]^{(-45)}\right) = \begin{bmatrix} 2.13183\times 10^7 &amp; 1.47183\times 10^7 &amp; 0 \\ 1.47183\times 10^7 &amp; 2.13183\times 10^7 &amp; 0 \\ 0 &amp; 0 &amp; 1.64678\times 10^7 \end{bmatrix}\text{ N/m}$$</div>
+<p>3. <strong>参考载荷 $N_x^{\text{ref}} = 1\text{ N/m}$ 下的中面应变与各层局部机械应力</strong>：</p>
+<div class="math-block">$$[\varepsilon^{0m}] = [A]^{-1}\begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix} \approx \begin{bmatrix} 8.964\times 10^{-8} \\ -6.189\times 10^{-8} \\ 0 \end{bmatrix}$$</div>
+<p>全局机械应力 $[\sigma_{xy}^{m(\pm 45)}] = [\bar{Q}]^{(\pm 45)}[\varepsilon^{0m}] = [0.002000,\ 0,\ \pm 0.0008033]^T\text{ MPa}$；利用应力坐标变换转到主材料轴 $(1,2)$ 得：</p>
+<div class="math-block">$$\sigma_1^m = 0.0018033\text{ MPa},\qquad \sigma_2^m = 0.0001967\text{ MPa},\qquad \tau_{12}^m = \mp 0.001000\text{ MPa}\quad(\text{分别对应 }+45^\circ\text{ 与 }-45^\circ\text{ 层})$$</div>
+<p>4. <strong>Tsai–Wu 强度参数</strong>（注意 $\tau_{12}^m\neq 0$，必须保留 $f_{66}$ 项；且采用经典交互项 $f_{12} = -\frac{1}{2}\sqrt{f_{11}f_{22}}$；题中面内剪切强度记为 $F_{12}=79\text{ MPa}$，文献中亦常记作 $F_6$ 以区分交互系数 $f_{12}$）：</p>
+<div class="math-block">$$f_1 = \frac{1}{1950}-\frac{1}{1480} = -1.62855\times 10^{-4}\text{ MPa}^{-1},\qquad f_2 = \frac{1}{48}-\frac{1}{200} = 1.58333\times 10^{-2}\text{ MPa}^{-1}$$</div>
+<div class="math-block">$$f_{11} = \frac{1}{1950\times 1480} = 3.46500\times 10^{-7}\text{ MPa}^{-2},\qquad f_{22} = \frac{1}{48\times 200} = 1.04167\times 10^{-4}\text{ MPa}^{-2}$$</div>
+<div class="math-block">$$f_{66} = \frac{1}{79^2} = 1.60231\times 10^{-4}\text{ MPa}^{-2},\qquad f_{12} = -\frac{1}{2}\sqrt{f_{11}f_{22}} = -3.0040\times 10^{-6}\text{ MPa}^{-2}$$</div>
+
+<h3>第 (1) 问：无热/湿应力时的层合板轴向拉伸强度 $\bar{F}_{xt}$</h3>
+<p>令残余热应力为 $0$，真实局部应力为 $(\sigma_1, \sigma_2, \tau_{12}) = S_f(\sigma_1^m, \sigma_2^m, \tau_{12}^m)$。代入 Tsai–Wu 准则 $f_1\sigma_1+f_2\sigma_2+f_{11}\sigma_1^2+f_{22}\sigma_2^2+f_{66}\tau_{12}^2+2f_{12}\sigma_1\sigma_2=1$，整理为 $aS_f^2 + bS_f - 1 = 0$：</p>
+<div class="math-block">$$a = f_{11}(\sigma_1^m)^2 + f_{22}(\sigma_2^m)^2 + f_{66}(\tau_{12}^m)^2 + 2f_{12}\sigma_1^m\sigma_2^m \approx 1.6326\times 10^{-10}$$</div>
+<div class="math-block">$$b = f_1\sigma_1^m + f_2\sigma_2^m \approx 2.8208\times 10^{-6},\qquad c = -1$$</div>
+<p>解正根得安全系数 $S_f$ 与无热应力层合板强度：</p>
+<div class="math-block">$$S_f = \frac{-b + \sqrt{b^2 + 4a}}{2a} \approx 7.01\times 10^4,\qquad \bar{F}_{xt} = \frac{S_f N_x^{\text{ref}}}{h} = \frac{7.01\times 10^4}{0.0005} \approx 140.2\text{ MPa}$$</div>
+<p><strong>控制铺层（governing ply）与其余加载方向补充</strong>：$+45^\circ$ 与 $-45^\circ$ 层的正应力 $\sigma_1^m,\sigma_2^m$ 完全相同，剪应力仅符号相反，而在 Tsai–Wu 判据中仅以平方项 $\tau_{12}^2$ 出现，因此<strong>$+45^\circ$ 与 $-45^\circ$ 铺层在同一安全系数下同时首层失效（两者共同控制）</strong>。若同时考察单轴压缩及 $y$ 向加载：二次方程负根 $S_f^{(-)} = \frac{-b-\sqrt{b^2+4a}}{2a} \approx -8.738\times 10^4$ 给出 $x$ 向单轴压缩强度 $\bar{F}_{xc} \approx 174.8\text{ MPa}$；由 $[\pm 45^\circ]_s$ 的 $x,y$ 对称性，有 $\bar{F}_{yt} = \bar{F}_{xt} \approx 140.2\text{ MPa}$、$\bar{F}_{yc} = \bar{F}_{xc} \approx 174.8\text{ MPa}$。</p>
+
+<h3>第 (2) 问：降温 $\Delta T = -50\text{ K}$ 后的层合板强度 $\bar{F}_{xt}$</h3>
+<p><strong>先求热致中面应变与单层热残余应力（方法 1 前置步骤）</strong>：各层偏轴热膨胀系数 $[\bar{\alpha}]^{(\pm 45)} = [15,\ 15,\ \mp 30]^T\times 10^{-6}\text{ K}^{-1}$，整合后 $[N^T] = 2t\alpha_2\Delta T [Q_{12}+Q_{22},\ Q_{12}+Q_{22},\ 0]^T \approx [-5316.4,\ -5316.4,\ 0]^T\text{ N/m}$，故无外载冷却中面应变为：</p>
+<div class="math-block">$$\varepsilon_x^{0e} = \varepsilon_y^{0e} = \alpha_2\Delta T\frac{Q_{12}+Q_{22}}{Q_{11}+Q_{22}+2Q_{12}} = -1.4753\times 10^{-4},\qquad \gamma_{xy}^{0e} = 0$$</div>
+<p>转至任一 $\pm 45^\circ$ 层局部主轴并减去自由热应变 $[0,\ -1.5000\times 10^{-3},\ 0]^T$，乘 $[Q]$ 得各层完全相同的局部热残余应力：</p>
+<div class="math-block">$$[\sigma_{12}^{e(k)}] = [Q]\begin{bmatrix} -1.4753\times 10^{-4} \\ +1.3525\times 10^{-3} \\ 0 \end{bmatrix} \implies \sigma_{1e} = -14.52\text{ MPa},\quad \sigma_{2e} = +14.52\text{ MPa},\quad \tau_{12e} = 0$$</div>
+
+<p><strong>方法 1：参考机械应力与热残余应力叠加</strong>（注意：温度载荷保持恒定，仅机械应力乘以安全系数 $S_f$）</p>
+<div class="math-block">$$\sigma_1 = S_f\sigma_1^m + \sigma_{1e},\qquad \sigma_2 = S_f\sigma_2^m + \sigma_{2e},\qquad \tau_{12} = S_f\tau_{12}^m + \tau_{12e}$$</div>
+<p>代入 Tsai–Wu 准则展开二次方程 $aS_f^2 + bS_f + c = 0$：</p>
+<div class="math-block">$$a = 1.6326\times 10^{-10}$$</div>
+<div class="math-block">$$b = f_1\sigma_1^m + f_2\sigma_2^m + 2f_{11}\sigma_1^m\sigma_{1e} + 2f_{22}\sigma_2^m\sigma_{2e} + 2f_{12}(\sigma_1^m\sigma_{2e}+\sigma_2^m\sigma_{1e}) \approx 3.258\times 10^{-6}$$</div>
+<div class="math-block">$$c = f_1\sigma_{1e} + f_2\sigma_{2e} + f_{11}\sigma_{1e}^2 + f_{22}\sigma_{2e}^2 + 2f_{12}\sigma_{1e}\sigma_{2e} - 1 = (0.002365 + 0.229935 + 0.000073 + 0.021968 + 0.001267) - 1 \approx -0.7444$$</div>
+<p>解正根（降温本身使横向受拉 $14.52\text{ MPa}$，仍满足 $c &lt; 0$ 即未单独开裂；对应负根 $S_f^{(-)}\approx -7.824\times 10^4$ 给出降温后单轴压缩强度 $\bar{F}_{xc}\approx 156.5\text{ MPa}$）：</p>
+<div class="math-block">$$S_f = \frac{-b + \sqrt{b^2 - 4ac}}{2a} \approx 5.828\times 10^4,\qquad \bar{F}_{xt} = \frac{5.828\times 10^4}{0.0005} \approx 116.6\text{ MPa}$$</div>
+
+<p><strong>方法 2：总中面应变减自由热应变</strong>（关键注意：不可把 $S_f$ 直接乘在含热应力的总应力上，因为温度保持不变，只应将机械载荷 $N_{\text{mechanical}}$ 乘以 $S_f$）</p>
+<p>由 $[N] = [A][\varepsilon^0] - [N^T]$ 直接写出带 $S_f$ 的总中面应变 $[\varepsilon^0(S_f)] = [A]^{-1}(S_f[N^{\text{ref}}] + [N^T])$：</p>
+<div class="math-block">$$[\varepsilon^0(S_f)] = \begin{bmatrix} 8.964\times 10^{-8} S_f - 1.4753\times 10^{-4} \\ -6.189\times 10^{-8} S_f - 1.4753\times 10^{-4} \\ 0 \end{bmatrix}$$</div>
+<p>转换到 $+45^\circ$（或 $-45^\circ$）主轴并减去局部自由热应变 $[0,\ -0.001500,\ 0]^T$，乘以 $[Q]$ 直接得到含 $S_f$ 的总局部应力：</p>
+<div class="math-block">$$\sigma_1(S_f) = 0.0018033 S_f - 14.52,\quad \sigma_2(S_f) = 0.0001967 S_f + 14.52,\quad \tau_{12}(S_f) = \mp 0.001000 S_f\text{ (MPa)}$$</div>
+<p>直接代入 Tsai–Wu 方程（勿再乘 $S_f$）在代数上与方法 1 完全等价，同样得到 $1.6326\times 10^{-10}S_f^2 + 3.258\times 10^{-6}S_f - 0.7444 = 0$，解得 $S_f \approx 5.828\times 10^4$、$\bar{F}_{xt} \approx 116.6\text{ MPa}$。</p>
+
+<div class="table-wrapper">
+  <table class="sol-table">
+    <thead>
+      <tr>
+        <th scope="col">工况</th>
+        <th scope="col">$a$</th>
+        <th scope="col">$b$</th>
+        <th scope="col">$c$</th>
+        <th scope="col">$S_f$（拉伸）</th>
+        <th scope="col">$\bar{F}_{xt}$</th>
+        <th scope="col">$\bar{F}_{xc}$（补充）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>(1) 无热应力</td>
+        <td>$1.6326\times 10^{-10}$</td>
+        <td>$2.8208\times 10^{-6}$</td>
+        <td>$-1$</td>
+        <td>$7.010\times 10^4$</td>
+        <td>$140.2\text{ MPa}$</td>
+        <td>$174.8\text{ MPa}$</td>
+      </tr>
+      <tr>
+        <td>(2) 降温 $\Delta T=-50\text{ K}$</td>
+        <td>$1.6326\times 10^{-10}$</td>
+        <td>$3.258\times 10^{-6}$</td>
+        <td>$-0.7444$</td>
+        <td>$5.828\times 10^4$</td>
+        <td>$116.6\text{ MPa}$</td>
+        <td>$156.5\text{ MPa}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="result-box">
+  <strong>最终结果：</strong>(1) 无热应力时 $\bar{F}_{xt} \approx 140.2\text{ MPa}$（补充压缩 $\bar{F}_{xc}\approx 174.8\text{ MPa}$，$y$ 向对称相等），由 $+45^\circ$ 与 $-45^\circ$ 铺层同时控制；(2) 降温 $\Delta T = -50\text{ K}$ 后由于基体横向出现 $+14.52\text{ MPa}$ 残余拉应力，层合板单轴拉伸强度降至 $\bar{F}_{xt} \approx 116.6\text{ MPa}$（补充压缩 $\bar{F}_{xc}\approx 156.5\text{ MPa}$），仍由 $+45^\circ$ 与 $-45^\circ$ 铺层同时控制。
+</div>
+    </section>
+
+    <nav class="bottom-pager" aria-label="题目翻页">
+      <div><a href="lecture-12-antisymmetric-warpage.html">← 上一题</a></div>
+      <div><a href="index.html">返回首页</a></div>
+      <div><span></span></div>
+    </nav>
+  </main>
+  <dialog id="img-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-head">
+      <h1 id="lightbox-title">示意图</h1>
+      <form method="dialog">
+        <button type="submit" class="lightbox-close" autofocus aria-label="关闭放大预览">关闭 ✕</button>
+      </form>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage"></div>
+  </dialog>
+</body>
+</html>

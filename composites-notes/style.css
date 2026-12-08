@@ -1,0 +1,355 @@
+/* Composites Notes 静态笔记样式（无截图纯文本/公式卡片 + 矢量 SVG 插图） */
+:root {
+  color-scheme: light dark;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --border: rgba(128, 128, 128, 0.28);
+  --surface-subtle: rgba(128, 128, 128, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #60a5fa;
+    --accent-soft: rgba(96, 165, 250, 0.12);
+    --border: rgba(160, 160, 160, 0.3);
+    --surface-subtle: rgba(255, 255, 255, 0.05);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+* { box-sizing: border-box; }
+[id] { scroll-margin-top: 20px; }
+
+body {
+  margin: 0;
+  font-family: "Microsoft YaHei", "PingFang SC", -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  background: Canvas;
+  color: CanvasText;
+}
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 24px 72px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+h2 {
+  font-size: 1.28em;
+  line-height: 1.4;
+  margin: 0 0 0.75em;
+  padding-bottom: 0.45em;
+  border-bottom: 1px solid var(--border);
+}
+
+h3 {
+  font-size: 1.08em;
+  line-height: 1.45;
+  margin: 1.35em 0 0.45em;
+}
+
+p { margin: 0.65em 0; }
+
+/* 首页文字/公式卡片网格（无大标题、无表格、无截图） */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+  gap: 20px;
+}
+
+.question-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.question-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.card-link {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.card-link:hover {
+  text-decoration: none;
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-arrow {
+  font-size: 0.88em;
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+.card-preview {
+  font-size: 0.92em;
+  line-height: 1.65;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: Canvas;
+  flex: 1;
+}
+
+.card-preview p {
+  margin: 0.35em 0;
+}
+
+.card-preview p:first-child {
+  margin-top: 0;
+}
+
+.card-preview .math-block {
+  margin: 0.45em 0 0.25em;
+  font-size: 0.94em;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.84em;
+  font-weight: 600;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* 详情页极简顶部条 */
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95em;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin: 0 0 22px;
+}
+
+.panel-problem {
+  background: var(--surface-subtle);
+}
+
+.math-block {
+  margin: 0.7em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.katex-display { margin: 0.35em 0; }
+
+.result-box {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 10px 16px;
+  border-radius: 0 8px 8px 0;
+  margin: 1em 0;
+}
+
+.sic-note {
+  font-size: 0.86em;
+  opacity: 0.78;
+  margin-top: 0.9em;
+}
+
+/* 表格（仅用于解答数值对照表） */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 0.9em 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+table.sol-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+
+.sol-table th,
+.sol-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  text-align: left;
+}
+
+.sol-table tr > *:last-child { border-right: 0; }
+.sol-table tbody tr:last-child > * { border-bottom: 0; }
+.sol-table thead th { background: var(--surface-subtle); font-weight: 700; }
+
+/* 固定白底矢量插图容器（防暗黑模式失真） */
+figure.slide-fig {
+  margin: 1em 0 0.4em;
+}
+
+.fig-frame {
+  background: #ffffff;
+  color: #111111;
+  padding: 12px 14px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.fig-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.diagram-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 400px;
+  margin: 0 auto;
+}
+
+figcaption {
+  font-size: 0.86em;
+  opacity: 0.8;
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bottom-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 1.6em;
+  padding-top: 1em;
+  border-top: 1px solid var(--border);
+  font-size: 0.94em;
+}
+
+/* 原生 <dialog> 矢量图放大灯箱 */
+dialog#img-lightbox {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px 18px;
+  width: min(92vw, 960px);
+  max-height: 92vh;
+  background: Canvas;
+  color: CanvasText;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+dialog#img-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+dialog#img-lightbox:modal { overscroll-behavior: contain; }
+
+dialog#img-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.lightbox-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox-head h1 { font-size: 1.05em; margin: 0; }
+
+.lightbox-close {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lightbox-stage {
+  background: #ffffff;
+  color: #111111;
+  padding: 16px;
+  border-radius: 8px;
+  overflow: auto;
+  text-align: center;
+}
+
+.lightbox-stage svg {
+  display: block;
+  width: 100%;
+  max-width: 840px;
+  height: auto;
+  max-height: 76vh;
+  margin: 0 auto;
+}
+
+@media (max-width: 720px) {
+  main { padding: 14px 12px 52px; }
+  .card-grid { grid-template-columns: minmax(0, 1fr); }
+  .panel { padding: 14px 14px; }
+}
+
+@media (forced-colors: active) {
+  .question-card, .panel, .fig-frame, .badge { border: 1px solid CanvasText; }
+}
+
+@media print {
+  .top-nav, .fig-hint, .bottom-pager, dialog#img-lightbox { display: none !important; }
+  .panel, figure.slide-fig { break-inside: avoid; }
+}

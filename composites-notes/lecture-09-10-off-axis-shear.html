@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lecture 9 / 10</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, { delimiters: [ { left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false } ], throwOnError: false })"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="top-nav" aria-label="页面导航">
+      <a href="index.html">← 返回首页</a>
+      <span class="badge">Lecture 9 / 10</span>
+    </nav>
+
+    <section class="panel panel-problem" id="problem" aria-labelledby="prob-heading">
+      <h2 id="prob-heading">题目</h2>
+<p>A $10^\circ$ off-axis specimen is loaded as shown in the figure, so that it fails in in-plane (parallel to the fibers) shear. Using the theoretical prediction for shear stress concentration factor in the matrix and assuming a maximum shear stress failure criterion, determine the axial failure stress $F_{xt}$ for a material with the properties</p>
+<div class="math-block">$$V_f = 0.65,\quad G_{12f} = 13\text{ GPa},\quad G_m = 1.24\text{ GPa},\quad F_{ms} = 170\text{ MPa}$$</div>
+<p>Where $F_{ms}$ is the matrix shear strength, and shear stress concentration factor is given as</p>
+<div class="math-block">$$k_\tau = \frac{1 - V_f(1 - G_m/G_{12f})}{1 - (4V_f/\pi)^{1/2}(1 - G_m/G_{12f})}$$</div>
+<figure class="slide-fig">
+  <div class="fig-frame">
+    <button type="button" class="fig-trigger" data-title="10° 偏轴单向拉伸试件示意图" aria-label="放大查看 10° 偏轴单向拉伸试件示意图">
+      <svg class="diagram-svg" viewBox="0 0 380 396" width="380" height="396" role="img" aria-label="10度偏轴单向拉伸试件示意图：纤维方向与轴向载荷成10度夹角">
+  <defs>
+    <marker id="q1-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0f172a"/>
+    </marker>
+    <marker id="q1-arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <pattern id="q1-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <rect width="6" height="6" fill="#dbeafe"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#64748b" stroke-width="1.2"/>
+    </pattern>
+    <clipPath id="q1-clip">
+      <rect x="104" y="78" width="108" height="240"/>
+    </clipPath>
+  </defs>
+
+  <!-- Matrix background + clipped unidirectional fibers -->
+  <rect x="104" y="78" width="108" height="240" fill="#f8fafc"/>
+  <g clip-path="url(#q1-clip)">
+    <polygon points="33.0,58.0 40.3,58.0 -9.0,338.0 -16.3,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="49.0,58.0 56.3,58.0 7.0,338.0 -0.3,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="65.0,58.0 72.3,58.0 23.0,338.0 15.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="81.0,58.0 88.3,58.0 39.0,338.0 31.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="97.0,58.0 104.3,58.0 55.0,338.0 47.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="113.0,58.0 120.3,58.0 71.0,338.0 63.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="129.0,58.0 136.3,58.0 87.0,338.0 79.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="145.0,58.0 152.3,58.0 103.0,338.0 95.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="161.0,58.0 168.3,58.0 119.0,338.0 111.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="177.0,58.0 184.3,58.0 135.0,338.0 127.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="193.0,58.0 200.3,58.0 151.0,338.0 143.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="209.0,58.0 216.3,58.0 167.0,338.0 159.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="225.0,58.0 232.3,58.0 183.0,338.0 175.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="241.0,58.0 248.3,58.0 199.0,338.0 191.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="257.0,58.0 264.3,58.0 215.0,338.0 207.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="273.0,58.0 280.3,58.0 231.0,338.0 223.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="289.0,58.0 296.3,58.0 247.0,338.0 239.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="305.0,58.0 312.3,58.0 263.0,338.0 255.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="321.0,58.0 328.3,58.0 279.0,338.0 271.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="337.0,58.0 344.3,58.0 295.0,338.0 287.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="353.0,58.0 360.3,58.0 311.0,338.0 303.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/><polygon points="369.0,58.0 376.3,58.0 327.0,338.0 319.7,338.0" fill="url(#q1-hatch)" stroke="#475569" stroke-width="0.9"/>
+  </g>
+  <rect x="104" y="78" width="108" height="240" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+
+  <!-- Axial tension arrows -->
+  <line x1="158.0" y1="74" x2="158.0" y2="26" stroke="#0f172a" stroke-width="2.4" marker-end="url(#q1-arrow)"/>
+  <text x="170.0" y="44" font-family="Cambria Math, Georgia, serif" font-size="19" font-style="italic" fill="#0f172a">&#x03C3;<tspan dy="4" font-size="13" font-style="normal">x</tspan></text>
+
+  <line x1="158.0" y1="322" x2="158.0" y2="372" stroke="#0f172a" stroke-width="2.4" marker-end="url(#q1-arrow)"/>
+  <text x="170.0" y="366" font-family="Cambria Math, Georgia, serif" font-size="19" fill="#0f172a"><tspan font-style="italic">&#x03C3;</tspan><tspan dy="4" font-size="13">x</tspan><tspan dy="-4"> = </tspan><tspan font-style="italic">F</tspan><tspan dy="4" font-size="13">xt</tspan></text>
+
+  <!-- Angle 10 deg callout -->
+  <line x1="212" y1="78" x2="212" y2="28" stroke="#334155" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="212" y1="152" x2="234.2" y2="25.9" stroke="#2563eb" stroke-width="1.6"/>
+  <path d="M 212.0 56.0 A 96.0 96.0 0 0 1 228.7 57.5" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+  <line x1="184" y1="54" x2="209" y2="54" stroke="#2563eb" stroke-width="1.3" marker-end="url(#q1-arrow-blue)"/>
+  <line x1="258" y1="62" x2="232.7" y2="59.5" stroke="#2563eb" stroke-width="1.3" marker-end="url(#q1-arrow-blue)"/>
+  <text x="264" y="67" font-family="Cambria Math, Georgia, serif" font-size="18" fill="#1d4ed8"><tspan font-style="italic">&#x03B8;</tspan> = 10&#x00B0;</text>
+
+  <!-- Compact local/global axes legend -->
+  <g transform="translate(278, 250)">
+    <text x="0" y="-12" font-family="Microsoft YaHei, sans-serif" font-size="11.5" fill="#475569">主材料轴</text>
+    <line x1="20" y1="56" x2="20" y2="10" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#q1-arrow)"/>
+    <text x="9" y="13" font-family="Cambria Math, Georgia, serif" font-size="13.5" font-style="italic" fill="#475569">x</text>
+    <!-- Axis 1 along fiber (10 deg CW from vertical) -->
+    <line x1="20" y1="56" x2="28.0" y2="10.7" stroke="#2563eb" stroke-width="1.8" marker-end="url(#q1-arrow-blue)"/>
+    <text x="32.0" y="14.7" font-family="Cambria Math, Georgia, serif" font-size="14" font-weight="700" fill="#1d4ed8">1</text>
+    <!-- Axis 2 perpendicular to fiber (10 deg CW from horizontal right) -->
+    <line x1="20" y1="56" x2="63.3" y2="63.6" stroke="#2563eb" stroke-width="1.8" marker-end="url(#q1-arrow-blue)"/>
+    <text x="67.3" y="68.6" font-family="Cambria Math, Georgia, serif" font-size="14" font-weight="700" fill="#1d4ed8">2</text>
+  </g>
+</svg>
+    </button>
+  </div>
+  <figcaption><span>10° 偏轴单向拉伸试件示意图</span><span class="fig-hint">点击图示可放大</span></figcaption>
+</figure>
+    </section>
+
+    <section class="panel panel-solution" id="solution" aria-labelledby="sol-heading">
+      <h2 id="sol-heading">解答过程</h2>
+<h3>解题思路</h3>
+<p>题目要求根据细观力学剪应力集中系数计算偏轴单向复合材料在<strong>面内剪切失效</strong>模式下的轴向极限拉伸应力 $F_{xt}$。整体分两步走：</p>
+<p>1. <strong>细观 → 宏观单层板面内剪切强度 $F_6$</strong>：由于基体局部剪应力集中系数为 $k_\tau$，当平均面内剪应力达到 $F_6$ 时基体局部已先达到剪切强度 $F_{ms}$，因此 $F_6 = F_{ms} / k_\tau$。</p>
+<p>2. <strong>宏观偏轴加载 → 主材料轴剪应力 $\tau_{12}$</strong>：将偏轴单轴拉应力 $\sigma_x = F_{xt}$ 投影到纤维主材料坐标系 $(1,2)$，再应用最大剪应力失效准则 $|\tau_{12}| = F_6$ 即可反解 $F_{xt}$。</p>
+
+<h3>第一步：计算剪应力集中系数 $k_\tau$</h3>
+<p>先算剪切模量比与系数项：</p>
+<div class="math-block">$$\frac{G_m}{G_{12f}} = \frac{1.24}{13} \approx 0.095385,\qquad 1 - \frac{G_m}{G_{12f}} \approx 0.904615$$</div>
+<p>代入给定 $k_\tau$ 公式：</p>
+<div class="math-block">$$k_\tau = \frac{1 - 0.65 \times 0.904615}{1 - \left(\dfrac{4 \times 0.65}{\pi}\right)^{1/2} \times 0.904615} = \frac{0.412000}{1 - 0.909728 \times 0.904615} = \frac{0.412000}{0.177046} \approx 2.3271$$</div>
+
+<h3>第二步：求单向板面内剪切强度 $F_6$</h3>
+<p>按基体剪切失效预测式：</p>
+<div class="math-block">$$F_6 = \frac{F_{ms}}{k_\tau} = \frac{170\text{ MPa}}{2.3271} \approx 73.053\text{ MPa}$$</div>
+
+<h3>第三步：偏轴应力变换求轴向破坏应力 $F_{xt}$</h3>
+<p>试件仅受单轴拉伸载荷 $\sigma_x = F_{xt}$（$\sigma_y = 0,\ \tau_{xy} = 0$），纤维方向与加载轴夹角 $\theta = 10^\circ$。由平面应力坐标变换公式，主材料轴下的面内剪应力为：</p>
+<div class="math-block">$$\tau_{12} = -\sigma_x \sin\theta\cos\theta = -\frac{\sigma_x}{2}\sin(2\theta)$$</div>
+<p>根据最大剪应力失效准则，当 $|\tau_{12}| = F_6$ 时试件沿纤维方向发生面内剪切破坏，故：</p>
+<div class="math-block">$$F_{xt} = \frac{F_6}{\sin 10^\circ \cos 10^\circ} = \frac{2 F_6}{\sin 20^\circ} = \frac{146.106}{0.342020} \approx 427.2\text{ MPa}$$</div>
+<p class="sic-note">补充说明：破坏时主材料轴下同时存在正应力 $\sigma_1 = F_{xt}\cos^2 10^\circ \approx 414\text{ MPa}$ 与横向拉应力 $\sigma_2 = F_{xt}\sin^2 10^\circ \approx 12.9\text{ MPa}$。因题干已限定按面内剪切破坏计算，故未校核 $\sigma_1,\sigma_2$ 对应的其他失效模式；实际中 $\sigma_2 &gt; 0$ 往往会略微降低表观剪切强度，因此 $10^\circ$ 偏轴拉伸试验通常给出偏保守的 $F_6$ 估计。</p>
+
+<div class="result-box">
+  <strong>最终结果：</strong>剪应力集中系数 $k_\tau \approx 2.33$，单层板面内剪切强度 $F_6 \approx 73.1\text{ MPa}$，轴向破坏应力 $F_{xt} \approx 427\text{ MPa}$（保留四位有效数字为 $427.2\text{ MPa}$）。
+</div>
+    </section>
+
+    <nav class="bottom-pager" aria-label="题目翻页">
+      <div><span></span></div>
+      <div><a href="index.html">返回首页</a></div>
+      <div><a href="lecture-11-angle-ply-cte.html">下一题 →</a></div>
+    </nav>
+  </main>
+  <dialog id="img-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-head">
+      <h1 id="lightbox-title">示意图</h1>
+      <form method="dialog">
+        <button type="submit" class="lightbox-close" autofocus aria-label="关闭放大预览">关闭 ✕</button>
+      </form>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage"></div>
+  </dialog>
+</body>
+</html>

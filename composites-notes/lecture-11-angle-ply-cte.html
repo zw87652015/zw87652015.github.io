@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lecture 11</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, { delimiters: [ { left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false } ], throwOnError: false })"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="top-nav" aria-label="页面导航">
+      <a href="index.html">← 返回首页</a>
+      <span class="badge">Lecture 11</span>
+    </nav>
+
+    <section class="panel panel-problem" id="problem" aria-labelledby="prob-heading">
+      <h2 id="prob-heading">题目</h2>
+<p>It is required to calculate the coefficient of thermal expansion $\bar{\alpha}_x$ of a carbon/epoxy $[\pm 45]_s$ laminate. For this material the following observations can be made regarding the lamina properties:</p>
+<div class="math-block">$$Q_{11} \cong E_1,\qquad Q_{22} \cong E_2 \ll E_1$$</div>
+<div class="math-block">$$Q_{12} \cong \nu_{12}E_2 = \nu_{21}E_1 &lt; E_2 \ll E_1$$</div>
+<div class="math-block">$$Q_{66} = G_{12} &lt; E_2 \ll E_1$$</div>
+<div class="math-block">$$\alpha_1 \cong 0,\qquad \alpha_2 = \alpha$$</div>
+    </section>
+
+    <section class="panel panel-solution" id="solution" aria-labelledby="sol-heading">
+      <h2 id="sol-heading">解答过程</h2>
+<h3>解题思路</h3>
+<p>对于均衡对称层合板 $[\pm 45^\circ]_s$（即 $[+45^\circ/-45^\circ/-45^\circ/+45^\circ]$），按经典层合板热弹性推导思路：外载为零（$[N]=0, [M]=0$）且仅施加单位均匀温升 $\Delta T = 1$（$\Delta c = 0$）时，层合板中面应变即等于层合板整体有效热膨胀系数 $[\bar{\alpha}]$。先求单层偏轴刚度 $[\bar{Q}]^{(\pm 45)}$ 与偏轴自由热膨胀向量 $[\bar{\alpha}]^{(\pm 45)}$，积分得到刚度矩阵 $[A]$ 与等效热载荷 $[N^T]$，解出精确闭合式后再利用题目给出的模量量级关系做简化。</p>
+
+<h3>第一步：写出 $\pm 45^\circ$ 单层的偏轴刚度与热膨胀向量</h3>
+<p>取 $m = \cos(\pm 45^\circ) = \frac{\sqrt{2}}{2}$，$n = \sin(\pm 45^\circ) = \pm\frac{\sqrt{2}}{2}$，各向同性对称项与拉剪耦合项为：</p>
+<div class="math-block">$$\bar{Q}_{xx} = \bar{Q}_{yy} = \frac{Q_{11}+Q_{22}+2Q_{12}+4Q_{66}}{4},\qquad \bar{Q}_{xy} = \frac{Q_{11}+Q_{22}+2Q_{12}-4Q_{66}}{4}$$</div>
+<div class="math-block">$$\bar{Q}_{xs}(\pm 45^\circ) = \bar{Q}_{ys}(\pm 45^\circ) = \pm\frac{Q_{11}-Q_{22}}{4}$$</div>
+<p>同时（注意第三分量为工程剪应变形式 $\alpha_s = 2(\alpha_1-\alpha_2)mn$）：</p>
+<div class="math-block">$$\alpha_x = \alpha_y = \frac{\alpha_1 + \alpha_2}{2},\qquad \alpha_s(\pm 45^\circ) = \pm(\alpha_1 - \alpha_2)$$</div>
+
+<h3>第二步：求面内刚度矩阵 $[A]$ 与单位温升等效热内力 $[N^T]$</h3>
+<p>设单层厚度为 $t$（共 4 层，总厚 $h = 4t$）。$+45^\circ$ 与 $-45^\circ$ 层数相等，耦合项 $A_{xs} = A_{ys} = 0$，且：</p>
+<div class="math-block">$$A_{xx} = A_{yy} = 2t(\bar{Q}_{xx}^{(+45)}+\bar{Q}_{xx}^{(-45)}) = 4t\,\bar{Q}_{xx},\qquad A_{xy} = 4t\,\bar{Q}_{xy}$$</div>
+<div class="math-block">$$A_{xx} + A_{xy} = 4t(\bar{Q}_{xx} + \bar{Q}_{xy}) = 2t(Q_{11}+Q_{22}+2Q_{12})$$</div>
+<p>接下来计算单位温升（$\Delta T = 1$）的热内力 $N_x^T$。<strong>这里的关键过渡在于：虽然 $\bar{Q}_{xs}$ 和 $\alpha_s$ 各自都在 $\pm 45^\circ$ 之间变号，但它们的乘积 $\bar{Q}_{xs}\alpha_s$ 同号叠加，绝对不能漏掉！</strong></p>
+<div class="math-block">$$N_x^T = \sum_{k=1}^{4} \left(\bar{Q}_{xx}\alpha_x + \bar{Q}_{xy}\alpha_y + \bar{Q}_{xs}\alpha_s\right)_k t = 4t\left[(\bar{Q}_{xx}+\bar{Q}_{xy})\frac{\alpha_1+\alpha_2}{2} + \frac{Q_{11}-Q_{22}}{4}(\alpha_1-\alpha_2)\right]$$</div>
+<p>代入 $\alpha_1 \cong 0,\ \alpha_2 = \alpha$ 化简括号内部：</p>
+<div class="math-block">$$\frac{Q_{11}+Q_{22}+2Q_{12}}{4}\alpha - \frac{Q_{11}-Q_{22}}{4}\alpha = \frac{2Q_{22}+2Q_{12}}{4}\alpha = \frac{Q_{12}+Q_{22}}{2}\alpha$$</div>
+<p>从而得到非常简洁的精确等效热载荷：</p>
+<div class="math-block">$$N_x^T = N_y^T = 2t(Q_{12}+Q_{22})\alpha,\qquad N_s^T = 0$$</div>
+
+<h3>第三步：求解 $\bar{\alpha}_x$ 并代入材料量级近似</h3>
+<p>由 $[A][\bar{\alpha}] = [N^T]$ 及对称性 $\bar{\alpha}_x = \bar{\alpha}_y$，有 $(A_{xx}+A_{xy})\bar{\alpha}_x = N_x^T$。将 $Q_{ij}$ 的定义代入时，公因子 $1/(1-\nu_{12}\nu_{21})$ 在分子分母中严格约去（且 $Q_{66}$ 在精确式中完全消去——物理上是因为等双轴热应变 $\varepsilon_x=\varepsilon_y,\ \gamma_{xy}=0$ 转到 $\pm 45^\circ$ 主轴下无剪应变 $\gamma_{12}=0$）：</p>
+<div class="math-block">$$\bar{\alpha}_x = \bar{\alpha}_y = \alpha\,\frac{Q_{12}+Q_{22}}{Q_{11}+Q_{22}+2Q_{12}} = \alpha\,\frac{(1+\nu_{12})E_2}{E_1 + (1+2\nu_{12})E_2}\qquad (\text{在 }\alpha_1=0\text{ 下为精确式})$$</div>
+<p>再结合题目给出的碳/环氧材料量级关系 $E_2 \ll E_1$、$Q_{12} \cong \nu_{12}E_2 &lt; E_2 \ll E_1$，略去分母中的 $(1+2\nu_{12})E_2$，得到 $O(E_2/E_1)$ <strong>一阶量级近似</strong>：</p>
+<div class="math-block">$$\bar{\alpha}_x \approx \alpha\,\frac{(1+\nu_{12})E_2}{E_1} = \left(\nu_{21} + \frac{E_2}{E_1}\right)\alpha \ll \alpha$$</div>
+<p class="sic-note">近似严谨性说明：① 上述一阶近似相对精确式偏高约 $(1+2\nu_{12})E_2/E_1$（以 AS4/3501-6 为例，精确值 $0.0984\alpha$，一阶近似 $0.1118\alpha$，偏高约 $14\%$），且其量级约 $0.1\alpha$，仅表示远小于基体主导的 $\alpha_2$，不可误作严格零膨胀；② 若不令 $\alpha_1 \cong 0$，一般精确式为 $\bar{\alpha}_x = \frac{(Q_{11}+Q_{12})\alpha_1+(Q_{12}+Q_{22})\alpha_2}{Q_{11}+Q_{22}+2Q_{12}}$（与均衡对称 $[0^\circ/90^\circ]_s$ 正交层合板的面内 CTE 完全相同），其中 $\alpha_1$ 权重约 $0.9$，因此 $\alpha_1 \cong 0$ 本身也是重要近似（实际碳纤维微负的 $\alpha_1$ 会进一步抵消部分膨胀）。</p>
+
+<div class="result-box">
+  <strong>最终结果：</strong>在 $\alpha_1=0$ 下的精确表达式为 $\bar{\alpha}_x = \alpha\,\dfrac{Q_{12}+Q_{22}}{Q_{11}+Q_{22}+2Q_{12}} = \alpha\,\dfrac{(1+\nu_{12})E_2}{E_1+(1+2\nu_{12})E_2}$；在 $E_2 \ll E_1$ 下的 $O(E_2/E_1)$ 一阶近似为 $\bar{\alpha}_x \approx \left(\nu_{21}+\dfrac{E_2}{E_1}\right)\alpha \ll \alpha$。
+</div>
+    </section>
+
+    <nav class="bottom-pager" aria-label="题目翻页">
+      <div><a href="lecture-09-10-off-axis-shear.html">← 上一题</a></div>
+      <div><a href="index.html">返回首页</a></div>
+      <div><a href="lecture-11-cross-ply-residual-stress.html">下一题 →</a></div>
+    </nav>
+  </main>
+  <dialog id="img-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-head">
+      <h1 id="lightbox-title">示意图</h1>
+      <form method="dialog">
+        <button type="submit" class="lightbox-close" autofocus aria-label="关闭放大预览">关闭 ✕</button>
+      </form>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage"></div>
+  </dialog>
+</body>
+</html>
