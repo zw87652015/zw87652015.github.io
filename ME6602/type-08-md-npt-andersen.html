@@ -72,14 +72,6 @@
               <div class="math-block">$$Q\ddot{V} = \frac{1}{3}mV^{-1/3}\sum_{i=1}^{N}|\dot{\vec{s}}_i|^2 - \sum_{i=1}^{N}\frac{\partial U}{\partial \vec{r}_i}\cdot\left(\frac{1}{3}V^{-2/3}\vec{s}_i\right) - P = \frac{1}{3V}\left(\sum_{i=1}^{N}m|\vec{v}_i|^2 + \sum_{i=1}^{N}\mathbf{f}_i\cdot\vec{r}_i\right) - P.$$</div>
               <p>上式右端第一项即由分子动能与相互作用维里项决定的瞬时内压 $\mathcal{P} = \mathrm{Tr}(\tilde{T}) = (T_{xx}+T_{yy}+T_{zz})/3$（按 MD 维里压张量正压约定；若 $\tilde{T}$ 取连续介质 Cauchy 应力号约定则 $\mathcal{P} = -\mathrm{Tr}(\tilde{T})$；在周期性边界条件下，维里相互作用项通常写成成对形式 $\sum_{i \lt j}\mathbf{r}_{ij}\cdot\mathbf{f}_{ij}$），故体积 $V$ 的运动方程为：</p>
               <div class="math-block">$$\ddot{V} = \frac{\mathrm{Tr}(\tilde{T}) - P}{Q}, \qquad \mathrm{Tr}(\tilde{T}) = \frac{T_{xx}+T_{yy}+T_{zz}}{3} = \frac{1}{3V}\left(\sum_{i=1}^{N}m|\vec{v}_i|^2 + \sum_{i=1}^{N}\mathbf{f}_i\cdot\vec{r}_i\right).$$</div>
-              <figure class="exam-fig sol-fig sol-fig-wide">
-                <div class="fig-frame">
-                  <button type="button" class="fig-trigger" data-title="Andersen 恒压活塞箱与 NPT 耦合动力学架构" aria-label="放大查看 Andersen 恒压活塞箱与 NPT 耦合动力学架构">
-                    <img src="assets/figures/sol_25-26_q4c_andersen/sol_25-26_q4c_andersen.svg" width="645" height="283" alt="Left: schematic of cubic Andersen piston box of side V^(1/3) with movable piston of mass Q balanced between external pressure P and internal virial pressure Tr(T), coupled to a heat bath at T_0. Right: coupled NPT equations linking scaled atomic motion s_i, volume piston V, and thermostat temperature control." loading="lazy">
-                  </button>
-                </div>
-                <figcaption>左：Andersen 立方活塞箱（质量 $Q$）与恒温热浴物理模型；右：原子缩放坐标、体积活塞与恒温器的耦合关系</figcaption>
-              </figure>
 
               <h3>(iii)</h3>
               <p>仅用 Andersen 压浴模拟采样的是等焓等压（$NPH$）系综；要实现恒压恒温（$NPT$）MD，需将压浴与<strong>恒温器（thermostat）</strong>联用。体系瞬时温度 $T$ 由能量均分定理与总动能相联系：$E_k = \sum_{i=1}^{N}\frac{1}{2}m|\vec{v}_i|^2 = \frac{3}{2}Nk_{\mathrm{B}}T$（质心动量固定时严格为 $\frac{3N-3}{2}k_{\mathrm{B}}T$），常用控温方法包括：</p>
@@ -153,16 +145,5 @@
       <div></div>
     </nav>
   </main>
-  <dialog id="img-lightbox" closedby="any" aria-labelledby="lightbox-title">
-    <div class="lightbox-head">
-      <h2 id="lightbox-title">插图预览</h2>
-      <form method="dialog">
-        <button type="submit" class="lightbox-close" autofocus aria-label="关闭放大预览">✕</button>
-      </form>
-    </div>
-    <div class="lightbox-stage">
-      <img id="lightbox-img" alt="">
-    </div>
-  </dialog>
 </body>
 </html>

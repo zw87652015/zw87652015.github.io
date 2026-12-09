@@ -44,18 +44,14 @@
               <p><strong>1. 定义离散 Fourier 变换与非线性项谱系数：</strong>在周期区间 $0\le x\le 1$（周期 $L=1$）的均匀网格 $x_j = j\Delta x = j/N$ 上，取中心化波数下标 $n\in\{-N/2+1,\dots,N/2-1\}$（记波数 $k_n = 2\pi n/L = 2\pi n$；若按 $0\le n\le N-1$ 编号，则 $n > N/2$ 的高频分量对应 $n - N$，Nyquist 模态 $N/2$ 置零），定义 $u$ 与非线性项 $u^3$ 的离散 Fourier 变换为</p>
               <div class="math-block">$$\hat{u}_n(t) = \sum_{j=0}^{N-1} u(x_j,t)\,e^{-i2\pi n x_j}, \qquad \widehat{u^3}_n(t) = \sum_{j=0}^{N-1} u^3(x_j,t)\,e^{-i2\pi n x_j}.$$</div>
               <p>数值推进中非线性项 $\widehat{u^3}_n(t)$ 通常以伪谱法计算（逆变换回物理空间 $\to$ 逐点立方 $u^3(x_j,t)$ $\to$ 再做离散 Fourier 变换），等价于谱空间的三重离散卷积。</p>
-              <p><strong>2. 周期边界下的谱求导性质：</strong>对 $|n| < N/2$ 的模态，由逆变换 $u(x,t) = \frac{1}{N}\sum_{n} \hat{u}_n(t)e^{i2\pi n x}$ 对 $x$ 求二阶导，每次求导等价于乘以 $ik_n = i2\pi n$，故二阶空间导数变换为</p>
-              <div class="math-block">$$\mathcal{F}\!\left\{\frac{\partial^2 u}{\partial x^2}\right\}_n = (i2\pi n)^2\,\hat{u}_n(t) = -4\pi^2 n^2\,\hat{u}_n(t).$$</div>
-              <figure class="exam-fig sol-fig sol-fig-wide">
-                <div class="fig-frame">
-                  <button type="button" class="fig-trigger" data-title="1D 周期 PDE 逐项离散 Fourier 变换映射" aria-label="放大查看 1D 周期 PDE 逐项离散 Fourier 变换映射">
-                    <img src="assets/figures/sol_25-26_q2a_dft/sol_25-26_q2a_dft.svg" width="635" height="277" alt="Term-by-term discrete Fourier transform mapping from physical space u(x_j,t) on [0,1] to Fourier mode space u_hat_n(t) (-N/2 < n < N/2): -0.5u maps to -0.5 u_hat_n, +u^3 maps to DFT[u^3]_n, and -0.01 d^2u/dx^2 multiplies by (i2pi n)^2 = -4pi^2 n^2 giving +0.04 pi^2 n^2 u_hat_n." loading="lazy">
-                  </button>
-                </div>
-                <figcaption>物理空间各项向 Fourier 模态空间的逐项映射（二阶导乘 $(i2\pi n)^2 = -4\pi^2 n^2$ 使系数符号反转）</figcaption>
-              </figure>
-              <p><strong>3. 变换后的谱空间控制方程：</strong>对原 PDE 两端逐项取离散 Fourier 变换，得各波数模态 $n$ 的常微分方程：</p>
-              <div class="math-block">$$\frac{d\hat{u}_n}{dt} = -0.5\hat{u}_n + \widehat{u^3}_n - 0.01(-4\pi^2 n^2)\hat{u}_n = \left(-0.5 + 0.04\pi^2 n^2\right)\hat{u}_n + \widehat{u^3}_n.$$</div>
+              <p><strong>2. 周期边界下的逐项谱变换：</strong>对 $|n| < N/2$ 的模态，由逆变换 $u(x,t) = \frac{1}{N}\sum_{n} \hat{u}_n(t)e^{i2\pi n x}$ 对 $x$ 求导，每次求导等价于乘以 $ik_n = i2\pi n$，故原 PDE 右端三项分别映射为：</p>
+              <div class="math-block">$$\begin{aligned}
+-0.5\,u &\;\longmapsto\; -0.5\,\hat{u}_n, \\
++u^3 &\;\longmapsto\; +\widehat{u^3}_n, \\
+-0.01\frac{\partial^2 u}{\partial x^2} &\;\longmapsto\; -0.01\,(i2\pi n)^2\,\hat{u}_n = +0.04\pi^2 n^2\,\hat{u}_n.
+\end{aligned}$$</div>
+              <p><strong>3. 变换后的谱空间控制方程：</strong>合并各项即得各波数模态 $n$ 的常微分方程：</p>
+              <div class="math-block">$$\frac{d\hat{u}_n}{dt} = \left(-0.5 + 0.04\pi^2 n^2\right)\hat{u}_n + \widehat{u^3}_n.$$</div>
               <p>注：上式严格按原题所印 $-0.01\,\partial^2 u/\partial x^2$ 推导；若原方程扩散项为正号 $+0.01\,\partial^2 u/\partial x^2$（物理正扩散，如期中参考解），则结果为 $\frac{d\hat{u}_n}{dt} = -(0.5 + 0.04\pi^2 n^2)\hat{u}_n + \widehat{u^3}_n$。另原题求和下标印作 $\sum_{n=0}^{N-1}$，实为对空间节点 $j=0,\dots,N-1$ 求和。</p>
             </div>
           </details>
@@ -113,16 +109,5 @@
       <div><a href="type-03-fem-triangular-interpolation.html">Type 3 →</a></div>
     </nav>
   </main>
-  <dialog id="img-lightbox" closedby="any" aria-labelledby="lightbox-title">
-    <div class="lightbox-head">
-      <h2 id="lightbox-title">插图预览</h2>
-      <form method="dialog">
-        <button type="submit" class="lightbox-close" autofocus aria-label="关闭放大预览">✕</button>
-      </form>
-    </div>
-    <div class="lightbox-stage">
-      <img id="lightbox-img" alt="">
-    </div>
-  </dialog>
 </body>
 </html>

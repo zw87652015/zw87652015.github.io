@@ -73,52 +73,27 @@ f(x-2h) &= f(x) - 2h f'(x) + 2h^2 f''(x) - \frac{4h^3}{3}f'''(x) + O(h^4).
 \end{aligned}$$</div>
               <p>用 $4f(x-h) - f(x-2h)$ 消去 $f''(x)$ 项，整理即得二阶精度向后差分公式（首项截断误差为 $+\frac{h^2}{3}f'''(x)$）：</p>
               <div class="math-block">$$f'(x) = \frac{3f(x) - 4f(x-h) + f(x-2h)}{2h} + \frac{h^2}{3}f'''(x) + O(h^3).$$</div>
-              <figure class="exam-fig sol-fig">
-                <div class="fig-frame">
-                  <button type="button" class="fig-trigger" data-title="二阶向后差分三点权重示意" aria-label="放大查看二阶向后差分三点权重示意">
-                    <img src="assets/figures/sol_25-26_q1_backward_fd/sol_25-26_q1_backward_fd.svg" width="333" height="168" alt="1D curve passing through x-2h, x-h, and x with spacing h and backward finite difference weights +1, -4, and +3 approximating the tangent slope f'(x) at x." loading="lazy">
-                  </button>
-                </div>
-                <figcaption>二阶向后差分：仅用 $x$ 及其左侧两点（权重 $+1, -4, +3$，除以 $2h$）</figcaption>
-              </figure>
 
               <h3>(b)</h3>
               <p><strong>1. 绝热右边界消元与扫描顺序：</strong>固定边界 $T(0,j)=5^\circ\text{C}$、$T(i,0)=200^\circ\text{C}$、$T(i,4)=0^\circ\text{C}$，初值 $T^0(i,j)=0$。在绝热右壁 $i=4$ 处对 $T_x=0$ 应用 (a) 的二阶向后差分：</p>
               <div class="math-block">$$\frac{3T(4,j) - 4T(3,j) + T(2,j)}{2\Delta x} = 0 \implies T(4,j) = \frac{4T(3,j) - T(2,j)}{3}.$$</div>
-              <p>将其代入 $i=3$ 处的五点中心差分模板，消去边界节点 $(4,j)$ 后，内点迭代公式分为两类：</p>
+              <p>将其代数消元代入 $i=3$ 处的五点中心差分模板，得两类内点 Gauss–Seidel 递推式（按行从下到上 $j=1\to 3$、从左到右 $i=1\to 3$ 原地扫描，左、下邻点取本轮新值 $T^{l+1}$，右、上邻点取旧值 $T^l$）：</p>
               <div class="math-block">$$T_{\text{GS}}^{l+1}(i,j) = \begin{cases}
 \dfrac{T^{l+1}(i-1,j) + T^{l}(i+1,j) + T^{l+1}(i,j-1) + T^{l}(i,j+1)}{4}, & i=1,2, \\[10pt]
-\dfrac{T^{l+1}(2,j) + 1.5\,T^{l+1}(3,j-1) + 1.5\,T^{l}(3,j+1)}{4}, & i=3.
+\dfrac{1}{4}T^{l+1}(2,j) + \dfrac{3}{8}\bigl[T^{l+1}(3,j-1) + T^{l}(3,j+1)\bigr], & i=3.
 \end{cases}$$</div>
-              <div class="sol-fig-pair">
-                <figure class="exam-fig sol-fig">
-                  <div class="fig-frame">
-                    <button type="button" class="fig-trigger" data-title="绝热右边界消元模板" aria-label="放大查看绝热右边界消元模板">
-                      <img src="assets/figures/sol_25-26_q1_right_bc/sol_25-26_q1_right_bc.svg" width="475" height="208" alt="Eliminating the insulated right-wall node (4,j) turns the 5-point stencil at (3,j) into weights 1/4 from left, 1.5/4 from bottom, and 1.5/4 from top." loading="lazy">
-                    </button>
-                  </div>
-                  <figcaption>右边界 $T_x=0$ 消元得到 $i=3$ 处非对称模板</figcaption>
-                </figure>
-                <figure class="exam-fig sol-fig">
-                  <div class="fig-frame">
-                    <button type="button" class="fig-trigger" data-title="行优先原地 SOR 扫描顺序" aria-label="放大查看行优先原地 SOR 扫描顺序">
-                      <img src="assets/figures/sol_25-26_q1_sweep/sol_25-26_q1_sweep.svg" width="336" height="275" alt="Row-major Gauss-Seidel/SOR sweep from (1,1) to (3,3) on the 3x3 interior grid: left and bottom neighbors use updated T^(l+1), right and top neighbors use old T^l." loading="lazy">
-                    </button>
-                  </div>
-                  <figcaption>按行从下到上、从左到右原地更新（左、下取最新值，右、上取旧值）</figcaption>
-                </figure>
-              </div>
-              <p>每更新一点立即做超松弛（$\omega = 1.5$）：$T^{l+1}(i,j) = 1.5\,T_{\text{GS}}^{l+1}(i,j) - 0.5\,T^{l}(i,j)$。</p>
-
-              <p><strong>2. 两次 SOR 迭代温度场演化与最终结果：</strong>从 $T^0=0$ 出发执行 2 轮扫描，各节点空间温度分布（精确有理数推进，展示保留 4 位小数）如下图所示，右图 $T^2$ 即为所求 2 次迭代后的 $T(i,j)$：</p>
-              <figure class="exam-fig sol-fig sol-fig-wide">
+              <figure class="exam-fig sol-fig">
                 <div class="fig-frame">
-                  <button type="button" class="fig-trigger" data-title="两次 SOR 迭代 2D 平板温度场演化" aria-label="放大查看两次 SOR 迭代 2D 平板温度场演化">
-                    <img src="assets/figures/sol_25-26_q1_sor_iters/sol_25-26_q1_sor_iters.svg" width="667" height="304" alt="2D plate temperature field evolution from T^0=0 through Iteration 1 (T^1) to Iteration 2 (T^2) with omega=1.5, showing SOR values and GS intermediate values at all 9 interior nodes." loading="lazy">
+                  <button type="button" class="fig-trigger" data-title="5x5 网格与绝热右边界消元模板" aria-label="放大查看 5x5 网格与绝热右边界消元模板">
+                    <img src="assets/figures/sol_25-26_q1_right_bc/sol_25-26_q1_right_bc.svg" width="475" height="325" alt="5x5 square grid with fixed boundaries 0°C (top), 5°C (left), 200°C (bottom), insulated right wall dT/dx=0 with hollow nodes T(4,j)=(4T(3,j)-T(2,j))/3, and the eliminated stencil at (3,2) with weights 1/4 from left and 3/8 from top and bottom." loading="lazy">
                   </button>
                 </div>
-                <figcaption>2D 平板网格上 $T^0 \to T^1 \to T^2$ 的空间演化（每格上行黑字为 SOR 结果，下行蓝字为 GS 中间值）</figcaption>
+                <figcaption>5×5 网格边界与绝热右壁消元后 $i=3$ 列的模板权重（左 $1/4$，上、下各 $3/8$）</figcaption>
               </figure>
+              <p>每更新一点立即做超松弛（$\omega = 1.5$）：$T^{l+1}(i,j) = 1.5\,T_{\text{GS}}^{l+1}(i,j) - 0.5\,T^{l}(i,j)$。</p>
+
+              <p><strong>2. 两次 SOR 迭代结果：</strong>从 $T^0=0$ 出发以精确有理数推进 2 轮，各内点温度按网格空间排布（上行 $j=3$、中行 $j=2$、下行 $j=1$，列 $i=1,2,3$，保留 4 位小数，单位 °C），其中 $T^2$ 即为所求结果：</p>
+              <div class="math-block">$$T^{1} = \begin{bmatrix} 13.3887 & 23.9392 & 67.5340 \\ 30.7031 & 50.4492 & 104.1010 \\ 76.8750 & 103.8281 & 151.4355 \end{bmatrix}, \qquad T^{2} = \begin{bmatrix} 20.5811 & 54.3588 & 43.2731 \\ 43.7952 & 88.7606 & 100.7210 \\ 88.8867 & 132.1252 & 144.8860 \end{bmatrix}.$$</div>
 
               <details class="calc-steps">
                 <summary>展开各节点逐项代入算式（18 步）</summary>

@@ -1,41 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="224pt" height="198pt" viewBox="0 0 224 198">
+<svg xmlns="http://www.w3.org/2000/svg" width="292pt" height="202pt" viewBox="0 0 292 202">
   <style>text { font-family: Arial, "Microsoft YaHei", sans-serif; }</style>
-  <text x="116" y="13" font-size="9" font-weight="700" text-anchor="middle" fill="#111827">反函数映射 r → s = Φ⁻¹(r)</text>
-  <text x="116" y="24" font-size="8" text-anchor="middle" fill="#64748b">取单调递增支 s ≤ 4/3</text>
 
-  <rect x="28" y="51.0" width="5" height="113.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.7"/>
-  <text x="24" y="54.0" font-size="8" text-anchor="end" fill="#475569">1</text>
-  <text x="24" y="167.0" font-size="8" text-anchor="end" fill="#475569">0</text>
-  <text x="25" y="103.7" font-size="8" font-weight="700" text-anchor="end" fill="#b91c1c">r₀</text>
+  <!-- Axes -->
+  <line x1="48" y1="176.0" x2="270" y2="176.0" stroke="#475569" stroke-width="0.95"/>
+  <polygon points="268,173.7 274,176.0 268,178.3" fill="#475569"/>
+  <text x="278" y="179.0" font-size="9" font-style="italic" fill="#111827">s</text>
 
-  <line x1="33" y1="164.0" x2="210" y2="164.0" stroke="#475569" stroke-width="0.9"/>
-  <polygon points="208,161.8 214,164.0 208,166.2" fill="#475569"/>
-  <text x="216" y="167.0" font-size="8.5" font-style="italic" fill="#111827">s</text>
+  <line x1="48" y1="176.0" x2="48" y2="20" stroke="#475569" stroke-width="0.95"/>
+  <polygon points="45.7,22 48,16 50.3,22" fill="#475569"/>
+  <text x="55" y="25" font-size="9" fill="#111827">r = Φ(s)</text>
 
-  <line x1="33" y1="164.0" x2="33" y2="33" stroke="#475569" stroke-width="0.9"/>
-  <polygon points="30.8,35 33,29 35.2,35" fill="#475569"/>
-  <text x="39" y="38" font-size="8" fill="#475569">r = Φ(s)</text>
+  <!-- Subtle upper/right reference guides at r=1, s=1 -->
+  <line x1="48" y1="40.3" x2="245.9" y2="40.3" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2.5,2.5"/>
+  <line x1="245.9" y1="40.3" x2="245.9" y2="176.0" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2.5,2.5"/>
 
-  <line x1="33" y1="51.0" x2="190.9" y2="51.0" stroke="#cbd5e1" stroke-width="0.7" stroke-dasharray="2,2"/>
-  <line x1="190.9" y1="51.0" x2="190.9" y2="164.0" stroke="#cbd5e1" stroke-width="0.7" stroke-dasharray="2,2"/>
+  <!-- Y ticks -->
+  <line x1="44.5" y1="40.3" x2="48" y2="40.3" stroke="#475569" stroke-width="0.85"/>
+  <text x="41" y="43.3" font-size="8.5" text-anchor="end" fill="#475569">1</text>
+  <text x="41" y="179.0" font-size="8.5" text-anchor="end" fill="#475569">0</text>
+  <line x1="44.5" y1="100.0" x2="48" y2="100.0" stroke="#1d4ed8" stroke-width="0.95"/>
+  <text x="41" y="103.0" font-size="8.5" font-weight="700" text-anchor="end" fill="#1d4ed8">r₀=0.56</text>
 
-  <path d="M 56.8,164.0 L 59.5,160.3 L 62.1,156.6 L 64.8,153.0 L 67.5,149.4 L 70.2,145.9 L 72.9,142.5 L 75.5,139.1 L 78.2,135.8 L 80.9,132.5 L 83.6,129.3 L 86.3,126.2 L 89.0,123.1 L 91.6,120.1 L 94.3,117.2 L 97.0,114.3 L 99.7,111.4 L 102.4,108.7 L 105.1,105.9 L 107.7,103.3 L 110.4,100.7 L 113.1,98.2 L 115.8,95.7 L 118.5,93.3 L 121.2,90.9 L 123.8,88.6 L 126.5,86.4 L 129.2,84.2 L 131.9,82.1 L 134.6,80.1 L 137.3,78.1 L 139.9,76.2 L 142.6,74.3 L 145.3,72.5 L 148.0,70.7 L 150.7,69.0 L 153.3,67.4 L 156.0,65.8 L 158.7,64.3 L 161.4,62.9 L 164.1,61.5 L 166.8,60.2 L 169.4,58.9 L 172.1,57.7 L 174.8,56.6 L 177.5,55.5 L 180.2,54.5 L 182.9,53.5 L 185.5,52.6 L 188.2,51.7 L 190.9,51.0" fill="none" stroke="#0f766e" stroke-width="1.8"/>
-  <circle cx="56.8" cy="164.0" r="2.5" fill="#0f766e"/>
-  <circle cx="190.9" cy="51.0" r="2.5" fill="#0f766e"/>
+  <!-- X ticks -->
+  <line x1="67.6" y1="176.0" x2="67.6" y2="179.5" stroke="#475569" stroke-width="0.85"/>
+  <text x="67.6" y="191.0" font-size="8.5" text-anchor="middle" fill="#475569">−1/3</text>
+  <line x1="112.2" y1="176.0" x2="112.2" y2="179.5" stroke="#475569" stroke-width="0.85"/>
+  <text x="112.2" y="191.0" font-size="8.5" text-anchor="middle" fill="#475569">0</text>
+  <line x1="138.9" y1="176.0" x2="138.9" y2="179.5" stroke="#1d4ed8" stroke-width="0.95"/>
+  <text x="138.9" y="191.0" font-size="8.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">s₀=0.20</text>
+  <line x1="245.9" y1="176.0" x2="245.9" y2="179.5" stroke="#475569" stroke-width="0.85"/>
+  <text x="245.9" y="191.0" font-size="8.5" text-anchor="middle" fill="#475569">1</text>
 
-  <line x1="33" y1="100.7" x2="105.4" y2="100.7" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/>
-  <polygon points="103.4,98.3 109.4,100.7 103.4,103.1" fill="#b91c1c"/>
+  <!-- Exact CDF curve in crisp black -->
+  <path d="M 67.6,176.0 L 70.6,172.3 L 73.6,168.6 L 76.5,164.9 L 79.5,161.3 L 82.5,157.8 L 85.4,154.3 L 88.4,150.8 L 91.4,147.4 L 94.4,144.1 L 97.3,140.8 L 100.3,137.6 L 103.3,134.4 L 106.3,131.2 L 109.2,128.1 L 112.2,125.1 L 115.2,122.1 L 118.1,119.2 L 121.1,116.3 L 124.1,113.4 L 127.1,110.7 L 130.0,107.9 L 133.0,105.2 L 136.0,102.6 L 138.9,100.0 L 141.9,97.5 L 144.9,95.0 L 147.9,92.5 L 150.8,90.1 L 153.8,87.8 L 156.8,85.5 L 159.7,83.3 L 162.7,81.1 L 165.7,79.0 L 168.7,76.9 L 171.6,74.8 L 174.6,72.9 L 177.6,70.9 L 180.6,69.0 L 183.5,67.2 L 186.5,65.4 L 189.5,63.7 L 192.4,62.0 L 195.4,60.4 L 198.4,58.8 L 201.4,57.3 L 204.3,55.8 L 207.3,54.3 L 210.3,53.0 L 213.2,51.6 L 216.2,50.3 L 219.2,49.1 L 222.2,47.9 L 225.1,46.8 L 228.1,45.7 L 231.1,44.7 L 234.1,43.7 L 237.0,42.8 L 240.0,41.9 L 243.0,41.1 L 245.9,40.3" fill="none" stroke="#111827" stroke-width="1.8"/>
+  <circle cx="67.6" cy="176.0" r="2.7" fill="#111827"/>
+  <circle cx="245.9" cy="40.3" r="2.7" fill="#111827"/>
 
-  <line x1="110.4" y1="100.7" x2="110.4" y2="159.0" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/>
-  <polygon points="108.0,157.0 110.4,163.0 112.8,157.0" fill="#b91c1c"/>
-  <circle cx="110.4" cy="100.7" r="3.0" fill="#b91c1c" stroke="#ffffff" stroke-width="0.8"/>
+  <!-- Single-accent inverse-CDF mapping arrows r0 -> curve -> s0 -->
+  <line x1="48" y1="100.0" x2="132.9" y2="100.0" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="3.5,2.5"/>
+  <polygon points="130.9,97.5 136.9,100.0 130.9,102.5" fill="#1d4ed8"/>
 
-  <text x="56.8" y="177.0" font-size="8" text-anchor="middle" fill="#0f766e">−1/3</text>
-  <text x="110.4" y="177.0" font-size="8" font-weight="700" text-anchor="middle" fill="#b91c1c">s₀=0.20</text>
-  <text x="190.9" y="177.0" font-size="8" text-anchor="middle" fill="#0f766e">1</text>
-
-  <!-- Formula placed cleanly in whitespace between s0=0.20 (x=110) and s=1 (x=191) -->
-  <text x="150" y="131" font-size="8" font-weight="700" text-anchor="middle" fill="#0f766e">s = [4 − √(25−24r)]</text>
-  <text x="150" y="142" font-size="8" font-weight="700" text-anchor="middle" fill="#0f766e">/ 3</text>
-  <text x="122" y="191" font-size="8" text-anchor="middle" fill="#475569">均匀抽样 r ∈ (0,1] → 目标分布 s ∈ (−1/3, 1]</text>
+  <line x1="138.9" y1="100.0" x2="138.9" y2="170.0" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="3.5,2.5"/>
+  <polygon points="136.4,168.0 138.9,174.0 141.4,168.0" fill="#1d4ed8"/>
+  <circle cx="138.9" cy="100.0" r="3.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
 </svg>

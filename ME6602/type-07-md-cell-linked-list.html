@@ -46,23 +46,36 @@
             <summary>解答</summary>
             <div class="solution-content">
               <p><strong>1. 按 Figure Q4 虚线箭头依次读出两晶胞的链表序列：</strong></p>
-              <div class="math-block">$$\begin{aligned}
-\text{Cell I}:&\quad \mathrm{HEAD}(1) = 7 \longrightarrow 3 \longrightarrow 5 \longrightarrow 2 \longrightarrow 1 \longrightarrow 0, \\
-\text{Cell II}:&\quad \mathrm{HEAD}(2) = 8 \longrightarrow 10 \longrightarrow 6 \longrightarrow 4 \longrightarrow 9 \longrightarrow 0.
-\end{aligned}$$</div>
-              <p><strong>2. 写入 HEAD 与 LIST 数组：</strong>每个晶胞的首原子编号存入 $\mathrm{HEAD}$；每条有向链接 $a \to b$ 记为 $\mathrm{LIST}(a) = b$，链尾原子指向终止符 $0$：</p>
-              <div class="math-block">$$\begin{aligned}
-\mathrm{HEAD}(1..2) &= [\,7,\; 8\,], \\
-\mathrm{LIST}(1..10) &= [\,0,\; 1,\; 5,\; 9,\; 2,\; 4,\; 3,\; 10,\; 0,\; 6\,].
-\end{aligned}$$</div>
-              <figure class="exam-fig sol-fig sol-fig-wide">
+              <figure class="exam-fig sol-fig">
                 <div class="fig-frame">
-                  <button type="button" class="fig-trigger" data-title="元胞链表序列到 HEAD 与 LIST 数组的指针编码" aria-label="放大查看 元胞链表序列到 HEAD 与 LIST 数组的指针编码">
-                    <img src="assets/figures/sol_25-26_q4b_cell_list/sol_25-26_q4b_cell_list.svg" width="645" height="285" alt="Top: directed chains Cell I (HEAD(1) -> 7 -> 3 -> 5 -> 2 -> 1 -> 0) and Cell II (HEAD(2) -> 8 -> 10 -> 6 -> 4 -> 9 -> 0). Bottom: resulting arrays HEAD=[7,8] and LIST(1..10)=[0,1,5,9,2,4,3,10,0,6] color-coded by cell with end-of-list 0 highlighted in red." loading="lazy">
+                  <button type="button" class="fig-trigger" data-title="两晶胞有向链表序列" aria-label="放大查看 两晶胞有向链表序列">
+                    <img src="assets/figures/sol_25-26_q4b_cell_list/sol_25-26_q4b_cell_list.svg" width="405" height="163" alt="Two directed cell linked lists: Cell I with HEAD(1) -> 7 -> 3 -> 5 -> 2 -> 1 -> 0, and Cell II with HEAD(2) -> 8 -> 10 -> 6 -> 4 -> 9 -> 0." loading="lazy">
                   </button>
                 </div>
-                <figcaption>由两晶胞有向链表直接映射至 $\mathrm{HEAD}$ 与 $\mathrm{LIST}$ 数组槽位（蓝色属 Cell I、青色属 Cell II、红色 $0$ 为链尾）</figcaption>
+                <figcaption>Cell I 与 Cell II 的有向链表遍历序列（尾原子指向终止符 $0$）</figcaption>
               </figure>
+              <p><strong>2. 写入 HEAD 与 LIST 数组：</strong>每个晶胞的首原子编号存入 $\mathrm{HEAD}$；每条有向链接 $a \to b$ 记为 $\mathrm{LIST}(a) = b$，链尾原子写入 $0$：</p>
+              <table class="sol-table" aria-label="HEAD 与 LIST 数组结果">
+                <thead>
+                  <tr>
+                    <th scope="col">索引 $i$</th>
+                    <th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th>
+                    <th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">$\mathrm{HEAD}(c)$</th>
+                    <td><strong>7</strong></td><td><strong>8</strong></td>
+                    <td colspan="8">—</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">$\mathrm{LIST}(i)$</th>
+                    <td>0</td><td>1</td><td>5</td><td>9</td><td>2</td>
+                    <td>4</td><td>3</td><td>10</td><td>0</td><td>6</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </details>
         </div>

@@ -50,13 +50,13 @@
                 </li>
               </ul>
               <p>（注：若取对称归一化区间 $[-1/2,1/2]$，则 $s = \frac{4-\sqrt{121/4-24r}}{3}$；若未重归一化而直接令 $\int_0^s \frac{4-3t}{4}\,dt = r$，形式解 $s = \frac{4-\sqrt{16-24r}}{3}$ 仅在 $r\le \frac{2}{3}$ 时为实数。）</p>
-              <figure class="exam-fig sol-fig sol-fig-wide">
+              <figure class="exam-fig sol-fig">
                 <div class="fig-frame">
-                  <button type="button" class="fig-trigger" data-title="反函数变换法：线性 PDF 积分与 CDF 求逆映射" aria-label="放大查看 反函数变换法：线性 PDF 积分与 CDF 求逆映射">
-                    <img src="assets/figures/sol_25-26_q3a_icdf/sol_25-26_q3a_icdf.svg" width="637" height="275" alt="Left: linear probability density P(s)=(4-3s)/4 normalized on [-1/3, 1] with shaded area r_0=0.56 up to s_0=0.20. Right: cumulative distribution curve r=Phi(s) showing inverse mapping from uniform r_0 horizontally to curve and vertically down to s_0=(4-sqrt(25-24r))/3." loading="lazy">
+                  <button type="button" class="fig-trigger" data-title="反函数变换法 CDF 映射示意" aria-label="放大查看 反函数变换法 CDF 映射示意">
+                    <img src="assets/figures/sol_25-26_q3a_icdf/sol_25-26_q3a_icdf.svg" width="389" height="269" alt="Cumulative distribution curve r = Phi(s) on [-1/3, 1] showing inverse-CDF mapping arrows from r_0 = 0.56 horizontally to the curve and vertically down to s_0 = 0.20." loading="lazy">
                   </button>
                 </div>
-                <figcaption>以方案 A（$[-1/3,1]$）为例：左为 $P(s)$ 累积面积 $r$，右为沿 $\Phi^{-1}(r)$ 反查 $s$；方案 B 曲线形状相同</figcaption>
+                <figcaption>以假设支撑区间 $[-1/3,1]$（方案 A）为例：由 $r_0=0.56$ 沿 $r=\Phi(s)$ 反查得 $s_0=0.20$</figcaption>
               </figure>
               <p><strong>3. 具体生成步骤：</strong>① 由伪随机数发生器生成均匀随机数 $r\in(0,1]$；② 按选定支撑区间代入对应反函数（如方案 A 的 $s=(4-\sqrt{25-24r})/3$ 或方案 B 的 $s=(4-\sqrt{16-15r})/3$）输出 $s$；③ 重复两步即得服从目标分布的随机样本序列。</p>
             </div>

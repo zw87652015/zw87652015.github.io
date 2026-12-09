@@ -95,14 +95,35 @@
 \text{虚框 }(4,3)\;(S_i:-1\to 0,\;\Delta S=+1):&\quad \Delta E_{\square} = J - 0.1J(+1) = 0.9J \implies w'_{\square} = e^{-0.9/2} = e^{-0.45} \approx 0.6376.
 \end{aligned}$$</div>
               <p>注：以上结果按课程习题（Ch.3 Q4）惯例，给出给定试探态 $S_i'=0$ 时的 Metropolis 接受概率 $w'=e^{-\Delta E/(k_B T)}$；若同时乘入从其余 $q-1=2$ 个状态中均匀随机提议 $S_i'=0$ 的提议概率 $\frac{1}{2}$，则单步总转移概率 $\frac{1}{2}w'$ 分别为 $0.3033$（$h=0$）与 $0.2885$（虚圆）、$0.3188$（虚框，$h/J=0.1$）。</p>
-              <figure class="exam-fig sol-fig sol-fig-wide">
+              <figure class="exam-fig sol-fig">
                 <div class="fig-frame">
-                  <button type="button" class="fig-trigger" data-title="5x5 Potts 晶格 PBC 近邻识别与外场对翻转概率的影响" aria-label="放大查看 5x5 Potts 晶格 PBC 近邻识别与外场对翻转概率的影响">
-                    <img src="assets/figures/sol_25-26_q3b_potts/sol_25-26_q3b_potts.svg" width="651" height="304" alt="Left: 5x5 3-state Potts lattice highlighting dashed circle (2,1) with its PBC wrap-around neighbor (2,5) and matching bond to (2,2), and dashed square (4,3) with matching bond to (4,2). Right: horizontal bar chart comparing Metropolis acceptance probabilities w'=0.6065 at h=0 versus w'=0.5769 (circle) and w'=0.6376 (square) at h/J=0.1." loading="lazy">
+                  <button type="button" class="fig-trigger" data-title="两标记格点的 4 近邻局部图" aria-label="放大查看 两标记格点的 4 近邻局部图">
+                    <img src="assets/figures/sol_25-26_q3b_potts/sol_25-26_q3b_potts.svg" width="453" height="192" alt="Two 4-neighbor crosses for the marked spins: dashed circle at (2,1) with square (+1) and PBC left neighbor (2,5), and dashed square at (4,3) with triangle (-1); each has exactly one same-spin neighbor shown by a bold blue bond." loading="lazy">
                   </button>
                 </div>
-                <figcaption>左：两标记格点的 4 近邻（含 $(2,1)\leftrightarrow(2,5)$ 周期回绕）及唯一同态键 $\delta=1$；右：外场 $h/J=0.1$ 引起接受概率双向分裂</figcaption>
+                <figcaption>两标记格点的 4 近邻（虚线圆 $(2,1)$ 左接周期边界 $(2,5)$；粗蓝键为各格点唯一的同态近邻）</figcaption>
               </figure>
+              <table class="sol-table" aria-label="两格点翻转为 0 的能量差与接受概率汇总">
+                <thead>
+                  <tr>
+                    <th scope="col">标记格点</th>
+                    <th scope="col">$h = 0$（$\Delta E,\; w'$）</th>
+                    <th scope="col">$h/J = 0.1$（$\Delta E,\; w'$）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">虚圆 $(2,1)$：$+1 \to 0$</th>
+                    <td>$1.0J,\; e^{-0.5} \approx 0.6065$</td>
+                    <td>$1.1J,\; e^{-0.55} \approx 0.5769$</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">虚框 $(4,3)$：$-1 \to 0$</th>
+                    <td>$1.0J,\; e^{-0.5} \approx 0.6065$</td>
+                    <td>$0.9J,\; e^{-0.45} \approx 0.6376$</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </details>
         </div>
