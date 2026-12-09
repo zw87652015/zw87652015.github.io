@@ -98,9 +98,6 @@ def write_components() -> None:
     elems.append(f'<text x="{cx1 - arm - 10:.1f}" y="{cy1 + 3:.1f}" font-size="8" text-anchor="end" fill="#475569">(2,5)</text>')
     elems.append(f'<text x="{cx1 - arm - 10:.1f}" y="{cy1 + 14:.1f}" font-size="8" text-anchor="end" fill="#64748b">PBC</text>')
 
-    # Subtle vertical separator
-    elems.append('<line x1="176" y1="22" x2="176" y2="124" stroke="#e2e8f0" stroke-width="0.9"/>')
-
     # --- Right cross: dashed square at (4,3), S=-1 (▲) ---
     cx2, cy2 = 256.0, 72.0
     elems.append(f'<line x1="{cx2:.1f}" y1="{cy2:.1f}" x2="{cx2:.1f}" y2="{cy2 - arm:.1f}" stroke="#94a3b8" stroke-width="1.0"/>')

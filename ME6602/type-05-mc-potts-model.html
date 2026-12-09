@@ -91,7 +91,7 @@ n_{\text{old}} &= \delta(+1,-1) + \delta(+1,-1) + \delta(+1,+1) + \delta(+1,-1) 
 n_{\text{new}} &= \delta(0,-1) + \delta(0,-1) + \delta(0,+1) + \delta(0,-1) = 0 + 0 + 0 + 0 = 0.
 \end{aligned}$$</div>
                   <p>代入 $\Delta E$（$h=0$）并因 $\Delta E \gt 0$ 按 Metropolis 公式 $w' = \exp(-\Delta E / k_B T)$ 计算：</p>
-                  <div class="math-block">$$\Delta E_{\circ} = -J(0 - 1) = +J \gt 0 \implies w'_{\circ} = \exp\!\left(-\frac{J}{2J}\right) = e^{-0.5} \approx 0.6065.$$</div>
+                  <div class="math-block">$$\Delta E_{(2,1)} = -J(0 - 1) = +J \gt 0 \implies w'_{(2,1)} = \exp\!\left(-\frac{J}{2J}\right) = e^{-0.5} \approx 0.6065.$$</div>
                 </li>
                 <li><strong>虚框 $(4,3)$（$\blacktriangle$，$S_i = -1 \to S_i' = 0$）：</strong>4 个近邻依次为上 $(3,3)=+1$、下 $(5,3)=+1$、左 $(4,2)=-1$、右 $(4,4)=+1$。逐项计 Kronecker $\delta$：
                   <div class="math-block">$$\begin{aligned}
@@ -99,17 +99,17 @@ n_{\text{old}} &= \delta(-1,+1) + \delta(-1,+1) + \delta(-1,-1) + \delta(-1,+1) 
 n_{\text{new}} &= \delta(0,+1) + \delta(0,+1) + \delta(0,-1) + \delta(0,+1) = 0 + 0 + 0 + 0 = 0.
 \end{aligned}$$</div>
                   <p>代入 $\Delta E$ 与 $k_B T = 2J$：</p>
-                  <div class="math-block">$$\Delta E_{\square} = -J(0 - 1) = +J \gt 0 \implies w'_{\square} = \exp\!\left(-\frac{J}{2J}\right) = e^{-0.5} \approx 0.6065.$$</div>
+                  <div class="math-block">$$\Delta E_{(4,3)} = -J(0 - 1) = +J \gt 0 \implies w'_{(4,3)} = \exp\!\left(-\frac{J}{2J}\right) = e^{-0.5} \approx 0.6065.$$</div>
                 </li>
               </ul>
 
               <h3>(iii)</h3>
               <p>当施加外场 $h/J = 0.1$（即 $h = 0.1J$）时，两格点的交换能差 $-J(n_{\text{new}}-n_{\text{old}})=+J$ 不变，只需加上外场能差 $-h(S_i'-S_i)$：</p>
               <div class="math-block">$$\begin{aligned}
-\text{虚圆 }(2,1)\;(S_i=+1\to S_i'=0):&\quad \Delta E_{\circ} = +J - 0.1J\cdot(0 - 1) = J + 0.1J = 1.1J, \\[3pt]
-&\quad w'_{\circ} = \exp\!\left(-\frac{1.1J}{2J}\right) = e^{-0.55} \approx 0.5769; \\[8pt]
-\text{虚框 }(4,3)\;(S_i=-1\to S_i'=0):&\quad \Delta E_{\square} = +J - 0.1J\cdot\bigl(0 - (-1)\bigr) = J - 0.1J = 0.9J, \\[3pt]
-&\quad w'_{\square} = \exp\!\left(-\frac{0.9J}{2J}\right) = e^{-0.45} \approx 0.6376.
+\text{虚圆 }(2,1)\;(S_i=+1\to S_i'=0):&\quad \Delta E_{(2,1)} = +J - 0.1J\cdot(0 - 1) = J + 0.1J = 1.1J, \\[3pt]
+&\quad w'_{(2,1)} = \exp\!\left(-\frac{1.1J}{2J}\right) = e^{-0.55} \approx 0.5769; \\[8pt]
+\text{虚框 }(4,3)\;(S_i=-1\to S_i'=0):&\quad \Delta E_{(4,3)} = +J - 0.1J\cdot\bigl(0 - (-1)\bigr) = J - 0.1J = 0.9J, \\[3pt]
+&\quad w'_{(4,3)} = \exp\!\left(-\frac{0.9J}{2J}\right) = e^{-0.45} \approx 0.6376.
 \end{aligned}$$</div>
               <p>注：以上结果按课程习题（Ch.3 Q4）惯例，给出给定试探态 $S_i'=0$ 时的 Metropolis 接受概率 $w'=e^{-\Delta E/(k_B T)}$；若同时乘入从其余 $q-1=2$ 个状态中均匀随机提议 $S_i'=0$ 的提议概率 $\frac{1}{2}$，则单步总转移概率 $\frac{1}{2}w'$ 分别为 $0.3033$（$h=0$）与 $0.2885$（虚圆）、$0.3188$（虚框，$h/J=0.1$）。</p>
               <figure class="exam-fig sol-fig">
@@ -166,7 +166,7 @@ n_{\text{new}} &= \delta(0,+1) + \delta(0,+1) + \delta(0,-1) + \delta(0,+1) = 0 
 <figure class="exam-fig">
   <div class="fig-frame">
     <button type="button" class="fig-trigger" data-title="24-25 Question 3(b) Figure Q3" aria-label="放大查看 24-25 Question 3(b) Figure Q3">
-      <img src="assets/24-25_q3_fig1.png" width="840" height="715" alt="A 5x5 square lattice of spins with shapes at each site: solid triangle (S_i=1), circle (S_i=2), square (S_i=3). Row 1 (top): circle, triangle, circle, triangle, triangle. Row 2: triangle, square, triangle, circle, circle (marked with a dashed circle). Row 3: circle, circle, square (marked with a dashed square), circle, circle. Row 4: circle, triangle, circle, square, triangle. Row 5 (bottom): triangle, triangle, square, square, triangle." loading="lazy">
+      <img src="assets/24-25_q3_fig1.png" width="840" height="715" alt="A 5x5 square lattice of spins with shapes at each site: solid triangle (S_i=1), circle (S_i=2), square (S_i=3). Row 1 (top): circle, triangle, circle, triangle, triangle. Row 2: triangle, square, triangle, circle, circle (marked with a dashed circle). Row 3: circle, triangle, square (marked with a dashed square), triangle, circle. Row 4: circle, triangle, circle, square, triangle. Row 5 (bottom): triangle, square, square, square, triangle." loading="lazy">
     </button>
   </div>
   <figcaption>Figure Q3</figcaption>

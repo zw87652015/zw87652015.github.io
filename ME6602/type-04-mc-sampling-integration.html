@@ -108,7 +108,7 @@ r &= \int_{0}^{s} \frac{8 - 6t}{5}\,dt = \left[\frac{8}{5}t - \frac{3}{5}t^2\rig
             <summary>与 25-26 例题的区别</summary>
             <div class="solution-content">
               <ul class="calc-list">
-                <li><strong>(i) 新增高斯分布抽样——为何不能直接照搬例题的一维反函数法：</strong>高斯密度 $P(x)=\frac{1}{\sqrt{2\pi}\sigma}e^{-x^2/(2\sigma^2)}$ 的累积分布函数含误差函数 $\mathrm{erf}$，<strong>没有初等解析反函数</strong>。解决思路是 <strong>Box–Muller 升维极坐标变换</strong>：将两个独立正态变量联合密度的指数合并为 $e^{-(x^2+y^2)/2}=e^{-R^2/2}$，在极坐标下半径平方 $R^2$ 服从可直接求逆的指数分布、方位角 $\theta$ 均匀分布；取两个独立均匀随机数 $u_1,u_2\in(0,1]$，即得 $z_1=\sqrt{-2\ln u_1}\cos(2\pi u_2)$、$z_2=\sqrt{-2\ln u_1}\sin(2\pi u_2)$，再做 $x=\mu+\sigma z$ 调至任意均值与标准差。</li>
+                <li><strong>(i) 新增高斯分布抽样——为何不能直接照搬例题的一维反函数法：</strong>高斯密度 $P(x)=\frac{1}{\sqrt{2\pi}\sigma}e^{-(x-\mu)^2/(2\sigma^2)}$ 的累积分布函数含误差函数 $\mathrm{erf}$，<strong>没有初等解析反函数</strong>。解决思路是 <strong>Box–Muller 升维极坐标变换</strong>：先生成标准正态变量（$\frac{1}{\sqrt{2\pi}}e^{-z^2/2}$），将两个独立标准正态变量联合密度的指数合并为 $e^{-(z_1^2+z_2^2)/2}=e^{-R^2/2}$，在极坐标下半径平方 $R^2$ 服从可直接求逆的指数分布、方位角 $\theta$ 均匀分布；取两个独立均匀随机数 $u_1,u_2\in(0,1]$，即得 $z_1=\sqrt{-2\ln u_1}\cos(2\pi u_2)$、$z_2=\sqrt{-2\ln u_1}\sin(2\pi u_2)$，再做 $x=\mu+\sigma z$ 调至任意均值 $\mu$ 与标准差 $\sigma$。</li>
                 <li><strong>(ii) 线性分布 $P(s)=(4-2s)/3$ 在 $[0,1]$ 上严格自洽：</strong>与 25-26 的 $(4-3s)/4$ 不同，本题满足 $\int_0^1 \frac{4-2s}{3}\,ds = 1$，无须调整支撑区间或重归一化，直接积分求逆得唯一解 $s = 2 - \sqrt{4 - 3r}$。</li>
               </ul>
             </div>

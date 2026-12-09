@@ -91,9 +91,9 @@ def write_components() -> None:
     # Clean single formula callout aligned horizontally with fraction bar next to (4,2)
     fx, fy = rx + 12, pt(4, 2)[1]
     elems.append(f'<text x="{fx:.1f}" y="{fy + 3:.1f}" font-size="8.5" fill="#111827">T(4,j) =</text>')
-    elems.append(f'<text x="{fx + 74:.1f}" y="{fy - 4:.1f}" font-size="8.5" text-anchor="middle" fill="#111827">4T(3,j) − T(2,j)</text>')
-    elems.append(f'<line x1="{fx + 35:.1f}" y1="{fy:.1f}" x2="{fx + 113:.1f}" y2="{fy:.1f}" stroke="#111827" stroke-width="0.85"/>')
-    elems.append(f'<text x="{fx + 74:.1f}" y="{fy + 11:.1f}" font-size="8.5" text-anchor="middle" fill="#111827">3</text>')
+    elems.append(f'<text x="{fx + 66:.1f}" y="{fy - 4:.1f}" font-size="8.5" text-anchor="middle" fill="#111827">4T(3,j) − T(2,j)</text>')
+    elems.append(f'<line x1="{fx + 35:.1f}" y1="{fy:.1f}" x2="{fx + 97:.1f}" y2="{fy:.1f}" stroke="#111827" stroke-width="0.85"/>')
+    elems.append(f'<text x="{fx + 66:.1f}" y="{fy + 11:.1f}" font-size="8.5" text-anchor="middle" fill="#111827">3</text>')
 
     # Clean x, y axis labels at corners
     elems.append(f'<text x="{br[0] + 6:.1f}" y="{br[1] + 4:.1f}" font-size="8.5" font-style="italic" fill="#475569">x</text>')

@@ -42,7 +42,7 @@
               <p><strong>1. 由牛顿第二定律无量纲化导出时间单位 $\tau$：</strong>选定三个基本物理量基准——长度单位 $\sigma$、能量单位 $\varepsilon_0$、单原子质量 $m$，并设待求时间单位为 $\tau$。将有量纲变量写成“单位 × 无量纲数”的形式：</p>
               <div class="math-block">$$r = \sigma\,r^*, \qquad \Phi = \varepsilon_0\,\Phi^*, \qquad t = \tau\,t^*.$$</div>
               <p>按微分换元法则，速度、加速度与受力分别化为：</p>
-              <div class="math-block">$$\frac{d^2 r}{dt^2} = \frac{\sigma}{\tau^2}\frac{d^2 r^*}{d(t^*)^2}, \qquad -\frac{d\Phi}{dr} = -\frac{\varepsilon_0}{\sigma}\frac{d\Phi^*}{dr^*}.$$</div>
+              <div class="math-block">$$\frac{dr}{dt} = \frac{\sigma}{\tau}\frac{dr^*}{dt^*}, \qquad \frac{d^2 r}{dt^2} = \frac{\sigma}{\tau^2}\frac{d^2 r^*}{d(t^*)^2}, \qquad -\frac{d\Phi}{dr} = -\frac{\varepsilon_0}{\sigma}\frac{d\Phi^*}{dr^*}.$$</div>
               <p>代入牛顿第二定律 $m\dfrac{d^2 r}{dt^2} = -\dfrac{d\Phi}{dr}$，两边同除以 $\dfrac{\varepsilon_0}{\sigma}$：</p>
               <div class="math-block">$$m\frac{\sigma}{\tau^2}\frac{d^2 r^*}{d(t^*)^2} = -\frac{\varepsilon_0}{\sigma}\frac{d\Phi^*}{dr^*} \implies \left(\frac{m\sigma^2}{\varepsilon_0 \tau^2}\right)\frac{d^2 r^*}{d(t^*)^2} = -\frac{d\Phi^*}{dr^*}.$$</div>
               <p>为使运动方程完全无量纲（即 $\frac{d^2 r^*}{d(t^*)^2} = -\frac{d\Phi^*}{dr^*}$），令前方系数等于 $1$，解出时间单位 $\tau$：</p>
@@ -91,7 +91,7 @@ m &= \frac{M}{N_{\mathrm{A}}} = \frac{58.6934\times 10^{-3}\text{ kg/mol}}{6.022
             <div class="solution-content">
               <ul class="calc-list">
                 <li><strong>(i) 与 25-26 例题完全相同</strong>（材料参数 $\sigma,\varepsilon_0/k_B,M$ 与时间单位 $\tau=6.148\times 10^{-13}\text{ s}$ 一字不差）。</li>
-                <li><strong>(ii) 新增压强（Pressure）的约化单位：</strong>一旦选定长度 $\sigma$ 与能量 $\varepsilon_0$ 为基本单位，所有派生量都由量纲分析唯一确定。压强的物理量纲为“力/面积 = 能量/体积”（$\mathrm{N/m^2}=\mathrm{J/m^3}$），因此压强单位直接为 $P_0=\varepsilon_0/\sigma^3 \approx 7.318\times 10^{8}\text{ Pa}\;(731.8\text{ MPa})$，且与原子质量 $m$ 无关。</li>
+                <li><strong>(ii) 新增压强（Pressure）的约化单位：</strong>一旦选定长度 $\sigma$ 与能量 $\varepsilon_0$ 为基本单位，所有派生量都由量纲分析唯一确定。压强的物理量纲为“力/面积 = 能量/体积”（$\mathrm{N/m^2}=\mathrm{J/m^3}$），由 $\sigma^3 = (3.523\times 10^{-10}\text{ m})^3 = 4.3726\times 10^{-29}\text{ m}^3$ 得压强单位为 $P_0=\varepsilon_0/\sigma^3 = \frac{3.1999\times 10^{-20}}{4.3726\times 10^{-29}} \approx 7.318\times 10^{8}\text{ Pa}\;(731.8\text{ MPa})$，且与原子质量 $m$ 无关。</li>
               </ul>
             </div>
           </details>
@@ -124,7 +124,7 @@ m &= \frac{M}{N_{\mathrm{A}}} = \frac{58.6934\times 10^{-3}\text{ kg/mol}}{6.022
             <div class="solution-content">
               <ul class="calc-list">
                 <li><strong>(i) 与 25-26 例题完全相同</strong>；<strong>(ii) 将 24-25 的 Pressure 改问 Stress（应力）。</strong></li>
-                <li><strong>原因：</strong>应力（单位截面积上的内力）与压强具有完全相同的物理量纲 $\mathrm{N/m^2}=\mathrm{J/m^3}$，因此应力的约化单位与压强完全一致，仍为 $\varepsilon_0/\sigma^3 \approx 7.318\times 10^{8}\text{ Pa}$。</li>
+                <li><strong>原因：</strong>应力（单位截面积上的内力）与压强具有完全相同的物理量纲 $\mathrm{N/m^2}=\mathrm{J/m^3}$，代入 $\sigma^3 = 4.3726\times 10^{-29}\text{ m}^3$，应力的约化单位与压强完全一致，仍为 $\varepsilon_0/\sigma^3 \approx 7.318\times 10^{8}\text{ Pa}$。</li>
               </ul>
             </div>
           </details>
@@ -157,8 +157,8 @@ m &= \frac{M}{N_{\mathrm{A}}} = \frac{58.6934\times 10^{-3}\text{ kg/mol}}{6.022
             <div class="solution-content">
               <ul class="calc-list">
                 <li><strong>(i) 与 25-26 例题完全相同</strong>；<strong>(ii) 新增复合输运量——热流密度（Heat flow / flux）$J_x$ 的约化单位。</strong></li>
-                <li><strong>量纲推导与物理含义：</strong>热流密度定义为“单位时间通过单位截面积的能量”（$\mathrm{W/m^2}=\mathrm{J/(m^2\cdot s)}$）。从第一项 $\frac{1}{V}\sum_i \delta E_i v_i^x$ 代入基本量纲（$V\sim\sigma^3$，$\delta E_i\sim\varepsilon_0$，$v_i^x\sim\sigma/\tau$）得：
-                  $$J_0 = \frac{1}{\sigma^3}\cdot \varepsilon_0 \cdot \frac{\sigma}{\tau} = \frac{\varepsilon_0}{\sigma^2 \tau} = \frac{\varepsilon_0^{3/2}}{\sigma^3 \sqrt{m}} \approx 4.193\times 10^{11}\text{ W/m}^2.$$
+                <li><strong>量纲推导与物理含义：</strong>热流密度定义为“单位时间通过单位截面积的能量”（$\mathrm{W/m^2}=\mathrm{J/(m^2\cdot s)}$）。从第一项 $\frac{1}{V}\sum_i \delta E_i v_i^x$ 代入基本量纲（$V\sim\sigma^3$，$\delta E_i\sim\varepsilon_0$，$v_i^x\sim\sigma/\tau$），由 $\sigma^2\tau = (3.523\times 10^{-10})^2 \times 6.148\times 10^{-13} = 7.631\times 10^{-32}\text{ m}^2\!\cdot\!\text{s}$ 得：
+                  $$J_0 = \frac{1}{\sigma^3}\cdot \varepsilon_0 \cdot \frac{\sigma}{\tau} = \frac{\varepsilon_0}{\sigma^2 \tau} = \frac{\varepsilon_0^{3/2}}{\sigma^3 \sqrt{m}} = \frac{3.1999\times 10^{-20}}{7.631\times 10^{-32}} \approx 4.193\times 10^{11}\text{ W/m}^2.$$
                 </li>
                 <li><strong>关于题干第二项的印刷说明：</strong>第二项维里热流贡献 $(\vec{v}_i\cdot\vec{f}_{ij})r_{ij}^x$ 原卷漏印了公共因子 $\frac{1}{V}$；补上 $\frac{1}{V}$ 后其量纲为 $\frac{1}{\sigma^3}\cdot\frac{\sigma}{\tau}\cdot\frac{\varepsilon_0}{\sigma}\cdot\sigma = \frac{\varepsilon_0}{\sigma^2\tau}$，与第一项严格一致。</li>
               </ul>

@@ -70,7 +70,7 @@ def write_components() -> None:
   <line x1="{vc[0]:.1f}" y1="{vc[1]:.1f}" x2="{v3[0]:.1f}" y2="{v3[1]:.1f}" stroke="#64748b" stroke-width="0.85" stroke-dasharray="3.5,2.5"/>
 
   <!-- Single example area-coordinate label in sub-triangle C-2-3 -->
-  <text x="{c1[0] + 2:.1f}" y="{c1[1] - 1:.1f}" font-size="8.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">N₁ = A₁/A = 1/3</text>
+  <text x="{c1[0] + 9:.1f}" y="{c1[1] - 1.5:.1f}" font-size="8.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">N₁ = A₁/A = 1/3</text>
 
   <!-- Vertices (uniform ink, zero color clutter) -->
   <circle cx="{v1[0]:.1f}" cy="{v1[1]:.1f}" r="3.2" fill="#111827"/>

@@ -47,14 +47,13 @@ def write_components() -> None:
             elems.append(f'<circle cx="{cx:.1f}" cy="{yc:.1f}" r="10.5" fill="none" stroke="{col}" stroke-width="1.15"/>')
             elems.append(f'<text x="{cx:.1f}" y="{yc + 3.2:.1f}" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111827">{atom}</text>')
             nx = xs[idx + 1]
-            r_next = 9.0 if idx + 1 == len(ch) else 11.0
+            r_next = 7.5 if idx + 1 == len(ch) else 11.0
             elems.append(f'<line x1="{cx + 11:.1f}" y1="{yc:.1f}" x2="{nx - r_next - 3.5:.1f}" y2="{yc:.1f}" stroke="{col}" stroke-width="1.1"/>')
             elems.append(f'<polygon points="{nx - r_next - 5:.1f},{yc - 2.3:.1f} {nx - r_next:.1f},{yc:.1f} {nx - r_next - 5:.1f},{yc + 2.3:.1f}" fill="{col}"/>')
 
-        # Minimal end-of-list 0 (dashed circle, no fill, no redundant text)
+        # Minimal borderless end-of-list terminator 0 (distinct from circled atom IDs)
         ex = xs[-1]
-        elems.append(f'<circle cx="{ex:.1f}" cy="{yc:.1f}" r="8.5" fill="none" stroke="#64748b" stroke-width="1.0" stroke-dasharray="2.5,2"/>')
-        elems.append(f'<text x="{ex:.1f}" y="{yc + 3.1:.1f}" font-size="8.5" font-weight="700" text-anchor="middle" fill="#475569">0</text>')
+        elems.append(f'<text x="{ex:.1f}" y="{yc + 3.2:.1f}" font-size="9" font-weight="700" text-anchor="middle" fill="#64748b">0</text>')
 
     chains_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="304pt" height="122pt" viewBox="0 0 304 122">
   <style>text {{ font-family: Arial, "Microsoft YaHei", sans-serif; }}</style>

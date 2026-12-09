@@ -44,8 +44,9 @@
               <p><strong>1. 定义离散 Fourier 变换与非线性项谱系数：</strong>在周期区间 $0\le x\le 1$（周期 $L=1$）的均匀网格 $x_j = j\Delta x = j/N$ 上，取中心化波数下标 $n\in\{-N/2+1,\dots,N/2-1\}$（波数 $k_n = 2\pi n/L = 2\pi n$；若按 $0\le n\le N-1$ 编号，则 $n > N/2$ 的高频分量对应 $n - N$，Nyquist 模态 $N/2$ 置零）。分别记 $u$ 与非线性项 $u^3$ 的离散 Fourier 变换为：</p>
               <div class="math-block">$$\hat{u}_n(t) = \sum_{j=0}^{N-1} u(x_j,t)\,e^{-i2\pi n x_j}, \qquad \widehat{u^3}_n(t) = \sum_{j=0}^{N-1} u^3(x_j,t)\,e^{-i2\pi n x_j}.$$</div>
               <p>（注意：非线性项 $u^3$ 的变换不能写成 $(\hat{u}_n)^3$，实际计算时通常用伪谱法：逆变换回物理空间 $\to$ 逐点求立方 $u^3(x_j,t)$ $\to$ 再做离散 Fourier 变换。）</p>
-              <p><strong>2. 导出空间二阶导数与时间导数的变换关系：</strong>由离散 Fourier 逆变换表达式 $u(x,t) = \frac{1}{N}\sum_{n} \hat{u}_n(t)\,e^{i2\pi n x}$，对空间变量 $x$ 逐次求导（注意 $i^2 = -1$）：</p>
+              <p><strong>2. 导出空间二阶导数与时间导数的变换关系：</strong>由离散 Fourier 逆变换表达式 $u(x,t) = \frac{1}{N}\sum_{n} \hat{u}_n(t)\,e^{i2\pi n x}$，分别对时间 $t$ 与空间 $x$ 求导（注意 $i^2 = -1$）：</p>
               <div class="math-block">$$\begin{aligned}
+\frac{\partial u}{\partial t} &= \frac{1}{N}\sum_{n} \frac{d\hat{u}_n(t)}{dt}\,e^{i2\pi n x}, \\[4pt]
 \frac{\partial u}{\partial x} &= \frac{1}{N}\sum_{n} \hat{u}_n(t)\cdot (i2\pi n)\,e^{i2\pi n x}, \\[4pt]
 \frac{\partial^2 u}{\partial x^2} &= \frac{1}{N}\sum_{n} \hat{u}_n(t)\cdot (i2\pi n)^2\,e^{i2\pi n x} = \frac{1}{N}\sum_{n} \bigl(-4\pi^2 n^2\,\hat{u}_n(t)\bigr)\,e^{i2\pi n x}.
 \end{aligned}$$</div>

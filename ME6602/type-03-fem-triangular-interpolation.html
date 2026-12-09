@@ -66,7 +66,7 @@
               <div class="math-block">$$(x_1,y_1) = (0.2,\,0.9), \qquad (x_2,y_2) = (0.9,\,0.5), \qquad (x_3,y_3) = (0.1,\,0.3).$$</div>
               <p>设线性形函数为 $N_i(x,y) = \alpha_i + \beta_i x + \gamma_i y$（$i=1,2,3$）。由插值条件 $U(x_j,y_j)=U_j$，形函数须满足 Kronecker 性质 $N_i(x_j,y_j)=\delta_{ij}$（在自身节点取 $1$，在另两节点取 $0$）。以 $N_1$ 为例，列出三元线性方程组：</p>
               <div class="math-block">$$\begin{bmatrix} 1 & x_1 & y_1 \\ 1 & x_2 & y_2 \\ 1 & x_3 & y_3 \end{bmatrix} \begin{bmatrix} \alpha_1 \\ \beta_1 \\ \gamma_1 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}.$$</div>
-              <p>由 Cramer 法则解此方程组，三个形函数可统一写成 $N_i(x,y) = \dfrac{a_i + b_i x + c_i y}{\Delta}$，其中系数行列式 $\Delta$ 按第一列展开计算：</p>
+              <p>由 Cramer 法则解此方程组：以 $N_1$ 为例，将系数矩阵各列依次替换为右端列 $(1,0,0)^T$ 并按第一行展开，得分子 $\alpha_1\Delta = x_2 y_3 - x_3 y_2$、$\beta_1\Delta = y_2 - y_3$、$\gamma_1\Delta = x_3 - x_2$；对 $N_2, N_3$ 同理轮换，三个形函数可统一写成 $N_i(x,y) = \dfrac{a_i + b_i x + c_i y}{\Delta}$，其中系数行列式 $\Delta$ 按第一列展开计算：</p>
               <div class="math-block">$$\begin{aligned}
 \Delta = \begin{vmatrix} 1 & 0.2 & 0.9 \\ 1 & 0.9 & 0.5 \\ 1 & 0.1 & 0.3 \end{vmatrix}
 &= 1\cdot\begin{vmatrix} 0.9 & 0.5 \\ 0.1 & 0.3 \end{vmatrix} - 1\cdot\begin{vmatrix} 0.2 & 0.9 \\ 0.1 & 0.3 \end{vmatrix} + 1\cdot\begin{vmatrix} 0.2 & 0.9 \\ 0.9 & 0.5 \end{vmatrix} \\[4pt]
@@ -133,7 +133,7 @@ v_c &= N_1 v_1 + N_2 v_2 + N_3 v_3 = \frac{1}{3}(0.015 + 0.02 + 0.01) = \frac{0.
   <li class="subpart-item">
     <span class="subpart-label">(ii)</span>
     <div class="subpart-body">
-<p>If $T_1=120\,^\circ\text{C}$, $T_2=30\,^\circ\text{C}$ and $T_3=100\,^\circ\text{C}$, determine the temperatures at positions A and B in the triangular plate, respectively. <span class="subpart-marks">(6 marks)</span></p>
+<p>If $T_1=120^\circ\text{C}$, $T_2=30^\circ\text{C}$ and $T_3=100^\circ\text{C}$, determine the temperatures at positions A and B in the triangular plate, respectively. <span class="subpart-marks">(6 marks)</span></p>
     </div>
   </li>
 </ol>
@@ -156,6 +156,7 @@ v_c &= N_1 v_1 + N_2 v_2 + N_3 v_3 = \frac{1}{3}(0.015 + 0.02 + 0.01) = \frac{0.
               <p><strong>参考答案</strong>（顶点 $1(0.6,1.6)$、$2(1.6,0.6)$、$3(0.2,0.8)$，$\Delta=-1.2$）：</p>
               <div class="math-block">$$\begin{aligned}
 N_1 &= -\frac{29}{30} + \frac{1}{6}x + \frac{7}{6}y,\quad N_2 = \frac{2}{15} + \frac{2}{3}x - \frac{1}{3}y,\quad N_3 = \frac{11}{6} - \frac{5}{6}x - \frac{5}{6}y; \\[4pt]
+(N_1,N_2,N_3)\big|_A &= \left(\frac{8}{15},\,\frac{2}{15},\,\frac{1}{3}\right),\qquad (N_1,N_2,N_3)\big|_B = \left(\frac{1}{6},\,\frac{2}{3},\,\frac{1}{6}\right); \\[4pt]
 T(A) &= \frac{304}{3} \approx 101.33^\circ\text{C},\qquad T(B) = \frac{170}{3} \approx 56.67^\circ\text{C}.
 \end{aligned}$$</div>
             </div>
@@ -186,7 +187,7 @@ T(A) &= \frac{304}{3} \approx 101.33^\circ\text{C},\qquad T(B) = \frac{170}{3} \
 <figure class="exam-fig">
   <div class="fig-frame">
     <button type="button" class="fig-trigger" data-title="23-24 Question 2(b) Figure Q2" aria-label="放大查看 23-24 Question 2(b) Figure Q2">
-      <img src="assets/23-24_q2_fig1.png" width="1800" height="1144" alt="Two triangular finite elements sharing edge 1-2 on an 8x8 grid spanning 0 to 2 along both x and y axes. Nodes 1, 2, 3, 4 are marked with black dots: upper triangle 1-2-4 encloses point B, and lower triangle 1-2-3 encloses point A." loading="lazy">
+      <img src="assets/23-24_q2_fig1.png" width="1800" height="1144" alt="Two triangular finite elements sharing edge 1-2 on a 10x10 grid spanning 0 to 2 along both x and y axes (each grid cell is 0.2x0.2). Nodes 1, 2, 3, 4 are marked with black dots: upper triangle 1-2-4 encloses point B, and lower triangle 1-2-3 encloses point A." loading="lazy">
     </button>
   </div>
   <figcaption>Figure Q2</figcaption>
@@ -200,9 +201,10 @@ T(A) &= \frac{304}{3} \approx 101.33^\circ\text{C},\qquad T(B) = \frac{170}{3} \
                 <li><strong>核心道理——有限元形函数的局部紧支性（compact support）：</strong>节点 $3$ 仅属于 $\triangle 123$，故 $N_3(x,y)$ 只需在 $\triangle 123$ 上按三节点线性公式求得（在 $\triangle 124$ 内恒为 $0$）；同理 $N_4(x,y)$ 仅在 $\triangle 124$ 上非零。而公共节点 $1,2$ 的形函数 $N_1,N_2$ 在两单元中是<strong>分片线性</strong>的（表达式不同），沿公共边 $1\text{--}2$ 自动连续。</li>
                 <li><strong>插值时必须分单元查表：</strong>求 $T(A)$ 时仅在 $\triangle 123$ 内用该单元的 $(N_1,N_2,N_3)$ 组合 $T_1,T_2,T_3$（与 $T_4$ 无关）；求 $T(B)$ 时仅在 $\triangle 124$ 内用该单元的 $(N_1,N_2,N_4)$ 组合 $T_1,T_2,T_4$（与 $T_3$ 无关）。</li>
               </ul>
-              <p><strong>参考答案</strong>（$10\times 10$ 网格每格 $0.2$：顶点 $1(0.4,1.0)$、$2(1.6,0.8)$、$3(0.8,0.2)$、$4(0.6,1.6)$，$A(0.8,0.6)\in\triangle 123$，$B(0.6,1.2)\in\triangle 124$）：</p>
+              <p><strong>参考答案</strong>（$10\times 10$ 网格每格 $0.2$：顶点 $1(0.4,1.0)$、$2(1.6,0.8)$、$3(0.8,0.2)$、$4(0.6,1.6)$，$A(0.8,0.6)\in\triangle 123$，$B(0.6,1.2)\in\triangle 124$；两单元 $\Delta_{123}=-0.88$、$\Delta_{124}=+0.76$，正负号仅反映节点绕向相反，不影响结果）：</p>
               <div class="math-block">$$\begin{aligned}
 N_3(x,y) &= \frac{16}{11} - \frac{5}{22}x - \frac{15}{11}y \;\;(\triangle 123),\qquad N_4(x,y) = -\frac{32}{19} + \frac{5}{19}x + \frac{30}{19}y \;\;(\triangle 124); \\[4pt]
+(N_1,N_2,N_3)\big|_A &= \left(\frac{4}{11},\,\frac{2}{11},\,\frac{5}{11}\right),\qquad (N_1,N_2,N_4)\big|_B = \left(\frac{10}{19},\,\frac{2}{19},\,\frac{7}{19}\right); \\[4pt]
 T(A) &= \frac{420}{11} \approx 38.18^\circ\text{C},\qquad T(B) = 100^\circ\text{C}.
 \end{aligned}$$</div>
             </div>
@@ -226,7 +228,7 @@ T(A) &= \frac{420}{11} \approx 38.18^\circ\text{C},\qquad T(B) = 100^\circ\text{
   <li class="subpart-item">
     <span class="subpart-label">(b)</span>
     <div class="subpart-body">
-<p>If $T_1=120\,^\circ\text{C}$, $T_2=56\,^\circ\text{C}$, $T_3=60\,^\circ\text{C}$ and $T_4=20\,^\circ\text{C}$, determine the temperatures at positions A and B in the triangular elements, respectively. <span class="subpart-marks">(8 marks)</span></p>
+<p>If $T_1=120^\circ\text{C}$, $T_2=56^\circ\text{C}$, $T_3=60^\circ\text{C}$ and $T_4=20^\circ\text{C}$, determine the temperatures at positions A and B in the triangular elements, respectively. <span class="subpart-marks">(8 marks)</span></p>
 <figure class="exam-fig">
   <div class="fig-frame">
     <button type="button" class="fig-trigger" data-title="22-23 Question 2 Figure Q2" aria-label="放大查看 22-23 Question 2 Figure Q2">
@@ -244,11 +246,12 @@ T(A) &= \frac{420}{11} \approx 38.18^\circ\text{C},\qquad T(B) = 100^\circ\text{
             <div class="solution-content">
               <ul class="calc-list">
                 <li><strong>与 23-24 同属双三角形网格变体：</strong>仅更换了四个节点坐标、温度值与 $A, B$ 位置（$A\in\triangle 123$，$B\in\triangle 124$）。</li>
-                <li><strong>为何不能把四个节点混入同一线性公式：</strong>二维线性平面 $T=u+vx+wy$ 只有 3 个自由度，由三个不共线顶点唯一确定，四个顶点通常不共面；因此必须像 23-24 一样在 $\triangle 123$ 与 $\triangle 124$ 上各自独立建立线性插值，切勿将 $T_3$ 与 $T_4$ 混用。</li>
+                <li><strong>为何不能把四个节点混入同一线性公式：</strong>二维线性平面 $T=u+vx+wy$ 只有 3 个自由度，由三个不共线顶点唯一确定，四个点 $(x_i,y_i,T_i)$ 通常不共面；因此必须像 23-24 一样在 $\triangle 123$ 与 $\triangle 124$ 上各自独立建立线性插值，切勿将 $T_3$ 与 $T_4$ 混用。</li>
               </ul>
-              <p><strong>参考答案</strong>（顶点 $1(0.4,1.0)$、$2(1.8,1.2)$、$3(1.0,0.4)$、$4(1.0,1.8)$，$A(1.0,0.8)\in\triangle 123$，$B(1.4,1.4)\in\triangle 124$）：</p>
+              <p><strong>参考答案</strong>（顶点 $1(0.4,1.0)$、$2(1.8,1.2)$、$3(1.0,0.4)$、$4(1.0,1.8)$，$A(1.0,0.8)\in\triangle 123$，$B(1.4,1.4)\in\triangle 124$；$\Delta_{123}=-0.96$、$\Delta_{124}=+1.0$，符号仅反映绕向）：</p>
               <div class="math-block">$$\begin{aligned}
 N_3(x,y) &= \frac{11}{8} + \frac{5}{24}x - \frac{35}{24}y \;\;(\triangle 123),\qquad N_4(x,y) = -\frac{33}{25} - \frac{1}{5}x + \frac{7}{5}y \;\;(\triangle 124); \\[4pt]
+(N_1,N_2,N_3)\big|_A &= \left(\frac{1}{3},\,\frac{1}{4},\,\frac{5}{12}\right),\qquad (N_1,N_2,N_4)\big|_B = \left(0.08,\,0.56,\,0.36\right); \\[4pt]
 T(A) &= 79^\circ\text{C},\qquad T(B) = \frac{1204}{25} = 48.16^\circ\text{C}.
 \end{aligned}$$</div>
             </div>
