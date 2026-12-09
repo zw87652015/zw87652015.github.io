@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232pt" height="214pt" viewBox="0 0 232 214">
+  <style>text { font-family: Arial, "Microsoft YaHei", sans-serif; }</style>
+  <text x="112" y="13" font-size="9" font-weight="700" text-anchor="middle" fill="#111827">三角形单元与形心面积坐标</text>
+
+  <line x1="34.0" y1="182.0" x2="34.0" y2="30.0" stroke="#475569" stroke-width="0.9"/><line x1="34.0" y1="182.0" x2="186.0" y2="182.0" stroke="#475569" stroke-width="0.9"/><text x="34.0" y="194.0" font-size="8" text-anchor="middle" fill="#64748b">0.0</text><line x1="64.4" y1="182.0" x2="64.4" y2="30.0" stroke="#e2e8f0" stroke-width="0.6"/><line x1="34.0" y1="151.6" x2="186.0" y2="151.6" stroke="#e2e8f0" stroke-width="0.6"/><text x="64.4" y="194.0" font-size="8" text-anchor="middle" fill="#64748b">0.2</text><text x="29.0" y="154.6" font-size="8" text-anchor="end" fill="#64748b">0.2</text><line x1="94.8" y1="182.0" x2="94.8" y2="30.0" stroke="#e2e8f0" stroke-width="0.6"/><line x1="34.0" y1="121.2" x2="186.0" y2="121.2" stroke="#e2e8f0" stroke-width="0.6"/><text x="94.8" y="194.0" font-size="8" text-anchor="middle" fill="#64748b">0.4</text><text x="29.0" y="124.2" font-size="8" text-anchor="end" fill="#64748b">0.4</text><line x1="125.2" y1="182.0" x2="125.2" y2="30.0" stroke="#e2e8f0" stroke-width="0.6"/><line x1="34.0" y1="90.8" x2="186.0" y2="90.8" stroke="#e2e8f0" stroke-width="0.6"/><text x="125.2" y="194.0" font-size="8" text-anchor="middle" fill="#64748b">0.6</text><text x="29.0" y="93.8" font-size="8" text-anchor="end" fill="#64748b">0.6</text><line x1="155.6" y1="182.0" x2="155.6" y2="30.0" stroke="#e2e8f0" stroke-width="0.6"/><line x1="34.0" y1="60.4" x2="186.0" y2="60.4" stroke="#e2e8f0" stroke-width="0.6"/><text x="155.6" y="194.0" font-size="8" text-anchor="middle" fill="#64748b">0.8</text><text x="29.0" y="63.4" font-size="8" text-anchor="end" fill="#64748b">0.8</text><line x1="186.0" y1="182.0" x2="186.0" y2="30.0" stroke="#e2e8f0" stroke-width="0.6"/><line x1="34.0" y1="30.0" x2="186.0" y2="30.0" stroke="#e2e8f0" stroke-width="0.6"/><text x="186.0" y="194.0" font-size="8" text-anchor="middle" fill="#64748b">1.0</text><text x="29.0" y="33.0" font-size="8" text-anchor="end" fill="#64748b">1.0</text>
+  <text x="197.0" y="185.0" font-size="8.5" font-style="italic" fill="#111827">x</text>
+  <text x="32.0" y="23.0" font-size="8.5" font-style="italic" text-anchor="middle" fill="#111827">y</text>
+
+  <polygon points="94.8,95.9 170.8,106.0 49.2,136.4" fill="#eff6ff" stroke="none"/>
+  <polygon points="94.8,95.9 49.2,136.4 64.4,45.2" fill="#f0fdfa" stroke="none"/>
+  <polygon points="94.8,95.9 64.4,45.2 170.8,106.0" fill="#fef2f2" stroke="none"/>
+
+  <polygon points="64.4,45.2 170.8,106.0 49.2,136.4" fill="none" stroke="#111827" stroke-width="1.5"/>
+
+  <line x1="94.8" y1="95.9" x2="64.4" y2="45.2" stroke="#64748b" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <line x1="94.8" y1="95.9" x2="170.8" y2="106.0" stroke="#64748b" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <line x1="94.8" y1="95.9" x2="49.2" y2="136.4" stroke="#64748b" stroke-width="0.9" stroke-dasharray="3,2"/>
+
+  <!-- Area coordinate labels placed cleanly inside each sub-triangle with zero edge crossing -->
+  <text x="106.9" y="111.8" font-size="8" font-weight="700" text-anchor="middle" fill="#1d4ed8">N₁=1/3</text>
+  <text x="75.5" y="97.5" font-size="8" font-weight="700" text-anchor="middle" fill="#0f766e">N₂=1/3</text>
+  <text x="124.0" y="94.4" font-size="8" font-weight="700" text-anchor="middle" fill="#b91c1c">N₃=1/3</text>
+
+  <circle cx="64.4" cy="45.2" r="3.4" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.9"/>
+  <text x="71.4" y="42.2" font-size="8.5" font-weight="700" fill="#1d4ed8">1 (0.2, 0.9)</text>
+
+  <circle cx="170.8" cy="106.0" r="3.4" fill="#0f766e" stroke="#ffffff" stroke-width="0.9"/>
+  <text x="172.8" y="121.0" font-size="8.5" font-weight="700" text-anchor="middle" fill="#0f766e">2 (0.9, 0.5)</text>
+
+  <circle cx="49.2" cy="136.4" r="3.4" fill="#b91c1c" stroke="#ffffff" stroke-width="0.9"/>
+  <text x="55.2" y="149.4" font-size="8.5" font-weight="700" fill="#b91c1c">3 (0.1, 0.3)</text>
+
+  <!-- Centroid C callout routed cleanly to upper-right without touching N3 -->
+  <circle cx="94.8" cy="95.9" r="3.4" fill="#111827" stroke="#ffffff" stroke-width="0.9"/>
+  <polyline points="97.8,92.9 135,54 148,54" fill="none" stroke="#111827" stroke-width="0.8"/>
+  <text x="150" y="52" font-size="8" font-weight="700" fill="#111827">形心 C</text>
+  <text x="150" y="63" font-size="8" fill="#475569">(0.4, 0.567)</text>
+
+  <text x="112" y="208" font-size="8" text-anchor="middle" fill="#475569">Δ = −0.46，面积 A = 0.23，三子三角形等面积</text>
+</svg>

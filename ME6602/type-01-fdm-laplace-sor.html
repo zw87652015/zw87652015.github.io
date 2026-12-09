@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Type 1 — ME6602 2022-2026考题</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, { delimiters: [ { left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false } ], throwOnError: false })"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="top-nav" aria-label="页面导航">
+      <div class="nav-crumbs">
+        <a href="index.html">← ME6602 2022-2026考题</a>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="btn" id="toggle-all-variants" aria-pressed="false">展开全部</button>
+      </div>
+    </nav>
+
+    <header class="type-header">
+      <h1>Type 1</h1>
+    </header>
+
+    <section class="year-list" aria-label="历年原题">
+      <details class="variant-box" id="q-25-26-q1" open>
+        <summary>25-26 · Q1</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+<p>Find the equilibrium temperature distribution $T(x,y)$ of a plate defined in Figure Q1. The unknown temperatures at positions $(x,y)$ are represented by a matrix $T(i, j)$ where $1\le i \le 3$ and $1\le j \le 3$ are indices. The boundaries of the plate at $x=0$, $y=0$ and $y=1$ are held at constant temperatures, while that at $x=1$ is insulated from heat transfer, as shown in Figure Q1. The steady state heat conduction in a two-dimensional plate is governed by the partial differential equation (PDE),</p>
+<div class="math-block">$$\frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} = 0,$$</div>
+<p>which can be solved by using an iterative method through applying the center finite difference scheme for both partial second derivatives along $x$- and $y$-directions in a grid with indices $(i,j)$, and $\Delta x=0.25$, $\Delta y=0.25$, as shown in Figure Q1. The boundary condition at $x=1$ should be implemented numerically using backward finite difference scheme with second-order accuracy.</p>
+<figure class="exam-fig">
+  <div class="fig-frame">
+    <button type="button" class="fig-trigger" data-title="25-26 Question 1 Figure Q1" aria-label="放大查看 25-26 Question 1 Figure Q1">
+      <img src="assets/25-26_q1_fig1.png" width="1800" height="978" alt="2D square plate on 0 &lt;= x &lt;= 1, 0 &lt;= y &lt;= 1 divided into a 4x4 grid (spacing 0.25) with interior nodes (i,j) for 1 &lt;= i &lt;= 3, 1 &lt;= j &lt;= 3. Boundary conditions: 5°C at x=0, 0°C at y=1, 200°C at y=0, and T_x=0 at x=1.">
+    </button>
+  </div>
+  <figcaption>Figure Q1</figcaption>
+</figure>
+<ol class="subparts subparts-alpha">
+  <li class="subpart-item">
+    <span class="subpart-label">(a)</span>
+    <div class="subpart-body">
+<p>Given an interval $h$ for the backward finite difference scheme with second-order accuracy, what is the expression of numerical first derivative $f'(x)$ ? <span class="subpart-marks">(5 marks)</span></p>
+    </div>
+  </li>
+  <li class="subpart-item">
+    <span class="subpart-label">(b)</span>
+    <div class="subpart-body">
+<p>The PDE is solved using the iterative Gauss-Seidel method modified as follows,</p>
+<div class="math-block">$$T^{l+1}(i, j) = \omega \cdot T^{l+1}_{\text{Gauss-Seidel}}(i, j) + (1 - \omega) \cdot T^l(i, j),$$</div>
+<p>where $T^{l+1}(i, j)$ or $T^l(i, j)$ is the solution for $T(i, j)$ after $l+1$ or $l$ iterations, respectively; $T^0(i, j)=0$ are the initial guesses for $T(i, j)$; $T^{l+1}_{\text{Gauss-Seidel}}(i, j)$ is the updated value of $T(i, j)$ evaluated by the Gauss-Seidel method in the $(l+1)$-th iteration, as follows:</p>
+<div class="math-block">$$T^{l+1}_{\text{Gauss-Seidal}}(i, j) = \frac{T^{l+1}(i-1, j) + T^{l+1}(i+1, j) + T^{l+1}(i, j-1) + T^{l+1}(i, j+1)}{4},$$</div>
+<p>Given $\omega=1.5$, determine the solutions of $T(i, j)$ with $1\le i \le 3$ and $1\le j \le 3$ after 2 iterations. <span class="subpart-marks">(20 marks)</span></p>
+    </div>
+  </li>
+</ol>
+          </div>
+          <details class="solution-box">
+            <summary>解答</summary>
+            <div class="solution-content">
+              <h3>(a)</h3>
+              <p>取等间距三点 $x-2h$、$x-h$、$x$，对 $f(x-h)$ 与 $f(x-2h)$ 在 $x$ 处作 Taylor 展开：</p>
+              <div class="math-block">$$\begin{aligned}
+f(x-h) &= f(x) - h f'(x) + \frac{h^2}{2}f''(x) - \frac{h^3}{6}f'''(x) + O(h^4), \\
+f(x-2h) &= f(x) - 2h f'(x) + 2h^2 f''(x) - \frac{4h^3}{3}f'''(x) + O(h^4).
+\end{aligned}$$</div>
+              <p>用 $4f(x-h) - f(x-2h)$ 消去 $f''(x)$ 项，整理即得二阶精度向后差分公式（首项截断误差为 $+\frac{h^2}{3}f'''(x)$）：</p>
+              <div class="math-block">$$f'(x) = \frac{3f(x) - 4f(x-h) + f(x-2h)}{2h} + \frac{h^2}{3}f'''(x) + O(h^3).$$</div>
+              <figure class="exam-fig sol-fig">
+                <div class="fig-frame">
+                  <button type="button" class="fig-trigger" data-title="二阶向后差分三点权重示意" aria-label="放大查看二阶向后差分三点权重示意">
+                    <img src="assets/figures/sol_25-26_q1_backward_fd/sol_25-26_q1_backward_fd.svg" width="333" height="168" alt="1D curve passing through x-2h, x-h, and x with spacing h and backward finite difference weights +1, -4, and +3 approximating the tangent slope f'(x) at x." loading="lazy">
+                  </button>
+                </div>
+                <figcaption>二阶向后差分：仅用 $x$ 及其左侧两点（权重 $+1, -4, +3$，除以 $2h$）</figcaption>
+              </figure>
+
+              <h3>(b)</h3>
+              <p><strong>1. 绝热右边界消元与扫描顺序：</strong>固定边界 $T(0,j)=5^\circ\text{C}$、$T(i,0)=200^\circ\text{C}$、$T(i,4)=0^\circ\text{C}$，初值 $T^0(i,j)=0$。在绝热右壁 $i=4$ 处对 $T_x=0$ 应用 (a) 的二阶向后差分：</p>
+              <div class="math-block">$$\frac{3T(4,j) - 4T(3,j) + T(2,j)}{2\Delta x} = 0 \implies T(4,j) = \frac{4T(3,j) - T(2,j)}{3}.$$</div>
+              <p>将其代入 $i=3$ 处的五点中心差分模板，消去边界节点 $(4,j)$ 后，内点迭代公式分为两类：</p>
+              <div class="math-block">$$T_{\text{GS}}^{l+1}(i,j) = \begin{cases}
+\dfrac{T^{l+1}(i-1,j) + T^{l}(i+1,j) + T^{l+1}(i,j-1) + T^{l}(i,j+1)}{4}, & i=1,2, \\[10pt]
+\dfrac{T^{l+1}(2,j) + 1.5\,T^{l+1}(3,j-1) + 1.5\,T^{l}(3,j+1)}{4}, & i=3.
+\end{cases}$$</div>
+              <div class="sol-fig-pair">
+                <figure class="exam-fig sol-fig">
+                  <div class="fig-frame">
+                    <button type="button" class="fig-trigger" data-title="绝热右边界消元模板" aria-label="放大查看绝热右边界消元模板">
+                      <img src="assets/figures/sol_25-26_q1_right_bc/sol_25-26_q1_right_bc.svg" width="475" height="208" alt="Eliminating the insulated right-wall node (4,j) turns the 5-point stencil at (3,j) into weights 1/4 from left, 1.5/4 from bottom, and 1.5/4 from top." loading="lazy">
+                    </button>
+                  </div>
+                  <figcaption>右边界 $T_x=0$ 消元得到 $i=3$ 处非对称模板</figcaption>
+                </figure>
+                <figure class="exam-fig sol-fig">
+                  <div class="fig-frame">
+                    <button type="button" class="fig-trigger" data-title="行优先原地 SOR 扫描顺序" aria-label="放大查看行优先原地 SOR 扫描顺序">
+                      <img src="assets/figures/sol_25-26_q1_sweep/sol_25-26_q1_sweep.svg" width="336" height="275" alt="Row-major Gauss-Seidel/SOR sweep from (1,1) to (3,3) on the 3x3 interior grid: left and bottom neighbors use updated T^(l+1), right and top neighbors use old T^l." loading="lazy">
+                    </button>
+                  </div>
+                  <figcaption>按行从下到上、从左到右原地更新（左、下取最新值，右、上取旧值）</figcaption>
+                </figure>
+              </div>
+              <p>每更新一点立即做超松弛（$\omega = 1.5$）：$T^{l+1}(i,j) = 1.5\,T_{\text{GS}}^{l+1}(i,j) - 0.5\,T^{l}(i,j)$。</p>
+
+              <p><strong>2. 两次 SOR 迭代温度场演化与最终结果：</strong>从 $T^0=0$ 出发执行 2 轮扫描，各节点空间温度分布（精确有理数推进，展示保留 4 位小数）如下图所示，右图 $T^2$ 即为所求 2 次迭代后的 $T(i,j)$：</p>
+              <figure class="exam-fig sol-fig sol-fig-wide">
+                <div class="fig-frame">
+                  <button type="button" class="fig-trigger" data-title="两次 SOR 迭代 2D 平板温度场演化" aria-label="放大查看两次 SOR 迭代 2D 平板温度场演化">
+                    <img src="assets/figures/sol_25-26_q1_sor_iters/sol_25-26_q1_sor_iters.svg" width="667" height="304" alt="2D plate temperature field evolution from T^0=0 through Iteration 1 (T^1) to Iteration 2 (T^2) with omega=1.5, showing SOR values and GS intermediate values at all 9 interior nodes." loading="lazy">
+                  </button>
+                </div>
+                <figcaption>2D 平板网格上 $T^0 \to T^1 \to T^2$ 的空间演化（每格上行黑字为 SOR 结果，下行蓝字为 GS 中间值）</figcaption>
+              </figure>
+
+              <details class="calc-steps">
+                <summary>展开各节点逐项代入算式（18 步）</summary>
+                <div class="calc-steps-body">
+                  <p><strong>第 1 次迭代（$T^0 = 0$，故 $T^1 = 1.5\,T_{\text{GS}}^1$）：</strong></p>
+                  <ul class="calc-list">
+                    <li>$(1,1)$：$T_{\text{GS}}^1 = (5 + 0 + 200 + 0)/4 = 51.2500 \;\Rightarrow\; T^1 = 76.8750$</li>
+                    <li>$(2,1)$：$T_{\text{GS}}^1 = (76.8750 + 0 + 200 + 0)/4 = 69.2188 \;\Rightarrow\; T^1 = 103.8281$</li>
+                    <li>$(3,1)$：$T_{\text{GS}}^1 = (103.8281 + 1.5\times 200 + 1.5\times 0)/4 = 100.9570 \;\Rightarrow\; T^1 = 151.4355$</li>
+                    <li>$(1,2)$：$T_{\text{GS}}^1 = (5 + 0 + 76.8750 + 0)/4 = 20.4688 \;\Rightarrow\; T^1 = 30.7031$</li>
+                    <li>$(2,2)$：$T_{\text{GS}}^1 = (30.7031 + 0 + 103.8281 + 0)/4 = 33.6328 \;\Rightarrow\; T^1 = 50.4492$</li>
+                    <li>$(3,2)$：$T_{\text{GS}}^1 = (50.4492 + 1.5\times 151.4355 + 1.5\times 0)/4 = 69.4006 \;\Rightarrow\; T^1 = 104.1010$</li>
+                    <li>$(1,3)$：$T_{\text{GS}}^1 = (5 + 0 + 30.7031 + 0)/4 = 8.9258 \;\Rightarrow\; T^1 = 13.3887$</li>
+                    <li>$(2,3)$：$T_{\text{GS}}^1 = (13.3887 + 0 + 50.4492 + 0)/4 = 15.9595 \;\Rightarrow\; T^1 = 23.9392$</li>
+                    <li>$(3,3)$：$T_{\text{GS}}^1 = (23.9392 + 1.5\times 104.1010 + 1.5\times 0)/4 = 45.0227 \;\Rightarrow\; T^1 = 67.5340$</li>
+                  </ul>
+                  <p><strong>第 2 次迭代（$T^2 = 1.5\,T_{\text{GS}}^2 - 0.5\,T^1$）：</strong></p>
+                  <ul class="calc-list">
+                    <li>$(1,1)$：$T_{\text{GS}}^2 = (5 + 103.8281 + 200 + 30.7031)/4 = 84.8828 \;\Rightarrow\; T^2 = 88.8867$</li>
+                    <li>$(2,1)$：$T_{\text{GS}}^2 = (88.8867 + 151.4355 + 200 + 50.4492)/4 = 122.6929 \;\Rightarrow\; T^2 = 132.1252$</li>
+                    <li>$(3,1)$：$T_{\text{GS}}^2 = (132.1252 + 1.5\times 200 + 1.5\times 104.1010)/4 = 147.0692 \;\Rightarrow\; T^2 = 144.8860$</li>
+                    <li>$(1,2)$：$T_{\text{GS}}^2 = (5 + 50.4492 + 88.8867 + 13.3887)/4 = 39.4312 \;\Rightarrow\; T^2 = 43.7952$</li>
+                    <li>$(2,2)$：$T_{\text{GS}}^2 = (43.7952 + 104.1010 + 132.1252 + 23.9392)/4 = 75.9901 \;\Rightarrow\; T^2 = 88.7606$</li>
+                    <li>$(3,2)$：$T_{\text{GS}}^2 = (88.7606 + 1.5\times 144.8860 + 1.5\times 67.5340)/4 = 101.8476 \;\Rightarrow\; T^2 = 100.7210$</li>
+                    <li>$(1,3)$：$T_{\text{GS}}^2 = (5 + 23.9392 + 43.7952 + 0)/4 = 18.1836 \;\Rightarrow\; T^2 = 20.5811$</li>
+                    <li>$(2,3)$：$T_{\text{GS}}^2 = (20.5811 + 67.5340 + 88.7606 + 0)/4 = 44.2189 \;\Rightarrow\; T^2 = 54.3588$</li>
+                    <li>$(3,3)$：$T_{\text{GS}}^2 = (54.3588 + 1.5\times 100.7210 + 1.5\times 0)/4 = 51.3601 \;\Rightarrow\; T^2 = 43.2731$</li>
+                  </ul>
+                </div>
+              </details>
+              <p>由 2 次迭代内点值反推绝热右壁节点温度 $T^2(4,j)=\frac{4T^2(3,j)-T^2(2,j)}{3}$，得 $T^2(4,1)=149.1396$、$T^2(4,2)=104.7078$、$T^2(4,3)=39.5779$。注：本解采用将 $T(4,j)$ 隐式消元入 $i=3$ 模板且按行优先扫描的做法；若将 $T(4,j)$ 视作显式边界点用旧值代入，或改按列优先扫描，前两轮迭代的中间数值会有所不同（另原题 GS 递推式右端全印作 $T^{l+1}$ 且拼作 “Seidal”，属印刷笔误）。</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="variant-box" id="q-24-25-q1">
+        <summary>24-25 · Q1</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+<p>Find the equilibrium temperature distribution $T(x,y)$ of a plate defined in Figure Q1. The unknown temperatures at positions $(x,y)$ are represented by a matrix $T(i, j)$ where $1\le i\le 3$ and $1\le j\le 3$ are indices. The boundaries of the plate at $x=0$, $y=0$ and $y=1$ are held at constant temperatures, while that at $x=1$ is insulated from heat transfer, as shown in Figure Q1. The steady state heat conduction in a two-dimensional plate is governed by the partial differential equation (PDE):</p>
+<div class="math-block">$$\frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} = 0\,,$$</div>
+<p>which can be solved by using an iterative method through applying the center finite difference scheme for both partial second derivatives along $x$- and $y$-directions in a grid with indices $(i,j)$, and $\Delta x=0.25$, $\Delta y=0.25$, as shown in Figure Q1. The boundary condition at $x=1$ should be implemented numerically using backward finite difference scheme with second-order accuracy too.<br>
+Given: $f'(x) \approx [3f(x) - 4f(x-h) + f(x-2h)] / 2h$</p>
+<ol class="subparts subparts-alpha">
+  <li class="subpart-item">
+    <span class="subpart-label">(a)</span>
+    <div class="subpart-body">
+<p>Using the iterative Gauss-Seidel method as follows:</p>
+<div class="math-block">$$T^l(i,j) = \frac{T^l(i-1,j) + T^l(i+1,j) + T^l(i,j-1) + T^l(i,j+1)}{4}\,,$$</div>
+<p>determine the solutions of $T(i, j)$ after 1 iteration. For indices $1\le i\le 3$ and $1\le j\le 3$, $T^l(i, j)$ are the updated values of $T(i, j)$ evaluated by the Gauss-Seidel method in the $l$-th iteration, and the initial guesses are $T^0(i, j) = 0$. <span class="subpart-marks">(10 marks)</span></p>
+<figure class="exam-fig">
+  <div class="fig-frame">
+    <button type="button" class="fig-trigger" data-title="24-25 Question 1 Figure Q1" aria-label="放大查看 24-25 Question 1 Figure Q1">
+      <img src="assets/24-25_q1_fig1.png" width="1472" height="804" alt="A 2D square plate on x in [0, 1] and y in [0, 1] divided into a 4x4 grid with delta x = 0.25 and delta y = 0.25. Interior grid nodes (i, j) are marked with black dots at (1,1), (2,1), (3,1), (1,2), (2,2), (3,2), (1,3), (2,3), and (3,3). Boundary conditions are labeled: top boundary (y=1) is 200°C, left boundary (x=0) is 10°C, bottom boundary (y=0) is 50°C, and right boundary (x=1) is T_x=0." loading="lazy">
+    </button>
+  </div>
+  <figcaption>Figure Q1</figcaption>
+</figure>
+    </div>
+  </li>
+  <li class="subpart-item">
+    <span class="subpart-label">(b)</span>
+    <div class="subpart-body">
+<p>Using the iterative Gauss-Seidel method modified as follows:</p>
+<div class="math-block">$$T^{l+1}(i,j) = \omega \cdot T^{l+1}_{\text{Gauss-Seidel}}(i,j) + (1-\omega)\cdot T^l(i,j)\,,$$</div>
+<p>where $T^{l+1}(i, j)$ or $T^l(i, j)$ is the solution for $T(i, j)$ after $l+1$ or $l$ iterations, respectively; $T^0(i, j) = 0$ are the initial guesses for $T(i, j)$; $T^{l+1}_{\text{Gauss-Seidel}}(i, j)$ is the updated value of $T(i, j)$ evaluated by the Gauss-Seidel method in the $(l+1)$-th iteration, as described in (a). Given $\omega=1.7$, determine the solutions of $T(i, j)$ after 1 iteration. <span class="subpart-marks">(15 marks)</span></p>
+    </div>
+  </li>
+</ol>
+          </div>
+          <details class="solution-box">
+            <summary>与 25-26 例题的区别</summary>
+            <div class="solution-content">
+              <ul class="calc-list">
+                <li><strong>免推差分公式，拆成纯 GS 与 SOR 两小问，且均只做 1 轮迭代：</strong>题干直接给出了二阶向后差分公式；(a) 问做 1 轮标准 Gauss–Seidel（等价于 $\omega=1$），(b) 问再以 $\omega=1.7$ 做 1 轮 SOR（例题跳过纯 GS，直接做 2 轮 $\omega=1.5$ 的 SOR）。</li>
+                <li><strong>为什么 (b) 不能直接把 (a) 的结果整体乘以 $1.7$：</strong>虽然初值 $T^0=0$ 使单点公式化简为 $T^1(i,j)=\omega T^1_{\text{GS}}(i,j)$，但在原地扫描中，前一点乘过 $\omega$ 后的新值会立刻作为下一点的左/下邻点输入，放大效应沿扫描路径逐格累积传播，因此 (b) 必须从 $T^0=0$ 重新逐格推进。</li>
+                <li><strong>边界热源位置变化：</strong>高温壁改在顶部 $y=1$（$200^\circ\text{C}$），底壁 $50^\circ\text{C}$、左壁 $10^\circ\text{C}$。按行从下往上扫描时，前两行（$j=1,2$）在首轮还接触不到顶壁 $200^\circ\text{C}$，仅到 $j=3$ 才引入顶壁热源，因此首轮迭代的传热方向与例题相反。</li>
+              </ul>
+              <p><strong>参考答案</strong>（同 25-26 隐式右壁消元 + 行优先扫描，按网格空间排布：上行 $j=3$、中行 $j=2$、下行 $j=1$，列 $i=1,2,3$，单位 °C）：</p>
+              <div class="math-block">$$T_{\text{GS}}^{1} = \begin{bmatrix} 54.0625 & 64.9219 & 94.9658 \\ 6.2500 & 5.6250 & 9.9609 \\ 15.0000 & 16.2500 & 22.8125 \end{bmatrix}, \qquad T_{\text{SOR},\,\omega=1.7}^{1} = \begin{bmatrix} 95.6622 & 134.1774 & 208.4540 \\ 15.0875 & 20.0494 & 37.5350 \\ 25.5000 & 32.0875 & 45.5122 \end{bmatrix}.$$</div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="variant-box" id="q-23-24-q1">
+        <summary>23-24 · Q1</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+<p>Find the equilibrium temperature distribution $T(x,y)$ of a plate defined in Figure Q1. The unknown temperatures at positions $(x,y)$ are represented by a matrix $T(i, j)$ where $1\le i \le 3$ and $1\le j \le 3$ are indices. The boundaries of the plate at $x=0$, $y=0$ and $y=1$ are held at constant temperatures, while that at $x=1$ is insulated from heat transfer, as shown in Figure Q1. The steady state heat conduction in a two-dimensional plate is governed by the partial differential equation (PDE):</p>
+<div class="math-block">$$\frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} = 0\,,$$</div>
+<p>which can be solved by using an iterative method through applying the center finite difference scheme for both partial second derivatives along $x$- and $y$-directions in a grid with indices $(i,j)$, and $\Delta x=0.25$, $\Delta y=0.25$, as shown in Figure Q1. The boundary condition at $x=1$ should be implemented numerically using backward finite difference scheme with second-order accuracy too.<br>
+Given: $f'(x) \approx [3f(x) - 4f(x-h) + f(x-2h)] / 2h$</p>
+<ol class="subparts subparts-alpha">
+  <li class="subpart-item">
+    <span class="subpart-label">(a)</span>
+    <div class="subpart-body">
+<p>Using the iterative Gauss-Seidel method as follows:</p>
+<div class="math-block">$$T^l(i, j) = \frac{T^l(i-1, j) + T^l(i+1, j) + T^l(i, j-1) + T^l(i, j+1)}{4},$$</div>
+<p>determine the solutions of $T(i, j)$ after 1 iteration. For indices $1\le i \le 3$ and $1\le j \le 3$, $T^l(i, j)$ are the updated values of $T(i, j)$ evaluated by the Gauss-Seidel method in the $l$-th iteration, and the initial guesses are $T^0(i, j)=0$. <span class="subpart-marks">(10 marks)</span></p>
+<figure class="exam-fig">
+  <div class="fig-frame">
+    <button type="button" class="fig-trigger" data-title="23-24 Question 1 Figure Q1" aria-label="放大查看 23-24 Question 1 Figure Q1">
+      <img src="assets/23-24_q1_fig1.png" width="1800" height="985" alt="2D shaded square plate on an x-y grid spanning 0 to 2 on both axes, divided into 4x4 grid intervals with 9 interior grid nodes (i, j) labeled (1,1) through (3,3). Boundary conditions shown: top y=2 labeled 0°C, left x=0 labeled 5°C, bottom y=0 labeled 200°C, right boundary labeled T_x = 0." loading="lazy">
+    </button>
+  </div>
+  <figcaption>Figure Q1</figcaption>
+</figure>
+    </div>
+  </li>
+  <li class="subpart-item">
+    <span class="subpart-label">(b)</span>
+    <div class="subpart-body">
+<p>Using the iterative Gauss-Seidel method modified as follows:</p>
+<div class="math-block">$$T^{l+1}(i, j) = \omega \cdot T^{l+1}_{\text{Gauss-Seidel}}(i, j) + (1-\omega) \cdot T^l(i, j),$$</div>
+<p>where $T^{l+1}(i, j)$ or $T^l(i, j)$ is the solution for $T(i, j)$ after $l+1$ or $l$ iterations, respectively; $T^0(i, j)=0$ are the initial guesses for $T(i, j)$; $T^{l+1}_{\text{Gauss-Seidel}}(i, j)$ is the updated value of $T(i, j)$ evaluated by the Gauss-Seidel method in the $(l+1)$-th iteration, as described in (a). Given $\omega=1.4$, determine the solutions of $T(i, j)$ after 1 iteration. <span class="subpart-marks">(12 marks)</span></p>
+    </div>
+  </li>
+</ol>
+          </div>
+          <details class="solution-box">
+            <summary>与 25-26 例题的区别</summary>
+            <div class="solution-content">
+              <ul class="calc-list">
+                <li><strong>设问结构与松弛因子不同：</strong>与 24-25 相同，免推二阶向后差分，先算 (a) 1 轮纯 GS，再算 (b) 1 轮 $\omega=1.4$ 的 SOR（同样须从 $T^0=0$ 逐格原地推进，不可由 (a) 整表乘 $1.4$）。</li>
+                <li><strong>插图坐标标为 $[0,2]^2$（与题干 $\Delta x=\Delta y=0.25$ 看似不一致），为何不影响结果：</strong>本题四条边界条件与 25-26 例题完全相同（底 $200^\circ\text{C}$、左 $5^\circ\text{C}$、顶 $0^\circ\text{C}$、右 $T_x=0$），仅图中边长画到 $2$（对应网格间距 $0.5$）。由于稳态 Laplace 方程 $\nabla^2 T=0$ 与绝热边界 $T_x=0$ 均为齐次方程且网格仍为正方形（$\Delta x=\Delta y=h$），步长 $h$ 在五点模板与右壁向后差分中完全约去，因此区域等比缩放不改变任何节点的迭代数值。</li>
+              </ul>
+              <p><strong>参考答案</strong>（按网格空间排布：上行 $j=3$、中行 $j=2$、下行 $j=1$，列 $i=1,2,3$，单位 °C）：</p>
+              <div class="math-block">$$T_{\text{GS}}^{1} = \begin{bmatrix} 4.7656 & 5.9961 & 16.0559 \\ 14.0625 & 19.2188 & 38.8184 \\ 51.2500 & 62.8125 & 90.7031 \end{bmatrix}, \qquad T_{\text{SOR},\,\omega=1.4}^{1} = \begin{bmatrix} 11.1519 & 18.8451 & 52.5563 \\ 26.8625 & 42.6912 & 87.5439 \\ 71.7500 & 95.1125 & 138.2894 \end{bmatrix}.$$</div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="variant-box" id="q-22-23-q1">
+        <summary>22-23 · Q1</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+<p>Find the equilibrium temperature distribution $T(x,y)$ of a plate defined in Figure Q1. The unknown temperatures at positions $(x,y)$ are represented by a matrix $T(i, j)$ where $1\le i\le 3$ and $1\le j\le 3$ are indices. The boundaries of the plate at $x=0$, $y=0$ and $y=1$ are held at constant temperatures, while that at $x=1$ is insulated from heat transfer, as shown in Figure Q1. The steady state heat conduction in a two-dimensional plate is governed by the partial differential equation:</p>
+<div class="math-block">$$\frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} = 0,$$</div>
+<p>which can be solved by using an iterative method through applying the center finite difference scheme for both partial second derivatives along $x$- and $y$-directions in a grid with indices $(i,j)$, and $\Delta x=0.25$, $\Delta y=0.25$, as shown in Figure Q1. The boundary condition at $x=1$ should be implemented numerically using second-order accurate finite difference too.</p>
+<ol class="subparts subparts-alpha">
+  <li class="subpart-item">
+    <span class="subpart-label">(a)</span>
+    <div class="subpart-body">
+<p>Develop a backward finite difference scheme with second-order accuracy for the first derivative $T_x=dT(x)/dx$. <span class="subpart-marks">(5 marks)</span></p>
+    </div>
+  </li>
+  <li class="subpart-item">
+    <span class="subpart-label">(b)</span>
+    <div class="subpart-body">
+<p>Using the iterative Gauss-Seidel method as follows:</p>
+<div class="math-block">$$T^l(i, j) = \frac{T^l(i-1, j) + T^l(i+1, j) + T^l(i, j-1) + T^l(i, j+1)}{4},$$</div>
+<p>determine the solutions of $T(i, j)$ after 1 iteration. For indices $1\le i\le 3$ and $1\le j\le 3$, $T^l(i, j)$ are the updated values of $T(i, j)$ evaluated by the Gauss-Seidel method in the $l$-th iteration, and the initial guesses are $T^0(i, j)=0$. <span class="subpart-marks">(10 marks)</span></p>
+<figure class="exam-fig">
+  <div class="fig-frame">
+    <button type="button" class="fig-trigger" data-title="22-23 Question 1 Figure Q1" aria-label="放大查看 22-23 Question 1 Figure Q1">
+      <img src="assets/22-23_q1_fig1.png" width="1484" height="804" alt="2D square plate domain from x=0 to x=1 and y=0 to y=1 with a 4x4 dashed grid and 9 interior grid points labeled (i, j) from (1, 1) to (3, 3). Boundary conditions: top (y=1) is 100°C, bottom (y=0) is 0°C, left (x=0) is 75°C, and right (x=1) is T_x=0." loading="lazy">
+    </button>
+  </div>
+  <figcaption>Figure Q1</figcaption>
+</figure>
+    </div>
+  </li>
+  <li class="subpart-item">
+    <span class="subpart-label">(c)</span>
+    <div class="subpart-body">
+<p>Using the iterative Gauss-Seidel method modified as follows:</p>
+<div class="math-block">$$T^{l+1}(i, j) = \omega \cdot T^{l+1}_{\text{Gauss-Seidel}}(i, j) + (1 - \omega) \cdot T^l(i, j),$$</div>
+<p>where $T^{l+1}(i, j)$ or $T^l(i, j)$ is the solution for $T(i, j)$ after $l+1$ or $l$ iterations, respectively; $T^0(i, j) = 0$ are the initial guesses for $T(i, j)$; $T^{l+1}_{\text{Gauss-Seidel}}(i, j)$ is the updated value of $T(i, j)$ evaluated by the Gauss-Seidel method in the $(l+1)$-th iteration, as described in (b); $\omega=1.2$; determine the solutions of $T(i, j)$ after 1 iteration. <span class="subpart-marks">(12 marks)</span></p>
+    </div>
+  </li>
+</ol>
+          </div>
+          <details class="solution-box">
+            <summary>与 25-26 例题的区别</summary>
+            <div class="solution-content">
+              <ul class="calc-list">
+                <li><strong>保留完整三问，对比纯 GS 与轻度超松弛：</strong>(a) 与例题完全相同（推导二阶向后差分），随后将迭代拆为 (b) 1 轮纯 GS 与 (c) 1 轮 $\omega=1.2$ 的 SOR（例题省略纯 GS，直接做 2 轮 $\omega=1.5$ 的 SOR）。道理同 24-25：(c) 问必须重新逐格原地更新，不能把 (b) 问整表乘以 $1.2$。</li>
+                <li><strong>边界温度配置改变：</strong>左壁 $75^\circ\text{C}$、顶壁 $100^\circ\text{C}$、底壁 $0^\circ\text{C}$、右壁绝热。与 24-25 不同，左壁本身即为较高热源，行优先扫描时首行即可由左向右传热，同时顶部 $100^\circ\text{C}$ 在第 3 行叠加。</li>
+              </ul>
+              <p><strong>参考答案</strong>（按网格空间排布：上行 $j=3$、中行 $j=2$、下行 $j=1$，列 $i=1,2,3$，单位 °C）：</p>
+              <div class="math-block">$$T_{\text{GS}}^{1} = \begin{bmatrix} 49.6094 & 39.1602 & 48.1140 \\ 23.4375 & 7.0312 & 2.1973 \\ 18.7500 & 4.6875 & 1.1719 \end{bmatrix}, \qquad T_{\text{SOR},\,\omega=1.2}^{1} = \begin{bmatrix} 61.2750 & 51.6225 & 62.3548 \\ 29.2500 & 10.8000 & 4.1513 \\ 22.5000 & 6.7500 & 2.0250 \end{bmatrix}.$$</div>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+
+    <nav class="bottom-pager" aria-label="题型页翻页">
+      <div></div>
+      <div><a href="index.html">目录</a></div>
+      <div><a href="type-02-spectral-dft.html">Type 2 →</a></div>
+    </nav>
+  </main>
+  <dialog id="img-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-head">
+      <h2 id="lightbox-title">原卷插图</h2>
+      <form method="dialog">
+        <button type="submit" class="lightbox-close" autofocus aria-label="关闭放大预览">✕</button>
+      </form>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" alt="">
+    </div>
+  </dialog>
+</body>
+</html>

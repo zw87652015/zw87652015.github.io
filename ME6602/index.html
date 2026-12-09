@@ -4,1518 +4,169 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>Question 1：c 的分布与 n, m 的半正态分布</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.body, { delimiters: [ { left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false } ], throwOnError: false })"></script>
-  <style>
-    :root { color-scheme: light dark; }
-    body {
-      margin: 0;
-      font-family: "Microsoft YaHei", "PingFang SC", -apple-system, "Segoe UI", sans-serif;
-      font-size: 16px;
-      line-height: 1.8;
-    }
-    main { max-width: 1080px; margin: 0 auto; padding: 24px 24px 80px; }
-    h1 { font-size: 1.6em; }
-    h2 {
-      font-size: 1.36em;
-      margin-top: 2.5em;
-      padding-top: 0.9em;
-      border-top: 1px solid rgba(128, 128, 128, 0.3);
-    }
-    h3 { font-size: 1.18em; margin-top: 2em; }
-    .row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 380px;
-      gap: 32px;
-      align-items: start;
-    }
-    .row > figure { margin: 0.6em 0 0; position: sticky; top: 16px; }
-    @media (max-width: 860px) {
-      .row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-      .row > figure { position: static; }
-    }
-    figure canvas { display: block; width: 100%; }
-    figcaption { font-size: 0.88em; line-height: 1.6; margin-top: 0.4em; opacity: 0.8; }
-    .katex-display { margin: 0.7em 0; overflow-x: auto; overflow-y: hidden; }
-
-    .qa-btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 1.3em; height: 1.3em; margin: 0 0.25em; padding: 0;
-      border: 1.5px solid #2563eb; border-radius: 50%;
-      background: transparent; color: #2563eb;
-      font: 700 0.78em/1 sans-serif; cursor: pointer; vertical-align: 0.12em;
-    }
-    .qa-btn:hover, .qa-btn[aria-expanded="true"] { background: #2563eb; color: #fff; }
-    .qa-demo { cursor: default; }
-    .qa-demo:hover { background: transparent; color: #2563eb; }
-    @media (prefers-color-scheme: dark) {
-      .qa-btn, .qa-demo:hover { border-color: #60a5fa; color: #60a5fa; }
-      .qa-btn:hover, .qa-btn[aria-expanded="true"] { background: #60a5fa; color: #111; }
-    }
-    .qa-box {
-      position: absolute; z-index: 20; box-sizing: border-box;
-      width: min(460px, calc(100vw - 16px));
-      padding: 10px 14px 12px;
-      background: Canvas; color: CanvasText;
-      border: 1px solid rgba(128, 128, 128, 0.5); border-radius: 8px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
-      font-size: 0.94em; line-height: 1.7;
-    }
-    .qa-box[hidden] { display: none; }
-    .qa-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; font-weight: 700; }
-    .qa-close {
-      flex: none; border: 0; background: transparent; color: inherit;
-      font-size: 1.35em; line-height: 1; padding: 0 2px; cursor: pointer; opacity: 0.7;
-    }
-    .qa-close:hover { opacity: 1; }
-    .qa-box p { margin: 0.5em 0 0; }
-
-    @media (prefers-reduced-motion: no-preference) {
-      html { scroll-behavior: smooth; }
-    }
-    [id] { scroll-margin-top: 18px; }
-    .sol-box {
-      margin-top: 1em;
-      padding: 14px 20px;
-      border-left: 3px solid #2563eb;
-      background: rgba(128, 128, 128, 0.06);
-      border-radius: 0 8px 8px 0;
-    }
-    .sol-box h3 { margin-top: 1.3em; }
-    .sol-box h3:first-child { margin-top: 0.2em; }
-    .sol-step { margin: 0.7em 0; }
-    .step-link, .back-link {
-      font-size: 0.78em;
-      font-weight: 500;
-      margin-left: 0.45em;
-      color: #2563eb;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .step-link:hover, .back-link:hover { text-decoration: underline; }
-    .step-link:focus-visible, .back-link:focus-visible, .qa-btn:focus-visible, .qa-close:focus-visible {
-      outline: 2px solid #2563eb;
-      outline-offset: 2px;
-      border-radius: 3px;
-    }
-    @media (prefers-color-scheme: dark) {
-      .sol-box { border-left-color: #60a5fa; background: rgba(160, 174, 192, 0.08); }
-      .step-link, .back-link { color: #60a5fa; }
-      .step-link:focus-visible, .back-link:focus-visible, .qa-btn:focus-visible, .qa-close:focus-visible {
-        outline-color: #60a5fa;
-      }
-    }
-    @media (forced-colors: active) {
-      .sol-box { border-left-color: Highlight; border: 1px solid CanvasText; border-left-width: 3px; }
-    }
-  </style>
+  <title>ME6602 2022-2026考题</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
 </head>
 <body>
-<main>
-  <p><b>Question 1.</b> If $a$ and $b$ are random numbers uniformly distributed in $(0, 1)$ and $c = a^2 + b^2$. Answer the following questions:</p>
-  <p>(i) What is the normalized probability distribution function $P(c)$ of random number $c$?</p>
-  <p>(ii) What are the normalized probability distribution functions $P(n)$ and $P(m)$ for random numbers $n = a\sqrt{-2\frac{\ln c}{c}}$ and $m = b\sqrt{-2\frac{\ln c}{c}}$, respectively?</p>
-
-  <h1>Question 1：随机变量 $c$、$n$ 和 $m$ 的归一化概率分布</h1>
-  <p>本页先给出完整的解题过程（为便于理解引入距离 $r$，与下文详解采用同一套思路和符号），随后是带配图的分步详解。解答中每步后的“详解 ↓”可直接跳到对应段落，正文中的 <button type="button" class="qa-btn qa-demo" tabindex="-1" aria-hidden="true">?</button> 图标可点开查看补充解释。</p>
-  <p>按这类题的常规假设，$a$ 与 $b$ 相互独立，所以点 $(a, b)$ 在单位正方形 $(0,1)^2$ 上均匀分布，联合概率密度 $p(a, b) = 1$。<button type="button" class="qa-btn" data-qa="qa-notation" aria-expanded="false" aria-label="疑问：为什么有这么多个 P？">?</button></p>
-  <div class="qa-box" id="qa-notation" role="dialog" aria-label="为什么有这么多个 P？" hidden>
-    <div class="qa-head"><span>为什么有这么多个 $P$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-    <p>下文的 $P(\,\cdot\,)$ 或 $p(\,\cdot\,)$ 都表示“括号里那个随机变量的概率密度”（例如 $P(c)$、$P(m)$、$p(a, b)$，以及后面引入的 $P(r)$、$P(n, m)$ 等），只是共用了同一个字母，看括号里写的是谁就知道说的是哪一个。</p>
-  </div>
-
-  <section id="solution" aria-labelledby="sol-heading">
-    <h2 id="sol-heading">完整解题过程</h2>
-    <div class="sol-box">
-      <h3 id="sol-1">(i) 求 $P(c)$</h3>
-      <p class="sol-step" id="sol-1-s1"><strong>1. 引入距离变量：</strong>记点 $(a, b)$ 到原点的距离为 $r$，满足 $r^2 = a^2 + b^2 = c$。由 $a, b \in (0, 1)$ 知 $r \in (0, \sqrt{2})$，$c \in (0, 2)$。<a class="step-link" href="#p1-s1" aria-label="详解：第(i)问取值范围与距离视角">详解 ↓</a></p>
-      <p class="sol-step" id="sol-1-s2"><strong>2. 求距离 $r$ 的密度 $P(r)$：</strong>在单位正方形 $(0, 1)^2$ 内，距离区间 $[r, r + dr]$ 对应的薄圆环面积为 $L(r)\,dr$，其中 $L(r)$ 为半径 $r$ 的圆弧落在正方形内部的长度。因 $p(a, b) = 1$，故 $P(r)\,dr = L(r)\,dr \implies P(r) = L(r)$：<a class="step-link" href="#p1-s2" aria-label="详解：为什么 P(r) 等于正方形内的圆弧长">详解 ↓</a></p>
-      $$P(r) = L(r) = \begin{cases}
-        \dfrac{\pi}{2}r, &amp; 0 &lt; r \le 1 \text{（圆弧全在正方形内，张角 }\dfrac{\pi}{2}\text{）}, \\[6pt]
-        r\left(\dfrac{\pi}{2} - 2\arccos\dfrac{1}{r}\right), &amp; 1 &lt; r &lt; \sqrt{2} \text{（两端被 }a=1,\ b=1\text{ 截掉角度 }\alpha=\arccos\dfrac{1}{r}\text{，剩 }\Delta\theta=\dfrac{\pi}{2}-2\alpha\text{）}.
-      \end{cases}$$
-      <p class="sol-step" id="sol-1-s3"><strong>3. 换算回 $P(c)$：</strong>由 $c = r^2$ 得 $dc = 2r\,dr$。按概率相等 $P(c)\,dc = P(r)\,dr$，有 $P(c) = \dfrac{P(r)}{2r}$。将 $r = \sqrt{c}$ 代入上述两段，得<a class="step-link" href="#p1-s3" aria-label="详解：从 P(r) 换算回 P(c)">详解 ↓</a></p>
-      $$P(c) = \begin{cases}
-        \dfrac{\pi}{4}, &amp; 0 &lt; c \le 1, \\[6pt]
-        \dfrac{\pi}{4} - \arccos\!\left(\dfrac{1}{\sqrt{c}}\right), &amp; 1 &lt; c &lt; 2, \\[6pt]
-        0, &amp; \text{其他}.
-      \end{cases}$$
-      <p class="sol-step" id="sol-1-s4"><strong>4. 归一化检验：</strong>$\displaystyle\int_0^1 \frac{\pi}{4}\,dc + \int_1^2 \left[\frac{\pi}{4} - \arccos\!\left(\frac{1}{\sqrt{c}}\right)\right]dc = \frac{\pi}{4} + \left(1 - \frac{\pi}{4}\right) = 1$。<a class="step-link" href="#p1-s4" aria-label="详解：第(i)问结果与归一化检验">详解 ↓</a></p>
-
-      <h3 id="sol-2">(ii) 求 $P(n)$ 与 $P(m)$</h3>
-      <p class="sol-step" id="sol-2-s2"><strong>1. 有效域与条件归一化：</strong>为使 $n, m$ 为实数，需 $-2\dfrac{\ln c}{c} \ge 0$。因 $c &gt; 0$，要求 $0 &lt; c \le 1$；边界 $c = 1$ 概率为零，故有效输入域为四分之一单位圆 $D = \{(a, b) : a, b &gt; 0,\ a^2 + b^2 &lt; 1\}$，面积为 $\dfrac{\pi}{4}$。在 $D$ 上归一化得联合密度 $p(a, b \mid c &lt; 1) = \dfrac{1}{\pi/4} = \dfrac{4}{\pi}$。<a class="step-link" href="#p2-s2" aria-label="详解：舍弃无效点与重新归一化">详解 ↓</a></p>
-      <p class="sol-step" id="sol-2-s3"><strong>2. 极坐标表示与一一对应：</strong>沿用距离 $r = \sqrt{c} \in (0, 1)$，引入方向角 $\theta \in (0, \pi/2)$，令 $a = r\cos\theta,\ b = r\sin\theta$。代入题设公式得 $n = \sqrt{-4\ln r}\,\cos\theta,\ m = \sqrt{-4\ln r}\,\sin\theta$。记 $R = \sqrt{-4\ln r} \in (0, +\infty)$，则 $(R, \theta)$ 为输出点 $(n, m)$ 在第一象限 $(0, +\infty)^2$ 的极坐标（$R^2 = n^2 + m^2$）。方向 $\theta$ 不变且 $r \mapsto R$ 严格单调递减，故映射 $(a, b) \mapsto (n, m)$ 一一对应。<a class="step-link" href="#p2-s3" aria-label="详解：n 和 m 的几何变换">详解 ↓</a></p>
-      <p class="sol-step" id="sol-2-s5"><strong>3. 原平面扇环的概率：</strong>因直接求单个变量的原像面积困难，先求二维联合密度 $P(n, m)$（<a class="step-link" href="#p2-s4" style="margin-left:0" aria-label="详解：为什么不直接求 P(m)（原因）">原因 ↓</a>）。在 $D$ 内取极坐标扇环 $[r, r + dr] \times [\theta, \theta + d\theta]$，面积为 $r\,dr\,d\theta$，其概率为 $\dfrac{4}{\pi}\,r\,dr\,d\theta$。<a class="step-link" href="#p2-s5" aria-label="详解：原平面一小块的概率">详解 ↓</a></p>
-      <p class="sol-step" id="sol-2-s6"><strong>4. 换元求联合密度 $P(n, m)$：</strong>由 $R = \sqrt{-4\ln r}$ 反解得 $r = e^{-R^2/4}$，微分得 $|dr| = \dfrac{R}{2}\,e^{-R^2/4}\,dR$。由概率守恒，将原扇环概率改用 $(R, \theta)$ 表示：<a class="step-link" href="#p2-s6" aria-label="详解：换成新平面坐标求 P(n, m)">详解 ↓</a></p>
-      $$\frac{4}{\pi}\,r\,|dr|\,d\theta = \frac{4}{\pi}\cdot e^{-R^2/4}\cdot \frac{R}{2}\,e^{-R^2/4}\,dR\,d\theta = \frac{2}{\pi}\,e^{-R^2/2}\,\big(R\,dR\,d\theta\big).$$
-      <p>因 $R\,dR\,d\theta$ 为新平面面积微元（对应直角坐标 $dn\,dm$）且 $R^2 = n^2 + m^2$，故 $P(n, m)\,dn\,dm = \dfrac{2}{\pi}\,e^{-(n^2 + m^2)/2}\,dn\,dm$（$n, m &gt; 0$）。</p>
-      <p class="sol-step" id="sol-2-s7"><strong>5. 对 $n$ 积分求边缘密度 $P(m)$：</strong>固定 $m &gt; 0$，将 $n \in (0, +\infty)$ 方向上各小方格的概率相加（积分），并代入高斯积分 $\displaystyle\int_0^{+\infty} e^{-n^2/2}\,dn = \sqrt{\frac{\pi}{2}}$：<a class="step-link" href="#p2-s7" aria-label="详解：把 n 积分掉求 P(m)">详解 ↓</a></p>
-      $$P(m)\,dm = \int_0^{+\infty} P(n, m)\,dn\,dm = \left(\frac{2}{\pi}\,e^{-m^2/2}\,dm\right)\int_0^{+\infty} e^{-n^2/2}\,dn = \sqrt{\frac{2}{\pi}}\,e^{-m^2/2}\,dm.$$
-      <p>两边约去 $dm$ 得 $P(m) = \sqrt{\dfrac{2}{\pi}}\,e^{-m^2/2}$（$m &gt; 0$）。由 $a, b$ 的对称性，对 $m$ 积分同理得 $P(n) = \sqrt{\dfrac{2}{\pi}}\,e^{-n^2/2}$（$n &gt; 0$）。</p>
-      <p class="sol-step" id="sol-2-s8"><strong>6. 结论与检验：</strong>因 $a, b &gt; 0$ 且根号非负，$n, m \le 0$ 时密度为 $0$，故<a class="step-link" href="#p2-s8" aria-label="详解：第(ii)问最终结果与直方图验证">详解 ↓</a></p>
-      $$P(n) = \begin{cases} \sqrt{\dfrac{2}{\pi}}\,e^{-n^2/2}, &amp; n &gt; 0, \\[6pt] 0, &amp; n \le 0, \end{cases} \qquad P(m) = \begin{cases} \sqrt{\dfrac{2}{\pi}}\,e^{-m^2/2}, &amp; m &gt; 0, \\[6pt] 0, &amp; m \le 0. \end{cases}$$
-      <p>归一化检验：$\displaystyle\int_0^{+\infty} \sqrt{\frac{2}{\pi}}\,e^{-n^2/2}\,dn = 1$（$P(m)$ 同理），且 $P(n, m) = P(n)\,P(m)$，二者相互独立，服从半正态分布。</p>
-    </div>
-  </section>
-
-  <h2 id="detail-1">分步图文详解 · 第 (i) 问：$c = a^2 + b^2$ 的归一化概率分布 $P(c)$</h2>
-
-  <h3 id="p1-s1">1. 取值范围与“距离 $r$”视角 <a class="back-link" href="#sol-1-s1" aria-label="返回解答：第(i)问引入距离变量">↑ 解答</a></h3>
-  <p>因为 $a, b \in (0, 1)$，所以 $c = a^2 + b^2$ 的取值范围是 $(0, 2)$（点 $(a, b)$ 铺满整个单位正方形 $(0, 1)^2$）。</p>
-  <p>思考和画图时，把点 $(a, b)$ 到原点的距离记作 $r$，于是 $r^2 = a^2 + b^2 = c$，距离的取值范围就是 $(0, \sqrt{2})$。我们先求距离 $r$ 的密度 $P(r)$，再换回 $c = r^2$ 的密度 $P(c)$。</p>
-
-  <h3 id="p1-s2">2. 为什么 $P(r)$ 就等于正方形内的圆弧长 <a class="back-link" href="#sol-1-s2" aria-label="返回解答：求距离 r 的密度 P(r)">↑ 解答</a></h3>
-  <div class="row">
-    <div>
-      <p>取一个很窄的距离区间 $[r,\ r + dr]$，它在平面上是一个极薄的圆环条带。设这段圆弧落在单位正方形 $(0, 1)^2$ 内部的长度为 $L(r)$。这块薄条带的面积约等于“弧长 $\times$ 厚度 $= L(r)\,dr$”。因为正方形内密度 $p(a, b) = 1$，面积就是概率，所以：</p>
-      $$P(r)\,dr = L(r)\,dr \quad\Longrightarrow\quad P(r) = L(r).$$
-      <p>看右图，弧长 $L(r)$ 按半径是否超出正方形边界分成两段：</p>
-      <p><strong>第一段 $0 &lt; r \le 1$（即 $0 &lt; c \le 1$）：</strong>四分之一圆弧全部落在正方形内部，圆心角是完整的 $\dfrac{\pi}{2}$，所以弧长是</p>
-      $$P(r) = L(r) = \frac{\pi}{2} r.$$
-      <p><strong>第二段 $1 &lt; r &lt; \sqrt{2}$（即 $1 &lt; c &lt; 2$）：</strong>圆弧两端分别穿出右边界 $a = 1$ 和上边界 $b = 1$。在右边界 $a = 1$ 处，$\cos\alpha = \dfrac{1}{r}$，所以上下两端各被截掉角度 $\alpha = \arccos\!\left(\dfrac{1}{r}\right)$，正方形内剩下的圆心角为 $\Delta\theta = \dfrac{\pi}{2} - 2\alpha$，弧长是<button type="button" class="qa-btn" data-qa="qa-p1-cdf" aria-expanded="false" aria-label="疑问：用面积求导法怎么算第(i)问？">?</button></p>
-      <div class="qa-box" id="qa-p1-cdf" role="dialog" aria-label="用面积求导法怎么算第(i)问？" hidden>
-        <div class="qa-head"><span>也可以用累积面积 $F(c)$ 求导来算吗？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>可以，两种方法结果完全相同。设 $F(c) = \Pr(a^2+b^2 \le c)$：</p>
-        <p>· 当 $0 &lt; c \le 1$ 时，$F(c) = \frac{\pi}{4}c$，求导得 $P(c) = \frac{\pi}{4}$。</p>
-        <p>· 当 $1 &lt; c &lt; 2$ 时，阴影由两个直角边为 $1$ 和 $\sqrt{c-1}$ 的三角形加上中间夹角为 $\frac{\pi}{2}-2\alpha$ 的扇形拼成，即 $F(c) = \sqrt{c-1} + \frac{\pi c}{4} - c\arccos(c^{-1/2})$。对 $c$ 求导时 $\frac{1}{2\sqrt{c-1}}$ 正好抵消，同样得到 $\frac{\pi}{4} - \arccos(1/\sqrt{c})$。</p>
+  <svg aria-hidden="true" focusable="false" width="0" height="0" class="svg-sprite">
+    <symbol id="icon-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+    </symbol>
+  </svg>
+  <main>
+    <header>
+      <div class="top-nav">
+        <div class="nav-crumbs">
+          <strong>ME6602 2022-2026考题</strong>
+        </div>
       </div>
-      $$P(r) = L(r) = r\left(\frac{\pi}{2} - 2\arccos\frac{1}{r}\right).$$
-    </div>
-    <figure>
-      <canvas id="fig-p1-geom" height="520" aria-label="第(i)问单位正方形内圆弧长度两段情况"></canvas>
-      <figcaption>上：$0 &lt; r \le 1$，四分之一圆弧全在正方形内，弧长 $(\pi/2)r$。下：$1 &lt; r &lt; \sqrt{2}$，红色虚线部分超出正方形被截掉，只剩中间橙色圆弧。</figcaption>
-    </figure>
-  </div>
+      <h1>ME6602 Computer Simulation Methods in Science and Engineering</h1>
+    </header>
 
-  <h3 id="p1-s3">3. 从 $P(r)$ 换算回 $P(c)$ <a class="back-link" href="#sol-1-s3" aria-label="返回解答：换算回 P(c)">↑ 解答</a></h3>
-  <div class="row">
-    <div>
-      <p>同一个薄圆环，写成距离是 $[r,\ r+dr]$，写成 $c = r^2$ 是 $[c,\ c+dc]$。两边微分得 $dc = 2r\,dr$，即 $dr = \dfrac{dc}{2r}$。由概率相等 $P(c)\,dc = P(r)\,dr$，只需把上面两段的 $P(r)$ <strong>除以 $2r$</strong>：<button type="button" class="qa-btn" data-qa="qa-p1-2r" aria-expanded="false" aria-label="疑问：为什么除以 2r 就能得到 P(c)？">?</button></p>
-      <div class="qa-box" id="qa-p1-2r" role="dialog" aria-label="为什么除以 2r 就能得到 P(c)？" hidden>
-        <div class="qa-head"><span>为什么除以 $2r$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>区间 $[r, r+dr]$ 换成 $c = r^2$ 后，区间宽度变成了 $dc = 2r\,dr$（变为原来的 $2r$ 倍），但装在里面的总概率不变，所以“单位长度上的密度”要变为原来的 $1/(2r)$。</p>
+    <section aria-label="题型分类">
+      <div class="type-grid">
+        <a class="type-card-link" href="type-01-fdm-laplace-sor.html">
+          <article class="type-card">
+            <div class="type-card-head">
+              <span class="badge badge-marks">Type 1</span>
+            </div>
+            <img class="type-card-shot" src="assets/preview_type01.png" alt="Type 1 示例原题（25-26 Q1）" width="1452" height="1860" decoding="async">
+          </article>
+        </a>
+        <a class="type-card-link" href="type-02-spectral-dft.html">
+          <article class="type-card">
+            <div class="type-card-head">
+              <span class="badge badge-marks">Type 2</span>
+            </div>
+            <img class="type-card-shot" src="assets/preview_type02.png" alt="Type 2 示例原题（25-26 Q2(a)）" width="1446" height="502" decoding="async">
+          </article>
+        </a>
+        <a class="type-card-link" href="type-03-fem-triangular-interpolation.html">
+          <article class="type-card">
+            <div class="type-card-head">
+              <span class="badge badge-marks">Type 3</span>
+            </div>
+            <img class="type-card-shot" src="assets/preview_type03.png" alt="Type 3 示例原题（25-26 Q2(b)）" width="1446" height="1347" loading="lazy" decoding="async">
+          </article>
+        </a>
+        <a class="type-card-link" href="type-04-mc-sampling-integration.html">
+          <article class="type-card">
+            <div class="type-card-head">
+              <span class="badge badge-marks">Type 4</span>
+            </div>
+            <img class="type-card-shot" src="assets/preview_type04.png" alt="Type 4 示例原题（24-25 Q3(a)）" width="1441" height="379" loading="lazy" decoding="async">
+          </article>
+        </a>
+        <a class="type-card-link" href="type-05-mc-potts-model.html">
+          <article class="type-card">
+            <div class="type-card-head">
+              <span class="badge badge-marks">Type 5</span>
+            </div>
+            <img class="type-card-shot" src="assets/preview_type05.png" alt="Type 5 示例原题（25-26 Q3(b)）" width="1452" height="1463" loading="lazy" decoding="async">
+          </article>
+        </a>
+        <a class="type-card-link" href="type-06-md-reduced-units.html">
+          <article class="type-card">
+            <div class="type-card-head">
+              <span class="badge badge-marks">Type 6</span>
+            </div>
+            <img class="type-card-shot" src="assets/preview_type06.png" alt="Type 6 示例原题（24-25 Q4(a)）" width="1435" height="621" loading="lazy" decoding="async">
+          </article>
+        </a>
+        <a class="type-card-link" href="type-07-md-cell-linked-list.html">
+          <article class="type-card">
+            <div class="type-card-head">
+              <span class="badge badge-marks">Type 7</span>
+            </div>
+            <img class="type-card-shot" src="assets/preview_type07.png" alt="Type 7 示例原题（25-26 Q4(b)）" width="1446" height="736" loading="lazy" decoding="async">
+          </article>
+        </a>
+        <a class="type-card-link" href="type-08-md-npt-andersen.html">
+          <article class="type-card">
+            <div class="type-card-head">
+              <span class="badge badge-marks">Type 8</span>
+            </div>
+            <img class="type-card-shot" src="assets/preview_type08.png" alt="Type 8 示例原题（25-26 Q4(c)）" width="1446" height="766" loading="lazy" decoding="async">
+          </article>
+        </a>
       </div>
-      <p>· <strong>当 $0 &lt; c \le 1$ 时：</strong></p>
-      $$P(c) = \frac{\frac{\pi}{2}r}{2r} = \frac{\pi}{4}.$$
-      <p>（$P(r)$ 里的 $r$ 恰好被 $2r$ 约掉了，因此圆内 $P(c)$ 变成一段平直的常数！）</p>
-      <p>· <strong>当 $1 &lt; c &lt; 2$ 时：</strong></p>
-      $$P(c) = \frac{r\left(\frac{\pi}{2} - 2\arccos\frac{1}{r}\right)}{2r} = \frac{\pi}{4} - \arccos\left(\frac{1}{\sqrt{c}}\right).$$
-    </div>
-    <figure>
-      <canvas id="fig-p1-curves" height="520" aria-label="P(r) 与 P(c) 密度曲线及直方图验证"></canvas>
-      <figcaption>上：距离密度 $P(r)$，先线性上升到 $r=1$ 再下降到 $\sqrt{2}$。下：除以 $2r$ 后的 $P(c)$ 曲线，叠加 2 万个随机点 $c=a^2+b^2$ 的直方图验证。</figcaption>
-    </figure>
-  </div>
+    </section>
 
-  <h3 id="p1-s4">4. 第 (i) 问结果 <a class="back-link" href="#sol-1-s4" aria-label="返回解答：第(i)问归一化检验">↑ 解答</a></h3>
-  $$P(c) = \begin{cases} \dfrac{\pi}{4}, &amp; 0 &lt; c \le 1 \\[6pt] \dfrac{\pi}{4} - \arccos\!\left(\dfrac{1}{\sqrt{c}}\right), &amp; 1 &lt; c &lt; 2 \\[6pt] 0, &amp; \text{其他} \end{cases}$$
-  <p>检验归一化：<button type="button" class="qa-btn" data-qa="qa-p1-norm" aria-expanded="false" aria-label="疑问：第二段怎么积分？">?</button></p>
-  <div class="qa-box" id="qa-p1-norm" role="dialog" aria-label="第二段怎么积分？" hidden>
-    <div class="qa-head"><span>第二段 $\int_1^2 \arccos(1/\sqrt{c})\,dc$ 怎么算？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-    <p>令 $u = \arccos(c^{-1/2})$，即 $c = \sec^2 u$，当 $c$ 从 $1$ 走到 $2$ 时 $u$ 从 $0$ 走到 $\frac{\pi}{4}$。分部积分得 $\int_0^{\pi/4} u\,d(\sec^2 u) = [u\sec^2 u]_0^{\pi/4} - \int_0^{\pi/4} \sec^2 u\,du = \frac{\pi}{2} - 1$，于是第二段积分是 $\frac{\pi}{4} - (\frac{\pi}{2} - 1) = 1 - \frac{\pi}{4}$。</p>
-  </div>
-  $$\int_0^1 \frac{\pi}{4}\,dc + \int_1^2 \left[\frac{\pi}{4} - \arccos\!\left(\frac{1}{\sqrt{c}}\right)\right]dc = \frac{\pi}{4} + \left(1 - \frac{\pi}{4}\right) = 1.$$
-
-  <h2 id="detail-2">分步图文详解 · 第 (ii) 问：$n$ 和 $m$ 的归一化概率分布</h2>
-
-  <h3 id="p2-s1">1. 式子 $m$ 为什么也是随机变量 <a class="back-link" href="#sol-2" aria-label="返回解答：第(ii)问解答开头">↑ 解答</a></h3>
-  <p>如果 $a$ 和 $b$ 是固定的数，比如 $a = 0.4,\ b = 0.3$，算出来的 $m$ 也是一个固定的值，谈不上概率。但这里 $a$ 和 $b$ 是随机抽出来的。可以把 $m$ 的公式想成一台加工机器：每次随机抓一对 $(a, b)$ 放进去，机器按公式算出一个 $m$。重复抽很多次，就得到一系列不同的 $m$ 值。所以 $m$ 本身也是一个随机变量。</p>
-  <p>和第 (i) 问里的 $P(c)$ 一样，$P(m)$ 是概率密度函数（而不是某一点的概率）：<button type="button" class="qa-btn" data-qa="qa-pdm" aria-expanded="false" aria-label="疑问：为什么说 P(m) 是密度，且必须乘以 dm？">?</button> <button type="button" class="qa-btn" data-qa="qa-term" aria-expanded="false" aria-label="疑问：密度为什么叫“分布函数”？">?</button></p>
-  <div class="qa-box" id="qa-pdm" role="dialog" aria-label="P(m) 不就是概率吗？" hidden>
-    <div class="qa-head"><span>$P(m)$ 不就是概率吗？为什么还要乘以 $dm$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-    <p>连续变量恰好取到某一个精确值的概率是 $0$，只能问“落在某个窄区间里的概率”。用第 (i) 问的结果举个例子：$c = 0.5$ 处的密度 $P(0.5) = \pi/4 \approx 0.785$，所以 $c$ 落在 $[0.50,\ 0.51]$ 内的概率约是 $0.785 \times 0.01 \approx 0.00785$。同样地，求 $m$ 也必须用密度乘以宽度 $dm$ 才得到区间概率。</p>
-  </div>
-  <div class="qa-box" id="qa-term" role="dialog" aria-label="密度为什么叫分布函数？" hidden>
-    <div class="qa-head"><span>密度为什么叫“分布函数”？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-    <p>数学里“分布函数”常指累积分布 $F(m) = \Pr(M \le m)$，而 $P(m)$ 叫概率密度函数。物理类试卷习惯把 $P(m)$ 也叫 probability distribution function。题目说 normalized 也说明它指的是密度，因为只有密度才需要归一化。</p>
-  </div>
-  $$\Pr\big(m \text{ 落在 } [m,\ m + dm] \text{ 内}\big) = P(m)\,dm.$$
-
-  <h3 id="p2-s2">2. 舍弃无效点与重新归一化 <a class="back-link" href="#sol-2-s2" aria-label="返回解答：有效域与条件归一化">↑ 解答</a></h3>
-  <p>和第 (i) 问一样，归一化要求所有可能情况的总概率（曲线下面积）等于 $1$。但到了第 (ii) 问，遇到了一个新情况：根号里是 $-2\ln c / c$。当 $c &gt; 1$ 时 $\ln c &gt; 0$，根号内为负，$m$ 和 $n$ 不是实数。只有落在四分之一单位圆内（$c &lt; 1$）的点能算出实数，这部分面积是 $\pi/4 \approx 78.5\%$；其余约 $21.5\%$ 的点只能丢掉（$c = 1$ 的概率为零，一并丢掉）。</p>
-  <div class="row">
-    <div>
-      <p>如果不把这丢掉的 $21.5\%$ 补回来，算出来的总概率就只有 $\pi/4$ 而不是 $1$。所以“归一化”在这里有两层含义：</p>
-      <p>· <strong>第一步就补回总面积</strong>：只在能算出实数的四分之一圆（$c &lt; 1$）里求分布，把总概率从 $\pi/4$ 放大回 $1$（即除以 $\pi/4$）；</p>
-      <p>· <strong>保证最终积分等于 $1$</strong>：推出来的 $P(n)$ 和 $P(m)$ 系数已经包含这一放大，在 $(0, +\infty)$ 上总积分恰好为 $1$。</p>
-    </div>
-    <figure>
-      <canvas id="fig-accept" height="300" aria-label="单位正方形内被保留和被舍弃的点"></canvas>
-      <figcaption>绿色点 $c &lt; 1$，能算出实数 $n, m$；红色点 $c \ge 1$，根号内为负，被舍弃。</figcaption>
-    </figure>
-  </div>
-
-  <h3 id="p2-s3">3. $n$ 和 $m$ 在几何上做了什么 <a class="back-link" href="#sol-2-s3" aria-label="返回解答：极坐标表示与一一对应">↑ 解答</a></h3>
-  <div class="row">
-    <div>
-      <p>题目的公式把每一对 $(a, b)$ 算成一对 $(n, m)$。把 $(a, b)$ 看成原平面上的输入点，把 $(n, m)$ 看成新平面上的输出点，这个从输入点到输出点的对应关系就叫变换。<button type="button" class="qa-btn" data-qa="qa-planes" aria-expanded="false" aria-label="疑问：原平面、新平面、新点 (n, m) 都是什么？">?</button></p>
-      <div class="qa-box" id="qa-planes" role="dialog" aria-label="原平面、新平面、新点是什么？" hidden>
-        <div class="qa-head"><span>“原平面”“新平面”“新点 $(n, m)$”都是什么？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>$n$ 和 $m$ 总是由同一对 $(a, b)$ 同时算出来的，所以可以把 $(n, m)$ 也看成一个点，画在另一张平面图上。这样每抽一次随机数，就同时得到两个点：</p>
-        <p>· 原平面里的输入点 $(a, b)$，横轴是 $a$，纵轴是 $b$；</p>
-        <p>· 新平面里的输出点 $(n, m)$，横轴是 $n$，纵轴是 $m$。</p>
-        <p>“新点 $(n, m)$”指的就是这个输出点。“变换”就是题目给的公式本身，不是另外引入的东西。于是整道题可以换一种说法：输入点在原平面的四分之一圆内均匀分布，问输出点在新平面里怎样分布。</p>
+    <section class="matrix-section" aria-label="考题分布矩阵">
+      <div tabindex="0" role="region" aria-label="考题分布矩阵" class="table-wrapper">
+        <table class="matrix-table" aria-label="22-23 至 25-26 考题分布矩阵">
+          <thead>
+            <tr>
+              <th scope="col">题型页面</th>
+              <th scope="col">22-23</th>
+              <th scope="col">23-24</th>
+              <th scope="col">24-25</th>
+              <th scope="col">25-26</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="type-01-fdm-laplace-sor.html">Type 1</a></th>
+              <td><a class="matrix-link" href="type-01-fdm-laplace-sor.html#q-22-23-q1" aria-label="Type 1 22-23 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-01-fdm-laplace-sor.html#q-23-24-q1" aria-label="Type 1 23-24 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-01-fdm-laplace-sor.html#q-24-25-q1" aria-label="Type 1 24-25 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-01-fdm-laplace-sor.html#q-25-26-q1" aria-label="Type 1 25-26 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="type-02-spectral-dft.html">Type 2</a></th>
+              <td class="cell-empty">—</td>
+              <td><a class="matrix-link" href="type-02-spectral-dft.html#q-23-24-q2a" aria-label="Type 2 23-24 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-02-spectral-dft.html#q-24-25-q2a" aria-label="Type 2 24-25 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-02-spectral-dft.html#q-25-26-q2a" aria-label="Type 2 25-26 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="type-03-fem-triangular-interpolation.html">Type 3</a></th>
+              <td><a class="matrix-link" href="type-03-fem-triangular-interpolation.html#q-22-23-q2" aria-label="Type 3 22-23 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-03-fem-triangular-interpolation.html#q-23-24-q2b" aria-label="Type 3 23-24 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-03-fem-triangular-interpolation.html#q-24-25-q2b" aria-label="Type 3 24-25 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-03-fem-triangular-interpolation.html#q-25-26-q2b" aria-label="Type 3 25-26 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="type-04-mc-sampling-integration.html">Type 4</a></th>
+              <td><a class="matrix-link" href="type-04-mc-sampling-integration.html#q-22-23-q3a" aria-label="Type 4 22-23 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-04-mc-sampling-integration.html#q-23-24-q3a" aria-label="Type 4 23-24 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-04-mc-sampling-integration.html#q-24-25-q3a" aria-label="Type 4 24-25 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-04-mc-sampling-integration.html#q-25-26-q3a" aria-label="Type 4 25-26 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="type-05-mc-potts-model.html">Type 5</a></th>
+              <td><a class="matrix-link" href="type-05-mc-potts-model.html#q-22-23-q3b" aria-label="Type 5 22-23 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-05-mc-potts-model.html#q-23-24-q3b" aria-label="Type 5 23-24 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-05-mc-potts-model.html#q-24-25-q3b" aria-label="Type 5 24-25 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-05-mc-potts-model.html#q-25-26-q3b" aria-label="Type 5 25-26 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="type-06-md-reduced-units.html">Type 6</a></th>
+              <td><a class="matrix-link" href="type-06-md-reduced-units.html#q-22-23-q4a" aria-label="Type 6 22-23 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-06-md-reduced-units.html#q-23-24-q4a" aria-label="Type 6 23-24 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-06-md-reduced-units.html#q-24-25-q4a" aria-label="Type 6 24-25 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-06-md-reduced-units.html#q-25-26-q4a" aria-label="Type 6 25-26 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="type-07-md-cell-linked-list.html">Type 7</a></th>
+              <td><a class="matrix-link" href="type-07-md-cell-linked-list.html#q-22-23-q4b" aria-label="Type 7 22-23 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-07-md-cell-linked-list.html#q-23-24-q4b" aria-label="Type 7 23-24 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-07-md-cell-linked-list.html#q-24-25-q4b" aria-label="Type 7 24-25 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-07-md-cell-linked-list.html#q-25-26-q4b" aria-label="Type 7 25-26 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="type-08-md-npt-andersen.html">Type 8</a></th>
+              <td><a class="matrix-link" href="type-08-md-npt-andersen.html#q-22-23-q4c" aria-label="Type 8 22-23 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-08-md-npt-andersen.html#q-23-24-q4c" aria-label="Type 8 23-24 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-08-md-npt-andersen.html#q-24-25-q4c" aria-label="Type 8 24-25 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+              <td><a class="matrix-link" href="type-08-md-npt-andersen.html#q-25-26-q4c" aria-label="Type 8 25-26 原题"><svg class="link-icon" width="18" height="18" aria-hidden="true"><use href="#icon-link"></use></svg></a></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <p>沿用第 (i) 问定义的距离 $r$，再补上方向角 $\theta$ 来写出极坐标：<button type="button" class="qa-btn" data-qa="qa-polar" aria-expanded="false" aria-label="疑问：极坐标是又一个平面吗？">?</button></p>
-      <div class="qa-box" id="qa-polar" role="dialog" aria-label="极坐标是又一个平面吗？" hidden>
-        <div class="qa-head"><span>$(r, \theta)$ 是又一个平面吗？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>不是。描述平面上一个点的位置有两种方式：直角坐标（横坐标、纵坐标），或者极坐标（到原点的距离、方向角）。极坐标只是同一张图换一种描述方式。所以一共只有两个平面、四组坐标：</p>
-        <p>· 原平面：直角坐标 $(a, b)$，极坐标 $(r, \theta)$，$a = r\cos\theta,\ b = r\sin\theta$；</p>
-        <p>· 新平面：直角坐标 $(n, m)$，极坐标 $(R, \varphi)$，$n = R\cos\varphi,\ m = R\sin\varphi$。</p>
-        <p>下面会看到 $\varphi = \theta$，所以新平面也直接用 $\theta$。</p>
-      </div>
-      $$a = r\cos\theta, \qquad b = r\sin\theta, \qquad r^2 = a^2 + b^2 = c.$$
-      <p>把 $c = r^2$ 代入题目的公式：</p>
-      $$n = a\sqrt{-2\,\frac{\ln r^2}{r^2}} = \frac{a}{r}\sqrt{-4\ln r} = \sqrt{-4\ln r}\,\cos\theta$$
-      $$m = b\sqrt{-2\,\frac{\ln r^2}{r^2}} = \frac{b}{r}\sqrt{-4\ln r} = \sqrt{-4\ln r}\,\sin\theta$$
-      <p>这说明变换只做了一件事：方向 $\theta$ 不变，只把到原点的距离从 $r$ 换成<button type="button" class="qa-btn" data-qa="qa-R" aria-expanded="false" aria-label="疑问：R 是从哪里冒出来的？">?</button></p>
-      <div class="qa-box" id="qa-R" role="dialog" aria-label="R 是从哪里冒出来的？" hidden>
-        <div class="qa-head"><span>$R = \sqrt{-2\ln c}$ 是从哪里冒出来的？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>它不是额外做的变换，只是给输出点到原点的距离起了个名字，然后把它算出来。先看方向：</p>
-        $$\frac{m}{n} = \frac{b}{a}, \qquad n, m, a, b &gt; 0 \quad\Longrightarrow\quad \text{输出点与输入点方向相同}.$$
-        <p>再看距离：</p>
-        $$R^2 = n^2 + m^2 = (a^2 + b^2)\cdot\left(-2\,\frac{\ln c}{c}\right) = -2\ln c.$$
-        <p>用直角坐标看，题目的公式把 $a, b$ 搅在一起；用极坐标看，它只改距离、不改方向。这就是后面改用极坐标计算的原因：只需要处理“距离”一个量。</p>
-      </div>
-      $$R = \sqrt{-4\ln r} = \sqrt{-2\ln c}.$$
-      <p>$r \to 0$ 时 $R \to +\infty$；$r = 1$ 时 $R = 0$；$r &gt; 1$ 时根号内为负，没有实数解。越靠近原点的输入点，输出点被推得越远；靠近单位圆边上的输入点，输出点被拉到原点附近。输出点的极坐标就是 $(R, \theta)$，所以 $R^2 = n^2 + m^2$。输入点与输出点一一对应。<button type="button" class="qa-btn" data-qa="qa-bij" aria-expanded="false" aria-label="疑问：为什么一一对应？">?</button></p>
-      <div class="qa-box" id="qa-bij" role="dialog" aria-label="为什么一一对应？" hidden>
-        <div class="qa-head"><span>为什么输入点与输出点一一对应？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>方向不变；距离方面，$r$ 越大 $R$ 越小，一个 $r$ 只对应一个 $R$，反过来 $r = e^{-R^2/4}$ 也只有一个。所以一个输入点只对应一个输出点，一个输出点也只来自一个输入点。后面的第 1 步说“两块的概率相等”就依赖这一点。</p>
-      </div>
-      <p>这就是 Marsaglia 极坐标法。它和 Box–Muller 变换 $x = \sqrt{-2\ln u_1}\cos(2\pi u_2)$ 本质相同，只是用 $a/r$、$b/r$ 代替了 $\cos\theta$、$\sin\theta$，所以不用计算三角函数。标准做法取 $a, b \in (-1, 1)$，后面会推导出它产生全正态分布；本题限制 $a, b \in (0, 1)$，因此 $n, m$ 恒为正，最终会得到只取正半轴的半正态分布。</p>
-    </div>
-    <figure>
-      <canvas id="fig-map" height="520" aria-label="同一方向上三个输入点与对应输出点"></canvas>
-      <figcaption>上：原平面中同一方向上的三个输入点，到原点的距离为 $r$。下：新平面中对应的三个输出点，方向相同，距离变为 $R = \sqrt{-4\ln r}$。$r$ 越小，$R$ 越大。</figcaption>
-    </figure>
-  </div>
-
-  <h3 id="p2-s4">4. 为什么不直接求 $P(m)$ <a class="back-link" href="#sol-2-s5" aria-label="返回解答：原平面扇环的概率">↑ 解答</a></h3>
-  <div class="row">
-    <div>
-      <p>在第 (i) 问里，$c = r^2$ 只随一个变量 $r$ 变化，所以可以直接写 $P(c)\,dc = P(r)\,dr$。但这里 $m$ 同时由两个随机数 $a, b$ 决定。在原平面上，所有让 $m$ 落在 $[m, m + dm]$ 内的输入点组成一条弯曲的带子，直接求它的面积很麻烦。</p>
-      <p>题目同时给了 $m$ 的搭档 $n$，这提供了一条更好走的路：</p>
-      <p>1. 先求输出点 $(n, m)$ 落在小方格 $[n, n + dn] \times [m, m + dm]$ 内的概率 $P(n, m)\,dn\,dm$；<button type="button" class="qa-btn" data-qa="qa-2d" aria-expanded="false" aria-label="疑问：二维密度 P(n, m) 是什么意思？">?</button></p>
-      <div class="qa-box" id="qa-2d" role="dialog" aria-label="二维密度是什么意思？" hidden>
-        <div class="qa-head"><span>二维密度 $P(n, m)$ 是什么意思？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>和一维完全类似：$P(n, m)$ 是新平面上“单位面积上的概率”。输出点落在一个面积为 $dA$ 的小块里的概率等于 $P(n, m)\,dA$。小块取成小方格 $[n, n + dn] \times [m, m + dm]$ 时，$dA = dn\,dm$。</p>
-      </div>
-      <p>2. 再把所有可能的 $n$ 积分掉，就得到只管 $m$、不管 $n$ 的概率 $P(m)\,dm$。</p>
-      <p>下面分三步完成。</p>
-    </div>
-    <figure>
-      <canvas id="fig-band" height="300" aria-label="(a,b) 平面中使 0.8 ≤ m < 0.9 的区域"></canvas>
-      <figcaption>原平面中满足 $0.8 \le m &lt; 0.9$ 的输入点。它是一条弯曲的带子，面积不好直接算。</figcaption>
-    </figure>
-  </div>
-
-  <h3 id="p2-s5">5. 第 1 步：原平面上一小块的概率 <a class="back-link" href="#sol-2-s5" aria-label="返回解答：原平面扇环的概率">↑ 解答</a></h3>
-  <div class="row">
-    <div>
-      <p>依据是概率守恒：新平面里一小块的概率，等于原平面里与它对应的那一小块的概率。<button type="button" class="qa-btn" data-qa="qa-conserve" aria-expanded="false" aria-label="疑问：为什么两块的概率相等？第 1、2 步在做什么？">?</button></p>
-      <div class="qa-box" id="qa-conserve" role="dialog" aria-label="为什么两块的概率相等？" hidden>
-        <div class="qa-head"><span>为什么两块的概率相等？第 1、2 步在做什么？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>输入点与输出点一一对应，所以新平面里的每个小块，在原平面里都有唯一一块与之对应。输出点落进新小块，当且仅当输入点落进对应的原小块，所以两块的概率相等。</p>
-        <p>目标是求新小块的概率。原小块的概率好算，因为输入点是均匀分布的。所以第 1 步先算原小块的概率，第 2 步再把结果改用新平面的坐标来写。</p>
-      </div>
-      <p>在原平面上，有效区域是四分之一单位圆，面积 $\pi/4$。归一化后的概率密度是<button type="button" class="qa-btn" data-qa="qa-4pi" aria-expanded="false" aria-label="疑问：为什么是 4/π？">?</button></p>
-      <div class="qa-box" id="qa-4pi" role="dialog" aria-label="为什么是 4/π？" hidden>
-        <div class="qa-head"><span>为什么是 $4/\pi$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>保留下来的输入点在四分之一圆内均匀分布，所以密度是一个常数。常数乘以面积 $\pi/4$ 必须等于总概率 $1$，所以这个常数是 $1/(\pi/4) = 4/\pi$。</p>
-      </div>
-      $$p(a, b \mid c &lt; 1) = \frac{1}{\pi/4} = \frac{4}{\pi}, \qquad a, b &gt; 0,\ a^2 + b^2 &lt; 1.$$
-      <p>用极坐标描述，取一小块扇环<button type="button" class="qa-btn" data-qa="qa-sector" aria-expanded="false" aria-label="疑问：为什么取扇环，不取小方格？">?</button>，它的面积是 $r\,dr\,d\theta$<button type="button" class="qa-btn" data-qa="qa-area" aria-expanded="false" aria-label="疑问：扇环面积为什么是 r dr dθ？">?</button>，所以它装的概率是</p>
-      <div class="qa-box" id="qa-sector" role="dialog" aria-label="为什么取扇环？" hidden>
-        <div class="qa-head"><span>为什么取扇环，不取小方格？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>变换只改距离、不改方向。所以“距离在 $[r, r + dr]$、方向在 $[\theta, \theta + d\theta]$”的扇环，正好对应新平面里“距离在 $[R, R + dR]$、方向在同一个 $[\theta, \theta + d\theta]$”的扇环，两边都容易算面积。如果取小方格，它在新平面里的像是弯曲的形状，不好算。</p>
-      </div>
-      <div class="qa-box" id="qa-area" role="dialog" aria-label="扇环面积为什么是 r dr dθ？" hidden>
-        <div class="qa-head"><span>扇环面积为什么是 $r\,dr\,d\theta$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>很薄的扇环可以近似看成小矩形：径向的边长是厚度 $dr$，沿圆弧方向的边长是弧长 $r\,d\theta$（半径乘以角度）。两者相乘就是面积。</p>
-      </div>
-      $$\frac{4}{\pi}\, r\,dr\,d\theta = \big(2r\,dr\big)\cdot\left(\frac{2}{\pi}\,d\theta\right).$$
-      <p>右边的拆分说明：方向 $\theta$ 在 $(0, \pi/2)$ 上均匀，密度 $2/\pi$；距离 $r$ 的密度是 $2r$，越靠外的圆弧越长，接住的点越多；两者互不相关。</p>
-    </div>
-    <figure>
-      <canvas id="fig-element" height="520" aria-label="原平面的扇环与它在新平面中的像"></canvas>
-      <figcaption>上：原平面中的一小块扇环，厚度 $dr$，张角 $d\theta$。下：它在新平面中对应的扇环，张角不变，厚度变为 $dR$。输入点落在上面这块，当且仅当输出点落在下面这块，所以两块的概率相同。</figcaption>
-    </figure>
-  </div>
-
-  <h3 id="p2-s6">6. 第 2 步：换成新平面的坐标 <a class="back-link" href="#sol-2-s6" aria-label="返回解答：换元求联合密度 P(n, m)">↑ 解答</a></h3>
-  <div class="row">
-    <div>
-      <p>新小块与原小块方向相同，距离满足 $R = \sqrt{-4\ln r}$。反解出旧距离：</p>
-      $$R^2 = -4\ln r \quad\Longrightarrow\quad r = e^{-R^2/4}.$$
-      <p>求微分，看原扇环的厚度 $|dr|$ 对应新扇环的厚度 $dR$：<button type="button" class="qa-btn" data-qa="qa-abs" aria-expanded="false" aria-label="疑问：为什么要加绝对值？">?</button></p>
-      <div class="qa-box" id="qa-abs" role="dialog" aria-label="为什么要加绝对值？" hidden>
-        <div class="qa-head"><span>为什么要加绝对值？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>$r$ 增大时 $R$ 减小，所以 $dr$ 与 $dR$ 符号相反。但厚度和概率都是正数，这里只关心厚度的大小，所以取绝对值。</p>
-      </div>
-      $$|dr| = \frac{R}{2}\, e^{-R^2/4}\, dR.$$
-      <p>把 $r$ 和 $|dr|$ 代入第 1 步的概率：</p>
-      $$\begin{aligned}
-        \frac{4}{\pi}\, r\,|dr|\,d\theta
-        &amp;= \frac{4}{\pi}\cdot e^{-R^2/4}\cdot \frac{R}{2}\, e^{-R^2/4}\, dR\, d\theta \\
-        &amp;= \frac{2}{\pi}\, e^{-R^2/2}\,\big(R\,dR\,d\theta\big).
-      \end{aligned}$$
-      <p>括号里的 $R\,dR\,d\theta$ 正是新扇环的面积，而 $R^2 = n^2 + m^2$。于是<button type="button" class="qa-btn" data-qa="qa-read" aria-expanded="false" aria-label="疑问：为什么凑出 R dR dθ 就能读出 P(n, m)？">?</button></p>
-      <div class="qa-box" id="qa-read" role="dialog" aria-label="为什么能读出 P(n, m)？" hidden>
-        <div class="qa-head"><span>为什么凑出 $R\,dR\,d\theta$ 就能读出 $P(n, m)$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>按第 1 步同样的道理，新扇环的面积是 $dA = R\,dR\,d\theta$。按二维密度的定义，新小块的概率 $= P(n, m) \times dA$。上式左边是这块的概率，右边写成了“某个函数 $\times\ dA$”，那个函数就是 $P(n, m)$。</p>
-        <p>只看距离也能检查：对 $\theta$ 积分后，$r$ 的密度 $2r$ 变成 $R$ 的密度 $R\,e^{-R^2/2}$，满足 $2r\,|dr| = R\,e^{-R^2/2}\,dR$，即同一个圆环在两边的概率相等，见右图。</p>
-      </div>
-      $$P(n, m)\,dn\,dm = \frac{2}{\pi}\, e^{-(n^2 + m^2)/2}\, dn\,dm, \qquad n, m &gt; 0.$$
-      <p>这一步等价于计算雅可比行列式 $P(n, m) = p(a, b)\left|\det \dfrac{\partial(a, b)}{\partial(n, m)}\right|$，但用极坐标微元 $r\,dr\,d\theta \to R\,dR\,d\theta$ 更快，也不容易算错。</p>
-    </div>
-    <figure>
-      <canvas id="fig-radial" height="420" aria-label="距离 r 的密度与距离 R 的密度"></canvas>
-      <figcaption>上：$r$ 的密度 $2r$。下：$R$ 的密度 $R\,e^{-R^2/2}$（已对 $\theta$ 积分）。橙色对应第 1 步所取的半径区间 $r \in [0.55, 0.65]$（对 $\theta$ 从 $0$ 积到 $\pi/2$ 后代表整个圆环，而不是 $10^\circ$ 的小扇环），两段面积都等于 $0.65^2 - 0.55^2 = 0.120$，这就是概率守恒。</figcaption>
-    </figure>
-  </div>
-
-  <h3 id="p2-s7">7. 第 3 步：把 $n$ 积分掉 <a class="back-link" href="#sol-2-s7" aria-label="返回解答：对 n 积分求边缘密度 P(m)">↑ 解答</a></h3>
-  <div class="row">
-    <div>
-      <p>$m$ 落在 $[m, m + dm]$ 内的概率 $P(m)\,dm$，等于横跨整个 $n \in (0, +\infty)$、高度固定为 $dm$ 的长条上所有小方格的概率之和（把长条沿 $n$ 切开并求和，只留 $m$）：<button type="button" class="qa-btn" data-qa="qa-marg" aria-expanded="false" aria-label="疑问：为什么 P(m) dm 等于积分，为什么对 n 积分？">?</button></p>
-      <div class="qa-box" id="qa-marg" role="dialog" aria-label="为什么 P(m) dm 等于积分，为什么对 n 积分？" hidden>
-        <div class="qa-head"><span>为什么 $P(m)\,dm = \int P(n, m)\,dn\,dm$？为什么对 $n$ 积分？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p><strong>1. 为什么等于这个积分？</strong></p>
-        <p>“$m$ 落在 $[m, m + dm]$ 内”只卡住纵坐标，不管横坐标 $n$ 在哪，所以它就是右图上方整条橙色横条的总概率。把横条沿横轴切成一排互不重叠的小方格，每格面积 $dn\,dm$，概率是 $P(n, m)\,dn\,dm$。整条长条的概率等于所有小格概率之和，切细取极限就是 $\int_0^{+\infty} P(n, m)\,dn\,dm$。</p>
-        <p>式子右边虽然有两个微分号，但只有一个积分号——因为 $dm$ 是长条统一固定的高度，没有参与积分，真正沿横条累加的是 $dn$。把 $dm$ 提到积分外写成 $\big(\int_0^{+\infty} P(n, m)\,dn\big)\,dm$，左右就完全对等了。</p>
-        <p><strong>2. 为什么是对 $n$ 积分（而不是对 $m$）？</strong></p>
-        <p>因为这里要求的是 $P(m)$，$m$ 被钉死在 $[m, m + dm]$ 这一段高度里，长条内能自由变化的只有 $n$（$a &gt; 0 \implies n \in (0, +\infty)$）。把 $n$ 的所有可能取值加总消掉，结果里才只剩 $m$。求 $P(n)$ 时反过来：把 $n$ 钉死成竖条，对 $m$ 从 $0$ 积到 $+\infty$。</p>
-      </div>
-      $$P(m)\,dm = \int_{0}^{+\infty} P(n, m)\,dn\,dm = \int_{0}^{+\infty} \frac{2}{\pi}\, e^{-(n^2 + m^2)/2}\, dn\; dm.$$
-      <p>把只和 $m$ 有关的因子提到积分号外：</p>
-      $$P(m)\,dm = \left(\frac{2}{\pi}\, e^{-m^2/2}\, dm\right) \int_0^{+\infty} e^{-n^2/2}\, dn.$$
-      <p>代入高斯积分 $\displaystyle\int_0^{+\infty} e^{-n^2/2}\, dn = \sqrt{\frac{\pi}{2}}$：<button type="button" class="qa-btn" data-qa="qa-gauss" aria-expanded="false" aria-label="疑问：这个积分是怎么来的？">?</button></p>
-      <div class="qa-box" id="qa-gauss" role="dialog" aria-label="高斯积分是怎么来的？" hidden>
-        <div class="qa-head"><span>这个积分是怎么来的？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>记 $I = \int_0^{\infty} e^{-x^2/2}\,dx$。单独算 $I$ 算不出来，但 $I^2$ 可以写成第一象限上的二重积分，再用和第 1 步一样的极坐标面积 $R\,dR\,d\theta$：</p>
-        $$I^2 = \int_0^{\infty}\!\!\int_0^{\infty} e^{-(x^2 + y^2)/2}\,dx\,dy = \int_0^{\pi/2}\!\! d\theta \int_0^{\infty} e^{-R^2/2}\, R\,dR = \frac{\pi}{2},$$
-        <p>所以 $I = \sqrt{\pi/2}$。</p>
-      </div>
-      $$P(m)\,dm = \frac{2}{\pi}\sqrt{\frac{\pi}{2}}\; e^{-m^2/2}\, dm = \sqrt{\frac{2}{\pi}}\; e^{-m^2/2}\, dm.$$
-      <p>两边约去 $dm$ 即得 $P(m)$。把上面的积分改成对 $m$ 积分，同理得到 $P(n)$。</p>
-    </div>
-    <figure>
-      <canvas id="fig-strip" height="520" aria-label="P(n,m) 与横条积分得到 P(m)"></canvas>
-      <figcaption>上：$P(n, m)$ 的分布，颜色越深密度越大；橙色横条是 $m \in [1.0, 1.1]$，沿 $n$ 切成一个个小方格，每格概率是 $P(n,m)\,dn\,dm$。下：把横条里所有小方格沿 $n$ 全部加起来，就是 $P(m)$ 曲线下对应的一小条面积 $P(m)\,dm$。</figcaption>
-    </figure>
-  </div>
-
-  <h3 id="p2-s8">8. 结果 <a class="back-link" href="#sol-2-s8" aria-label="返回解答：第(ii)问结论与检验">↑ 解答</a></h3>
-  <div class="row">
-    <div>
-      $$P(n) = \begin{cases} \sqrt{\dfrac{2}{\pi}}\, e^{-n^2/2}, &amp; n &gt; 0 \\[6pt] 0, &amp; n \le 0 \end{cases}
-        \qquad
-        P(m) = \begin{cases} \sqrt{\dfrac{2}{\pi}}\, e^{-m^2/2}, &amp; m &gt; 0 \\[6pt] 0, &amp; m \le 0 \end{cases}$$
-      <p>$n \le 0$、$m \le 0$ 时密度为 $0$。<button type="button" class="qa-btn" data-qa="qa-neg" aria-expanded="false" aria-label="疑问：为什么 n ≤ 0 时为 0？">?</button></p>
-      <div class="qa-box" id="qa-neg" role="dialog" aria-label="为什么 n ≤ 0 时为 0？" hidden>
-        <div class="qa-head"><span>为什么 $n \le 0$ 时为 $0$？</span><button type="button" class="qa-close" aria-label="关闭">×</button></div>
-        <p>$a, b &gt; 0$，根号又不小于 $0$，所以算出来的 $n, m$ 不可能是负数，负半轴上没有概率。</p>
-      </div>
-      <p>检验归一化：</p>
-      $$\int_0^{\infty} \sqrt{\frac{2}{\pi}}\, e^{-n^2/2}\, dn = \sqrt{\frac{2}{\pi}}\cdot\sqrt{\frac{\pi}{2}} = 1.$$
-      <p>并且 $P(n, m) = P(n)\,P(m)$，说明 $n$ 和 $m$ 相互独立。它们服从半正态分布：标准正态分布 $\mathcal{N}(0, 1)$ 只保留正半轴，再乘以 $2$ 使总面积回到 $1$。所以系数是 $\sqrt{2/\pi}$，而不是全正态的 $1/\sqrt{2\pi}$。</p>
-    </div>
-    <figure>
-      <canvas id="fig-hist" height="260" aria-label="m 的实验直方图与半正态曲线对比"></canvas>
-      <figcaption>投掷 2 万对随机 $(a, b)$ 中落在 $c &lt; 1$ 内的约 $1.57$ 万个有效点算出的 $m$ 直方图（柱高 $=$ 落入该柱的有效样本比例 $\div$ 柱宽），橙色曲线是本节推导出的 $P(m)$。</figcaption>
-    </figure>
-  </div>
-</main>
-<script>
-(() => {
-  'use strict';
-
-  const COLORS = {
-    blue: '#2563eb',
-    orange: '#d97706',
-    green: '#16a34a',
-    red: '#dc2626',
-  };
-  const DARK_COLORS = {
-    blue: '#60a5fa',
-    orange: '#fbbf24',
-    green: '#4ade80',
-    red: '#f87171',
-  };
-  const records = [];
-  const darkMode = window.matchMedia('(prefers-color-scheme: dark)');
-  const TAU = Math.PI * 2;
-
-  function theme() {
-    const dark = darkMode.matches;
-    return {
-      text: dark ? '#ddd' : '#333',
-      grid: dark ? 'rgba(221,221,221,0.16)' : 'rgba(51,51,51,0.13)',
-      guide: dark ? 'rgba(221,221,221,0.45)' : 'rgba(51,51,51,0.38)',
-      colors: dark ? DARK_COLORS : COLORS,
-    };
-  }
-
-  function mulberry32(seed) {
-    return function random() {
-      let value = seed += 0x6d2b79f5;
-      value = Math.imul(value ^ (value >>> 15), value | 1);
-      value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
-      return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-
-  function getSize(canvas) {
-    let height = Number(canvas.dataset.cssHeight);
-    if (!Number.isFinite(height) || height <= 0) {
-      const heightAttribute = canvas.getAttribute('height');
-      height = Number(heightAttribute) || canvas.height || 1;
-      canvas.dataset.cssHeight = String(height);
-    }
-
-    canvas.style.height = `${height}px`;
-    canvas.style.width = '100%';
-    canvas.style.display = 'block';
-    const width = Math.max(240, Math.round(canvas.getBoundingClientRect().width));
-    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    const ctx = canvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, width, height);
-    return { ctx, width, height, dpr };
-  }
-
-  function squarePlot(width, height, top = 20, bottomPad = 43) {
-    const size = Math.max(40, Math.min(width - 80, height - top - bottomPad));
-    return {
-      left: (width - size) / 2,
-      top,
-      size,
-      right: (width + size) / 2,
-      bottom: top + size,
-    };
-  }
-
-  function stackedSquarePlot(width, cellTop, cellHeight) {
-    const size = Math.max(40, Math.min(width - 80, cellHeight - 48));
-    const top = cellTop + 12;
-    return {
-      left: (width - size) / 2,
-      top,
-      size,
-      right: (width + size) / 2,
-      bottom: top + size,
-    };
-  }
-
-  function mapPoint(plot, x, y, maxX, maxY = maxX) {
-    return {
-      x: plot.left + (x / maxX) * plot.size,
-      y: plot.bottom - (y / maxY) * plot.size,
-    };
-  }
-
-  function drawPixelLayer(ctx, plot, dpr, color, alphaAt) {
-    const pixelSize = Math.max(1, Math.round(plot.size * dpr));
-    const layer = document.createElement('canvas');
-    layer.width = pixelSize;
-    layer.height = pixelSize;
-    const layerCtx = layer.getContext('2d');
-    const image = layerCtx.createImageData(pixelSize, pixelSize);
-    const colorValue = Number.parseInt(color.slice(1), 16);
-    const red = (colorValue >> 16) & 255;
-    const green = (colorValue >> 8) & 255;
-    const blue = colorValue & 255;
-    const cssPixelSize = plot.size / pixelSize;
-
-    for (let y = 0; y < pixelSize; y += 1) {
-      for (let x = 0; x < pixelSize; x += 1) {
-        const alpha = alphaAt(x * cssPixelSize, y * cssPixelSize, cssPixelSize);
-        if (alpha <= 0) continue;
-        const offset = (y * pixelSize + x) * 4;
-        image.data[offset] = red;
-        image.data[offset + 1] = green;
-        image.data[offset + 2] = blue;
-        image.data[offset + 3] = Math.round(Math.min(1, alpha) * 255);
-      }
-    }
-
-    layerCtx.putImageData(image, 0, 0);
-    ctx.drawImage(layer, plot.left, plot.top, plot.size, plot.size);
-  }
-
-  function drawSquareAxes(ctx, plot, maxValue, xTicks, yTicks, xLabel, t) {
-    ctx.save();
-    ctx.lineWidth = 1;
-    ctx.font = '12px sans-serif';
-    ctx.fillStyle = t.text;
-    ctx.strokeStyle = t.grid;
-
-    yTicks.forEach((value) => {
-      const point = mapPoint(plot, 0, value, maxValue);
-      ctx.beginPath();
-      ctx.moveTo(plot.left, point.y);
-      ctx.lineTo(plot.right, point.y);
-      ctx.stroke();
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(String(value), plot.left - 7, point.y);
-      ctx.beginPath();
-      ctx.moveTo(plot.left - 3, point.y);
-      ctx.lineTo(plot.left, point.y);
-      ctx.strokeStyle = t.text;
-      ctx.stroke();
-      ctx.strokeStyle = t.grid;
-    });
-
-    xTicks.forEach((value) => {
-      const point = mapPoint(plot, value, 0, maxValue);
-      ctx.beginPath();
-      ctx.moveTo(point.x, plot.top);
-      ctx.lineTo(point.x, plot.bottom);
-      ctx.stroke();
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      ctx.fillText(String(value), point.x, plot.bottom + 5);
-      ctx.beginPath();
-      ctx.moveTo(point.x, plot.bottom);
-      ctx.lineTo(point.x, plot.bottom + 3);
-      ctx.strokeStyle = t.text;
-      ctx.stroke();
-      ctx.strokeStyle = t.grid;
-    });
-
-    ctx.strokeStyle = t.text;
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.moveTo(plot.left, plot.top);
-    ctx.lineTo(plot.left, plot.bottom);
-    ctx.lineTo(plot.right, plot.bottom);
-    ctx.stroke();
-
-    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-    ctx.fillText(xLabel, (plot.left + plot.right) / 2, plot.bottom + 21);
-    ctx.restore();
-  }
-
-  function drawCornerLabel(ctx, plot, text, t) {
-    ctx.save();
-    ctx.font = '12px sans-serif';
-    ctx.fillStyle = t.text;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'top';
-    ctx.fillText(text, plot.left + 7, plot.top + 6);
-    ctx.restore();
-  }
-
-  function drawQuarterCircle(ctx, plot, radius, maxValue, color, dash = []) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(plot.left, plot.bottom, (radius / maxValue) * plot.size, -Math.PI / 2, 0);
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1;
-    ctx.setLineDash(dash);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function drawRay(ctx, plot, angle, maxValue, color, dash = [], radiusLimit = null) {
-    const endRadius = radiusLimit ?? Math.min(
-      maxValue / Math.cos(angle),
-      maxValue / Math.sin(angle),
-    );
-    const end = mapPoint(
-      plot,
-      endRadius * Math.cos(angle),
-      endRadius * Math.sin(angle),
-      maxValue,
-    );
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(plot.left, plot.bottom);
-    ctx.lineTo(end.x, end.y);
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1;
-    ctx.setLineDash(dash);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function labelAt(ctx, plot, x, y, maxValue, text, color, dx = 6, dy = -6) {
-    const point = mapPoint(plot, x, y, maxValue);
-    ctx.save();
-    ctx.font = '12px sans-serif';
-    ctx.fillStyle = color;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(text, point.x + dx, point.y + dy);
-    ctx.restore();
-  }
-
-  function drawGraphAxes(ctx, plot, xMax, yMax, xTicks, yTicks, xLabel, t) {
-    ctx.save();
-    ctx.font = '12px sans-serif';
-    ctx.fillStyle = t.text;
-    ctx.strokeStyle = t.grid;
-    ctx.lineWidth = 1;
-    yTicks.forEach((value) => {
-      const y = plot.bottom - (value / yMax) * (plot.bottom - plot.top);
-      ctx.beginPath();
-      ctx.moveTo(plot.left, y);
-      ctx.lineTo(plot.right, y);
-      ctx.stroke();
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(String(value), plot.left - 7, y);
-      ctx.beginPath();
-      ctx.moveTo(plot.left - 3, y);
-      ctx.lineTo(plot.left, y);
-      ctx.strokeStyle = t.text;
-      ctx.stroke();
-      ctx.strokeStyle = t.grid;
-    });
-    xTicks.forEach((value) => {
-      const x = plot.left + (value / xMax) * (plot.right - plot.left);
-      ctx.beginPath();
-      ctx.moveTo(x, plot.top);
-      ctx.lineTo(x, plot.bottom);
-      ctx.stroke();
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      ctx.fillText(String(value), x, plot.bottom + 4);
-      ctx.beginPath();
-      ctx.moveTo(x, plot.bottom);
-      ctx.lineTo(x, plot.bottom + 3);
-      ctx.strokeStyle = t.text;
-      ctx.stroke();
-      ctx.strokeStyle = t.grid;
-    });
-    ctx.strokeStyle = t.text;
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.moveTo(plot.left, plot.top);
-    ctx.lineTo(plot.left, plot.bottom);
-    ctx.lineTo(plot.right, plot.bottom);
-    ctx.stroke();
-    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-    ctx.fillText(xLabel, (plot.left + plot.right) / 2, plot.bottom + 19);
-    ctx.restore();
-  }
-
-  function addCanvas(id, draw) {
-    const canvas = document.getElementById(id);
-    if (!canvas) return;
-    records.push({ canvas, draw });
-  }
-
-  addCanvas('fig-p1-geom', (canvas) => {
-    const { ctx, width, height } = getSize(canvas);
-    const t = theme();
-    const cellHeight = height / 2;
-    const maxCoord = 1.45;
-
-    function drawPart1Cell(cellTop, r, title, fillColor, arcColor, clippedMode) {
-      const plot = stackedSquarePlot(width, cellTop, cellHeight);
-      drawSquareAxes(ctx, plot, maxCoord, [0, 0.5, 1], [0, 0.5, 1], 'a', t);
-      ctx.save();
-      ctx.translate(plot.left - 30, (plot.top + plot.bottom) / 2);
-      ctx.rotate(-Math.PI / 2);
-      ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
-      ctx.fillStyle = t.text;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('b', 0, 0);
-      ctx.restore();
-
-      const unitEnd = mapPoint(plot, 1, 1, maxCoord);
-      const unitW = unitEnd.x - plot.left;
-      const unitH = plot.bottom - unitEnd.y;
-      const rPx = (r / maxCoord) * plot.size;
-
-      // Fill {a^2 + b^2 <= r^2} \cap [0, 1]^2
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(plot.left, unitEnd.y, unitW, unitH);
-      ctx.clip();
-      ctx.beginPath();
-      ctx.moveTo(plot.left, plot.bottom);
-      ctx.arc(plot.left, plot.bottom, rPx, 0, -Math.PI / 2, true);
-      ctx.closePath();
-      ctx.fillStyle = `${fillColor}29`;
-      ctx.fill();
-      ctx.restore();
-
-      // Unit square boundary [0, 1]^2
-      ctx.save();
-      ctx.strokeStyle = t.text;
-      ctx.lineWidth = 1.3;
-      ctx.strokeRect(plot.left, unitEnd.y, unitW, unitH);
-      ctx.restore();
-
-      if (!clippedMode) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(plot.left, plot.bottom, rPx, 0, -Math.PI / 2, true);
-        ctx.strokeStyle = arcColor;
-        ctx.lineWidth = 2.6;
-        ctx.stroke();
-        ctx.restore();
-        labelAt(ctx, plot, 0.52, 0.52, maxCoord, 'L(r) = (π/2)r', arcColor, 4, -4);
-      } else {
-        drawQuarterCircle(ctx, plot, 1, maxCoord, t.grid, [4, 4]);
-        const alpha = Math.acos(1 / r);
-        const yInt = Math.sqrt(r * r - 1);
-
-        // Clipped-out red dashed arcs
-        ctx.save();
-        ctx.strokeStyle = t.colors.red;
-        ctx.lineWidth = 2;
-        ctx.setLineDash([4, 3]);
-        ctx.beginPath();
-        ctx.arc(plot.left, plot.bottom, rPx, 0, -alpha, true);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(plot.left, plot.bottom, rPx, -(Math.PI / 2 - alpha), -Math.PI / 2, true);
-        ctx.stroke();
-        ctx.restore();
-
-        // Rays to square intersections
-        drawRay(ctx, plot, alpha, maxCoord, t.guide, [3, 3], r);
-        drawRay(ctx, plot, Math.PI / 2 - alpha, maxCoord, t.guide, [3, 3], r);
-
-        // Angle arc for alpha
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(plot.left, plot.bottom, 0.28 * plot.size, 0, -alpha, true);
-        ctx.strokeStyle = t.colors.red;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        ctx.restore();
-        labelAt(ctx, plot, 0.43 * Math.cos(alpha * 0.5), 0.43 * Math.sin(alpha * 0.5), maxCoord, 'α', t.colors.red, 2, 0);
-
-        // Kept arc inside square
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(plot.left, plot.bottom, rPx, -alpha, -(Math.PI / 2 - alpha), true);
-        ctx.strokeStyle = arcColor;
-        ctx.lineWidth = 3;
-        ctx.stroke();
-        ctx.restore();
-        labelAt(ctx, plot, 0.74, 0.74, maxCoord, 'L(r)', arcColor, -28, 0);
-        labelAt(ctx, plot, 1.0, yInt, maxCoord, 'a=1', t.text, 4, 0);
-      }
-
-      drawCornerLabel(ctx, plot, title, t);
-    }
-
-    drawPart1Cell(0, 0.70, '0 < r ≤ 1（全在正方形内）', t.colors.blue, t.colors.blue, false);
-    drawPart1Cell(cellHeight, 1.15, '1 < r < √2（两端被截断）', t.colors.orange, t.colors.orange, true);
-  });
-
-  addCanvas('fig-p1-curves', (canvas) => {
-    const { ctx, width, height } = getSize(canvas);
-    const t = theme();
-    const cellHeight = height / 2;
-
-    // Top: P(r)
-    const top = graphPlot(width, 0, cellHeight);
-    const prFn = (r) => {
-      if (r <= 0 || r >= Math.SQRT2) return 0;
-      if (r <= 1) return (Math.PI / 2) * r;
-      return r * (Math.PI / 2 - 2 * Math.acos(Math.min(1, 1 / r)));
-    };
-    drawGraphAxes(ctx, top, 1.5, 1.8, [0, 0.5, 1], [0, 0.8, 1.6], 'r', t);
-    ctx.save();
-    ctx.font = '12px sans-serif';
-    ctx.fillStyle = t.text;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-    ctx.fillText('√2', top.left + (Math.SQRT2 / 1.5) * (top.right - top.left), top.bottom + 4);
-    ctx.restore();
-
-    // r = 1 vertical guide
-    const r1X = top.left + (1 / 1.5) * (top.right - top.left);
-    ctx.save();
-    ctx.strokeStyle = t.guide;
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(r1X, top.top);
-    ctx.lineTo(r1X, top.bottom);
-    ctx.stroke();
-    ctx.restore();
-
-    // Draw P(r) in two colored segments
-    ctx.save();
-    ctx.beginPath();
-    for (let i = 0; i <= 100; i += 1) {
-      const r = i / 100;
-      const x = top.left + (r / 1.5) * (top.right - top.left);
-      const y = top.bottom - (prFn(r) / 1.8) * (top.bottom - top.top);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = t.colors.blue;
-    ctx.lineWidth = 2.2;
-    ctx.stroke();
-
-    ctx.beginPath();
-    for (let i = 0; i <= 100; i += 1) {
-      const r = 1 + (i / 100) * (Math.SQRT2 - 1);
-      const x = top.left + (r / 1.5) * (top.right - top.left);
-      const y = top.bottom - (prFn(r) / 1.8) * (top.bottom - top.top);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = t.colors.orange;
-    ctx.lineWidth = 2.2;
-    ctx.stroke();
-    ctx.restore();
-
-    ctx.save();
-    ctx.font = '12px sans-serif';
-    ctx.fillStyle = t.text;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'top';
-    ctx.fillText('P(r) = 弧长 L(r)', top.left + 8, top.top + 4);
-    ctx.restore();
-
-    // Bottom: P(c) + Monte Carlo histogram
-    const bottom = graphPlot(width, cellHeight, cellHeight);
-    const pcFn = (c) => {
-      if (c <= 0 || c >= 2) return 0;
-      if (c <= 1) return Math.PI / 4;
-      return Math.PI / 4 - Math.acos(Math.min(1, 1 / Math.sqrt(c)));
-    };
-    const xMaxC = 2.1;
-    const yMaxC = 1.05;
-    const binW = 0.1;
-    const binsC = new Array(20).fill(0);
-    const rng = mulberry32(3);
-    const total = 20000;
-    for (let i = 0; i < total; i += 1) {
-      const a = rng();
-      const b = rng();
-      const c = a * a + b * b;
-      const idx = Math.min(19, Math.floor(c / binW));
-      binsC[idx] += 1;
-    }
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(bottom.left, bottom.top, bottom.right - bottom.left, bottom.bottom - bottom.top);
-    ctx.clip();
-    binsC.forEach((cnt, idx) => {
-      const x0 = bottom.left + ((idx * binW) / xMaxC) * (bottom.right - bottom.left);
-      const x1 = bottom.left + (((idx + 1) * binW) / xMaxC) * (bottom.right - bottom.left);
-      const d = cnt / (total * binW);
-      const y = bottom.bottom - (d / yMaxC) * (bottom.bottom - bottom.top);
-      const barColor = idx < 10 ? t.colors.blue : t.colors.orange;
-      ctx.fillStyle = `${barColor}47`;
-      ctx.strokeStyle = barColor;
-      ctx.lineWidth = 0.8;
-      ctx.fillRect(x0, y, Math.max(0, x1 - x0), bottom.bottom - y);
-      ctx.strokeRect(x0, y, Math.max(0, x1 - x0), bottom.bottom - y);
-    });
-
-    // Theoretical P(c) line segments
-    const c1X = bottom.left + (1 / xMaxC) * (bottom.right - bottom.left);
-    const pi4Y = bottom.bottom - (Math.PI / 4 / yMaxC) * (bottom.bottom - bottom.top);
-    ctx.beginPath();
-    ctx.moveTo(bottom.left, pi4Y);
-    ctx.lineTo(c1X, pi4Y);
-    ctx.strokeStyle = t.colors.blue;
-    ctx.lineWidth = 2.4;
-    ctx.stroke();
-
-    ctx.beginPath();
-    for (let i = 0; i <= 100; i += 1) {
-      const c = 1 + (i / 100);
-      const x = bottom.left + (c / xMaxC) * (bottom.right - bottom.left);
-      const y = bottom.bottom - (pcFn(c) / yMaxC) * (bottom.bottom - bottom.top);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = t.colors.orange;
-    ctx.lineWidth = 2.4;
-    ctx.stroke();
-    ctx.restore();
-
-    drawGraphAxes(ctx, bottom, xMaxC, yMaxC, [0, 0.5, 1, 1.5, 2], [0, 0.4, 0.8], 'c = r²', t);
-    ctx.save();
-    ctx.font = '12px sans-serif';
-    ctx.fillStyle = t.text;
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'top';
-    ctx.fillText('P(c) = P(r)/(2r) vs 直方图', bottom.right - 6, bottom.top + 4);
-    ctx.fillStyle = t.colors.blue;
-    ctx.fillText('π/4 ≈ 0.785', c1X - 4, pi4Y - 16);
-    ctx.restore();
-  });
-
-  addCanvas('fig-hist', (canvas) => {
-    const { ctx, width, height } = getSize(canvas);
-    const t = theme();
-    const plot = { left: 54, right: width - 20, top: 28, bottom: height - 42 };
-    const xMax = 3.6;
-    const yMax = 0.9;
-    const binWidth = 0.15;
-    const bins = new Array(24).fill(0);
-    const random = mulberry32(1);
-    let accepted = 0;
-    for (let i = 0; i < 20000; i += 1) {
-      const a = random();
-      const b = random();
-      const c = a * a + b * b;
-      if (c > 0 && c < 1) {
-        accepted += 1;
-        const m = b * Math.sqrt(-2 * Math.log(c) / c);
-        const index = Math.floor(m / binWidth);
-        if (index >= 0 && index < bins.length) bins[index] += 1;
-      }
-    }
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(plot.left, plot.top, plot.right - plot.left, plot.bottom - plot.top);
-    ctx.clip();
-    bins.forEach((count, index) => {
-      const x0 = plot.left + (index * binWidth / xMax) * (plot.right - plot.left);
-      const x1 = plot.left + ((index + 1) * binWidth / xMax) * (plot.right - plot.left);
-      const density = count / (accepted * binWidth);
-      const y = plot.bottom - (density / yMax) * (plot.bottom - plot.top);
-      ctx.fillStyle = 'rgba(96,165,250,0.30)';
-      ctx.strokeStyle = t.colors.blue;
-      ctx.lineWidth = 0.8;
-      ctx.fillRect(x0, y, Math.max(0, x1 - x0), plot.bottom - y);
-      ctx.strokeRect(x0, y, Math.max(0, x1 - x0), plot.bottom - y);
-    });
-    ctx.beginPath();
-    for (let i = 0; i <= 240; i += 1) {
-      const m = (i / 240) * xMax;
-      const density = Math.sqrt(2 / Math.PI) * Math.exp(-(m * m) / 2);
-      const x = plot.left + (m / xMax) * (plot.right - plot.left);
-      const y = plot.bottom - (density / yMax) * (plot.bottom - plot.top);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = t.colors.orange;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.restore();
-
-    drawGraphAxes(ctx, plot, xMax, yMax, [0, 1, 2, 3], [0, 0.4, 0.8], 'm', t);
-    ctx.save();
-    ctx.font = '12px sans-serif';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    const legendX = Math.max(plot.left + 8, width - 178);
-    const legendY = plot.top + 9;
-    ctx.fillStyle = t.text;
-    ctx.fillText('直方图', legendX + 21, legendY);
-    ctx.fillStyle = 'rgba(96,165,250,0.4)';
-    ctx.fillRect(legendX, legendY - 5, 13, 10);
-    ctx.strokeStyle = t.colors.orange;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(legendX, legendY + 14);
-    ctx.lineTo(legendX + 15, legendY + 14);
-    ctx.stroke();
-    ctx.fillStyle = t.text;
-    ctx.fillText('√(2/π) e^(−m²/2)', legendX + 21, legendY + 14);
-    ctx.restore();
-  });
-
-  addCanvas('fig-map', (canvas) => {
-    const { ctx, width, height } = getSize(canvas);
-    const t = theme();
-    const angle = (35 * Math.PI) / 180;
-    const top = stackedSquarePlot(width, 0, height / 2);
-    const bottom = stackedSquarePlot(width, height / 2, height / 2);
-    drawSquareAxes(ctx, top, 1, [0, 0.5, 1], [0, 0.5, 1], 'a', t);
-    ctx.save();
-    ctx.translate(top.left - 30, (top.top + top.bottom) / 2);
-    ctx.rotate(-Math.PI / 2);
-    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
-    ctx.fillStyle = t.text;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('b', 0, 0);
-    ctx.restore();
-    drawCornerLabel(ctx, top, '(a, b) 平面', t);
-    drawQuarterCircle(ctx, top, 1, 1, t.guide, [5, 4]);
-    drawRay(ctx, top, angle, 1, t.guide, [], 1);
-    [
-      { r: 0.3, color: t.colors.blue },
-      { r: 0.6, color: t.colors.orange },
-      { r: 0.9, color: t.colors.green },
-    ].forEach(({ r, color }) => {
-      const point = mapPoint(top, r * Math.cos(angle), r * Math.sin(angle), 1);
-      ctx.beginPath();
-      ctx.arc(point.x, point.y, 3.6, 0, TAU);
-      ctx.fillStyle = color;
-      ctx.fill();
-      labelAt(ctx, top, r * Math.cos(angle), r * Math.sin(angle), 1, `r=${r.toFixed(1)}`, color);
-    });
-
-    drawSquareAxes(ctx, bottom, 3, [0, 1, 2, 3], [0, 1, 2, 3], 'n', t);
-    ctx.save();
-    ctx.translate(bottom.left - 30, (bottom.top + bottom.bottom) / 2);
-    ctx.rotate(-Math.PI / 2);
-    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
-    ctx.fillStyle = t.text;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('m', 0, 0);
-    ctx.restore();
-    drawCornerLabel(ctx, bottom, '(n, m) 平面', t);
-    [1, 2, 3].forEach((radius) => drawQuarterCircle(ctx, bottom, radius, 3, t.grid, [4, 4]));
-    drawRay(ctx, bottom, angle, 3, t.guide);
-    [
-      { r: 0.3, color: t.colors.blue },
-      { r: 0.6, color: t.colors.orange },
-      { r: 0.9, color: t.colors.green },
-    ].forEach(({ r, color }) => {
-      const radius = Math.sqrt(-4 * Math.log(r));
-      const x = radius * Math.cos(angle);
-      const y = radius * Math.sin(angle);
-      const point = mapPoint(bottom, x, y, 3);
-      ctx.beginPath();
-      ctx.arc(point.x, point.y, 3.6, 0, TAU);
-      ctx.fillStyle = color;
-      ctx.fill();
-      labelAt(ctx, bottom, x, y, 3, `R=${radius.toFixed(2)}`, color);
-    });
-  });
-
-  addCanvas('fig-accept', (canvas) => {
-    const { ctx, width, height } = getSize(canvas);
-    const t = theme();
-    const plot = squarePlot(width, height, 22, 52);
-    drawSquareAxes(ctx, plot, 1, [0, 0.5, 1], [0, 0.5, 1], 'a', t);
-    ctx.save();
-    ctx.translate(plot.left - 30, (plot.top + plot.bottom) / 2);
-    ctx.rotate(-Math.PI / 2);
-    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
-    ctx.fillStyle = t.text;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('b', 0, 0);
-    ctx.restore();
-
-    const random = mulberry32(2);
-    for (let i = 0; i < 1500; i += 1) {
-      const a = random();
-      const b = random();
-      const point = mapPoint(plot, a, b, 1);
-      ctx.beginPath();
-      ctx.arc(point.x, point.y, 1.6, 0, TAU);
-      ctx.fillStyle = a * a + b * b < 1
-        ? `${t.colors.green}b3`
-        : `${t.colors.red}b3`;
-      ctx.fill();
-    }
-    drawQuarterCircle(ctx, plot, 1, 1, t.text);
-  });
-
-  addCanvas('fig-band', (canvas) => {
-    const { ctx, width, height, dpr } = getSize(canvas);
-    const t = theme();
-    const plot = squarePlot(width, height, 22, 52);
-    drawSquareAxes(ctx, plot, 1, [0, 0.5, 1], [0, 0.5, 1], 'a', t);
-    ctx.save();
-    ctx.translate(plot.left - 30, (plot.top + plot.bottom) / 2);
-    ctx.rotate(-Math.PI / 2);
-    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
-    ctx.fillStyle = t.text;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('b', 0, 0);
-    ctx.restore();
-
-    drawPixelLayer(ctx, plot, dpr, t.colors.blue, (x0, y0, pixelSize) => {
-      let inside = 0;
-      for (let sy = 0; sy < 2; sy += 1) {
-        for (let sx = 0; sx < 2; sx += 1) {
-          const a = (x0 + ((sx + 0.5) * pixelSize) / 2) / plot.size;
-          const b = 1 - (y0 + ((sy + 0.5) * pixelSize) / 2) / plot.size;
-          const c = a * a + b * b;
-          if (c > 0 && c < 1) {
-            const m = b * Math.sqrt(-2 * Math.log(c) / c);
-            if (m >= 0.8 && m < 0.9) inside += 1;
-          }
-        }
-      }
-      return (inside / 4) * 0.55;
-    });
-    drawQuarterCircle(ctx, plot, 1, 1, t.guide);
-    const label = mapPoint(plot, 0.48, 0.74, 1);
-    ctx.save();
-    ctx.font = '12px sans-serif';
-    ctx.fillStyle = t.colors.blue;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('0.8 ≤ m < 0.9', label.x + 5, label.y);
-    ctx.restore();
-  });
-
-  function drawSector(ctx, plot, innerRadius, outerRadius, startAngle, endAngle, maxValue, color) {
-    const inner = (innerRadius / maxValue) * plot.size;
-    const outer = (outerRadius / maxValue) * plot.size;
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(plot.left, plot.bottom, outer, -startAngle, -endAngle, true);
-    ctx.lineTo(plot.left + inner * Math.cos(endAngle), plot.bottom - inner * Math.sin(endAngle));
-    ctx.arc(plot.left, plot.bottom, inner, -endAngle, -startAngle, false);
-    ctx.closePath();
-    ctx.fillStyle = `${color}99`;
-    ctx.fill();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function drawElementLabels(ctx, plot, maxValue, innerRadius, outerRadius, t, radialLabel) {
-    const middleAngle = (35 * Math.PI) / 180;
-    const radialPoint = mapPoint(
-      plot,
-      (outerRadius + 0.1) * Math.cos(middleAngle),
-      (outerRadius + 0.1) * Math.sin(middleAngle),
-      maxValue,
-    );
-    ctx.save();
-    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
-    ctx.fillStyle = t.text;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(radialLabel, radialPoint.x + 5, radialPoint.y);
-
-    const arcRadius = 0.22 * plot.size;
-    ctx.beginPath();
-    ctx.arc(plot.left, plot.bottom, arcRadius, -(30 * Math.PI) / 180, -(40 * Math.PI) / 180, true);
-    ctx.strokeStyle = t.text;
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    const arcPoint = mapPoint(
-      plot,
-      0.24 * maxValue * Math.cos(middleAngle),
-      0.24 * maxValue * Math.sin(middleAngle),
-      maxValue,
-    );
-    ctx.fillText('dθ', arcPoint.x + 3, arcPoint.y);
-    ctx.restore();
-  }
-
-  addCanvas('fig-element', (canvas) => {
-    const { ctx, width, height } = getSize(canvas);
-    const t = theme();
-    const start = (30 * Math.PI) / 180;
-    const end = (40 * Math.PI) / 180;
-    const top = stackedSquarePlot(width, 0, height / 2);
-    const bottom = stackedSquarePlot(width, height / 2, height / 2);
-    drawSquareAxes(ctx, top, 1, [0, 0.5, 1], [0, 0.5, 1], 'a', t);
-    ctx.save();
-    ctx.translate(top.left - 30, (top.top + top.bottom) / 2);
-    ctx.rotate(-Math.PI / 2);
-    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
-    ctx.fillStyle = t.text;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('b', 0, 0);
-    ctx.restore();
-    drawCornerLabel(ctx, top, '(a, b) 平面', t);
-    drawQuarterCircle(ctx, top, 1, 1, t.grid, [4, 4]);
-    drawSector(ctx, top, 0.55, 0.65, start, end, 1, t.colors.orange);
-    drawRay(ctx, top, start, 1, t.guide, [4, 4]);
-    drawRay(ctx, top, end, 1, t.guide, [4, 4]);
-    drawElementLabels(ctx, top, 1, 0.55, 0.65, t, 'dr');
-
-    drawSquareAxes(ctx, bottom, 3, [0, 1, 2, 3], [0, 1, 2, 3], 'n', t);
-    ctx.save();
-    ctx.translate(bottom.left - 30, (bottom.top + bottom.bottom) / 2);
-    ctx.rotate(-Math.PI / 2);
-    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
-    ctx.fillStyle = t.text;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('m', 0, 0);
-    ctx.restore();
-    drawCornerLabel(ctx, bottom, '(n, m) 平面', t);
-    [1, 2, 3].forEach((radius) => drawQuarterCircle(ctx, bottom, radius, 3, t.grid, [4, 4]));
-    const inner = Math.sqrt(-4 * Math.log(0.65));
-    const outer = Math.sqrt(-4 * Math.log(0.55));
-    drawSector(ctx, bottom, inner, outer, start, end, 3, t.colors.orange);
-    drawRay(ctx, bottom, start, 3, t.guide, [4, 4]);
-    drawRay(ctx, bottom, end, 3, t.guide, [4, 4]);
-    drawElementLabels(ctx, bottom, 3, inner, outer, t, 'dR');
-  });
-
-  function graphPlot(width, cellTop, cellHeight) {
-    return {
-      left: 55,
-      right: width - 20,
-      top: cellTop + 20,
-      bottom: cellTop + cellHeight - 35,
-    };
-  }
-
-  function fillUnderCurve(ctx, plot, xMin, xMax, xLimit, yMax, fn, fill) {
-    ctx.beginPath();
-    const x0 = plot.left + (xMin / xLimit) * (plot.right - plot.left);
-    const x1 = plot.left + (xMax / xLimit) * (plot.right - plot.left);
-    ctx.moveTo(x0, plot.bottom);
-    for (let i = 0; i <= 80; i += 1) {
-      const x = xMin + ((xMax - xMin) * i) / 80;
-      const y = fn(x);
-      const px = plot.left + (x / xLimit) * (plot.right - plot.left);
-      const py = plot.bottom - (y / yMax) * (plot.bottom - plot.top);
-      ctx.lineTo(px, py);
-    }
-    ctx.lineTo(x1, plot.bottom);
-    ctx.closePath();
-    ctx.fillStyle = fill;
-    ctx.fill();
-  }
-
-  function drawFunction(ctx, plot, xMax, yMax, fn, color, curveMax = xMax) {
-    ctx.beginPath();
-    for (let i = 0; i <= 240; i += 1) {
-      const x = (i / 240) * curveMax;
-      const y = fn(x);
-      const px = plot.left + (x / xMax) * (plot.right - plot.left);
-      const py = plot.bottom - (y / yMax) * (plot.bottom - plot.top);
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-  }
-
-  addCanvas('fig-radial', (canvas) => {
-    const { ctx, width, height } = getSize(canvas);
-    const t = theme();
-    const cellHeight = height / 2;
-    const rLow = 0.55;
-    const rHigh = 0.65;
-    const areaR = rHigh * rHigh - rLow * rLow;
-    const R1 = Math.sqrt(-4 * Math.log(rHigh));
-    const R2 = Math.sqrt(-4 * Math.log(rLow));
-    const areaRImage = Math.exp(-(R1 * R1) / 2) - Math.exp(-(R2 * R2) / 2);
-    if (Math.abs(areaR - 0.12) > 1e-9 || Math.abs(areaRImage - 0.12) > 1e-9) {
-      console.warn('Radial image area check failed', { areaR, areaRImage });
-    }
-
-    const top = graphPlot(width, 0, cellHeight);
-    const topFn = (r) => 2 * r;
-    drawGraphAxes(ctx, top, 1.05, 2.2, [0, 0.5, 1], [0, 1, 2], 'r', t);
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(top.left, top.top, top.right - top.left, top.bottom - top.top);
-    ctx.clip();
-    fillUnderCurve(ctx, top, rLow, rHigh, 1.05, 2.2, topFn, `${t.colors.orange}66`);
-    drawFunction(ctx, top, 1.05, 2.2, topFn, t.colors.blue, 1);
-    ctx.restore();
-    ctx.save();
-    ctx.font = '12px sans-serif';
-    ctx.fillStyle = t.text;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'bottom';
-    ctx.fillText(`面积 = ${areaR.toFixed(3)}`, top.left + ((rLow + rHigh) / 2 / 1.05) * (top.right - top.left) + 8, top.top + 33);
-    ctx.restore();
-
-    const bottom = graphPlot(width, cellHeight, cellHeight);
-    const bottomFn = (R) => R * Math.exp(-(R * R) / 2);
-    drawGraphAxes(ctx, bottom, 4, 0.7, [0, 1, 2, 3, 4], [0, 0.2, 0.4, 0.6], 'R', t);
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(bottom.left, bottom.top, bottom.right - bottom.left, bottom.bottom - bottom.top);
-    ctx.clip();
-    fillUnderCurve(ctx, bottom, R1, R2, 4, 0.7, bottomFn, `${t.colors.orange}66`);
-    drawFunction(ctx, bottom, 4, 0.7, bottomFn, t.colors.blue);
-    ctx.restore();
-    ctx.save();
-    ctx.font = '12px sans-serif';
-    ctx.fillStyle = t.text;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'bottom';
-    ctx.fillText(`面积 = ${areaRImage.toFixed(3)}`, bottom.left + ((R2 + 0.18) / 4) * (bottom.right - bottom.left), bottom.top + 37);
-    ctx.restore();
-  });
-
-  addCanvas('fig-strip', (canvas) => {
-    const { ctx, width, height, dpr } = getSize(canvas);
-    const t = theme();
-    const cellHeight = height / 2;
-    const top = stackedSquarePlot(width, 0, cellHeight);
-    drawSquareAxes(ctx, top, 3.2, [0, 1, 2, 3], [0, 1, 2, 3], 'n', t);
-    ctx.save();
-    ctx.translate(top.left - 30, (top.top + top.bottom) / 2);
-    ctx.rotate(-Math.PI / 2);
-    ctx.font = "italic 13px Georgia, 'Times New Roman', serif";
-    ctx.fillStyle = t.text;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('m', 0, 0);
-    ctx.restore();
-
-    drawPixelLayer(ctx, top, dpr, t.colors.blue, (x0, y0, pixelSize) => {
-      const n = ((x0 + pixelSize / 2) / top.size) * 3.2;
-      const m = (1 - (y0 + pixelSize / 2) / top.size) * 3.2;
-      return 0.75 * Math.exp(-((n * n + m * m) / 2));
-    });
-    ctx.save();
-    const stripTop = top.bottom - (1.1 / 3.2) * top.size;
-    const stripBottom = top.bottom - (1.0 / 3.2) * top.size;
-    ctx.fillStyle = `${t.colors.orange}30`;
-    ctx.fillRect(top.left, stripTop, top.size, stripBottom - stripTop);
-    // Vertical slice dividers along n to show bricks of width dn and height dm
-    ctx.strokeStyle = `${t.colors.orange}88`;
-    ctx.lineWidth = 1;
-    for (let nv = 0.2; nv < 3.19; nv += 0.2) {
-      const vx = top.left + (nv / 3.2) * top.size;
-      ctx.beginPath();
-      ctx.moveTo(vx, stripTop);
-      ctx.lineTo(vx, stripBottom);
-      ctx.stroke();
-    }
-    // Highlight one brick P(n,m)·dn·dm
-    const cellX0 = top.left + (0.8 / 3.2) * top.size;
-    const cellX1 = top.left + (1.0 / 3.2) * top.size;
-    const cellMid = (cellX0 + cellX1) / 2;
-    ctx.fillStyle = `${t.colors.orange}cc`;
-    ctx.fillRect(cellX0, stripTop, cellX1 - cellX0, stripBottom - stripTop);
-    ctx.strokeStyle = t.colors.orange;
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(top.left, stripTop, top.size, stripBottom - stripTop);
-    ctx.beginPath();
-    ctx.moveTo(cellMid, stripTop);
-    ctx.lineTo(cellMid, stripTop - 16);
-    ctx.stroke();
-    ctx.restore();
-    ctx.save();
-    ctx.font = '12px sans-serif';
-    ctx.fillStyle = t.colors.orange;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'alphabetic';
-    ctx.fillText('P(n,m)·dn·dm', cellMid, stripTop - 19);
-    ctx.textAlign = 'right';
-    ctx.fillText('m ∈ [1.0, 1.1]', top.right - 4, stripTop - 4);
-    ctx.restore();
-
-    const bottom = graphPlot(width, cellHeight, cellHeight);
-    const density = (m) => Math.sqrt(2 / Math.PI) * Math.exp(-(m * m) / 2);
-    drawGraphAxes(ctx, bottom, 3.2, 0.9, [0, 1, 2, 3], [0, 0.4, 0.8], 'm', t);
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(bottom.left, bottom.top, bottom.right - bottom.left, bottom.bottom - bottom.top);
-    ctx.clip();
-    fillUnderCurve(ctx, bottom, 1.0, 1.1, 3.2, 0.9, density, `${t.colors.orange}66`);
-    drawFunction(ctx, bottom, 3.2, 0.9, density, t.colors.blue);
-    ctx.restore();
-    ctx.save();
-    ctx.font = '12px sans-serif';
-    ctx.fillStyle = t.colors.orange;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'bottom';
-    ctx.fillText('P(m)·dm', bottom.left + (1.14 / 3.2) * (bottom.right - bottom.left), bottom.top + 37);
-    ctx.restore();
-  });
-
-  function redraw() {
-    records.forEach(({ canvas, draw }) => draw(canvas));
-  }
-
-  let framePending = false;
-  function scheduleRedraw() {
-    if (framePending) return;
-    framePending = true;
-    window.requestAnimationFrame(() => {
-      framePending = false;
-      redraw();
-    });
-  }
-
-  if (typeof ResizeObserver !== 'undefined' && document.body) {
-    const resizeObserver = new ResizeObserver(scheduleRedraw);
-    resizeObserver.observe(document.body);
-  }
-  if (typeof darkMode.addEventListener === 'function') {
-    darkMode.addEventListener('change', scheduleRedraw);
-  } else if (typeof darkMode.addListener === 'function') {
-    darkMode.addListener(scheduleRedraw);
-  }
-
-  redraw();
-})();
-
-</script>
-<script>
-(() => {
-  'use strict';
-  let open = null;
-
-  function place(box, btn) {
-    const r = btn.getBoundingClientRect();
-    const w = box.offsetWidth;
-    const docW = document.documentElement.clientWidth;
-    let left = r.left + window.scrollX - 24;
-    left = Math.max(window.scrollX + 8, Math.min(left, window.scrollX + docW - w - 8));
-    box.style.left = left + 'px';
-    box.style.top = (r.bottom + window.scrollY + 8) + 'px';
-  }
-
-  function close() {
-    if (!open) return;
-    open.box.hidden = true;
-    open.btn.setAttribute('aria-expanded', 'false');
-    const btn = open.btn;
-    open = null;
-    return btn;
-  }
-
-  function show(btn) {
-    const box = document.getElementById(btn.dataset.qa);
-    if (box.parentElement !== document.body) document.body.appendChild(box);
-    box.hidden = false;
-    btn.setAttribute('aria-expanded', 'true');
-    open = { btn, box };
-    place(box, btn);
-    box.querySelector('.qa-close').focus({ preventScroll: true });
-  }
-
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.qa-btn[data-qa]');
-    if (btn) {
-      const same = open && open.btn === btn;
-      close();
-      if (!same) show(btn);
-      return;
-    }
-    if (e.target.closest('.qa-close')) {
-      const b = close();
-      if (b) b.focus({ preventScroll: true });
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && open) {
-      const b = close();
-      if (b) b.focus({ preventScroll: true });
-    }
-  });
-
-  window.addEventListener('resize', () => { if (open) place(open.box, open.btn); });
-})();
-</script>
+    </section>
+  </main>
 </body>
 </html>

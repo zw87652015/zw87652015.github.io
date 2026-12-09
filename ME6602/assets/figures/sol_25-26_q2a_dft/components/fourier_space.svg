@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184pt" height="176pt" viewBox="0 0 184 176">
+  <style>text { font-family: Arial, "Microsoft YaHei", sans-serif; }</style>
+  <text x="92" y="12" font-size="9" font-weight="700" text-anchor="middle" fill="#111827">Fourier 模态空间 û_n(t)</text>
+  <text x="92" y="23" font-size="8" text-anchor="middle" fill="#64748b">k_n = 2πn（−N/2 &lt; n &lt; N/2）</text>
+
+  <line x1="16" y1="76" x2="168" y2="76" stroke="#475569" stroke-width="0.9"/>
+  <polygon points="166,73.8 172,76 166,78.2" fill="#475569"/>
+  <text x="174" y="79" font-size="8" font-style="italic" fill="#475569">n</text>
+  <line x1="92" y1="76" x2="92" y2="33" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="2,2"/>
+  <line x1="32" y1="76" x2="32" y2="69" stroke="#475569" stroke-width="1.5"/><circle cx="32" cy="69" r="2.4" fill="#475569"/><line x1="52" y1="76" x2="52" y2="60" stroke="#0f766e" stroke-width="1.5"/><circle cx="52" cy="60" r="2.4" fill="#0f766e"/><line x1="72" y1="76" x2="72" y2="46" stroke="#1d4ed8" stroke-width="1.5"/><circle cx="72" cy="46" r="2.4" fill="#1d4ed8"/><line x1="92" y1="76" x2="92" y2="64" stroke="#475569" stroke-width="1.5"/><circle cx="92" cy="64" r="2.4" fill="#475569"/><line x1="112" y1="76" x2="112" y2="46" stroke="#1d4ed8" stroke-width="1.5"/><circle cx="112" cy="46" r="2.4" fill="#1d4ed8"/><line x1="132" y1="76" x2="132" y2="60" stroke="#0f766e" stroke-width="1.5"/><circle cx="132" cy="60" r="2.4" fill="#0f766e"/><line x1="152" y1="76" x2="152" y2="69" stroke="#475569" stroke-width="1.5"/><circle cx="152" cy="69" r="2.4" fill="#475569"/>
+  <text x="52" y="88" font-size="8" text-anchor="middle" fill="#475569">−2</text>
+  <text x="72" y="88" font-size="8" text-anchor="middle" fill="#475569">−1</text>
+  <text x="92" y="88" font-size="8" text-anchor="middle" fill="#475569">0</text>
+  <text x="112" y="88" font-size="8" text-anchor="middle" fill="#475569">+1</text>
+  <text x="132" y="88" font-size="8" text-anchor="middle" fill="#475569">+2</text>
+
+  <line x1="10" y1="98" x2="174" y2="98" stroke="#cbd5e1" stroke-width="0.8"/>
+
+  <text x="14" y="116" font-size="9.5" font-weight="700" fill="#111827">−0.5 û_n</text>
+
+  <text x="14" y="140" font-size="9.5" font-weight="700" fill="#0f766e">+ DFT[u³]_n</text>
+  <text x="82" y="140" font-size="8" fill="#64748b">伪谱非线性项</text>
+
+  <text x="14" y="164" font-size="9.5" font-weight="700" fill="#b91c1c">+ 0.04π²n² û_n</text>
+  <text x="106" y="164" font-size="8" fill="#b91c1c">符号反转</text>
+</svg>

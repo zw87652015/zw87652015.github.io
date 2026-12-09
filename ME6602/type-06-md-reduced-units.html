@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Type 6 — ME6602 2022-2026考题</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, { delimiters: [ { left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false } ], throwOnError: false })"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="top-nav" aria-label="页面导航">
+      <div class="nav-crumbs">
+        <a href="index.html">← ME6602 2022-2026考题</a>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="btn" id="toggle-all-variants" aria-pressed="false">展开全部</button>
+      </div>
+    </nav>
+
+    <header class="type-header">
+      <h1>Type 6</h1>
+    </header>
+
+    <section class="year-list" aria-label="历年原题">
+      <details class="variant-box" id="q-25-26-q4a" open>
+        <summary>25-26 · Q4(a)</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+<p>In the molecular dynamics simulation of a system with $N$ atoms the inter-atomic potential is written as</p>
+<div class="math-block">$$\Phi(r_{ij}) = 4\varepsilon_0\left[\left(\frac{\sigma}{r_{ij}}\right)^{12} - \left(\frac{\sigma}{r_{ij}}\right)^6\right],$$</div>
+<p>where $r_{ij}$ is the distance between two atoms $i$ and $j$. $\sigma=0.3523$ nm and $\varepsilon_0/k_{\mathrm{B}}=2318.8$ K. The molar mass of atoms is $58.6934$ (g/mol). If the positions are in units of $\sigma$ and all variables, quantities and equations in the simulation are dimensionless, what are the magnitudes of units for time?</p>
+          </div>
+          <details class="solution-box">
+            <summary>解答</summary>
+            <div class="solution-content">
+              <p><strong>1. 由无量纲运动方程导出时间单位 $\tau$：</strong>取长度单位为 $\sigma$、能量单位为 $\varepsilon_0$、单原子质量为单位质量 $m$，并设时间单位为 $\tau$，令无量纲变量 $r^* = r/\sigma$、$\Phi^* = \Phi/\varepsilon_0$、$t^* = t/\tau$。代入牛顿第二定律 $m\frac{d^2 r}{dt^2} = -\frac{d\Phi}{dr}$：</p>
+              <div class="math-block">$$\frac{m\sigma}{\tau^2}\frac{d^2 r^*}{d(t^*)^2} = -\frac{\varepsilon_0}{\sigma}\frac{d\Phi^*}{dr^*} \implies \frac{m\sigma^2}{\varepsilon_0 \tau^2} = 1 \implies \tau = \sigma\sqrt{\frac{m}{\varepsilon_0}}.$$</div>
+              <p><strong>2. 换算国际单位制（SI）基准量并代入求解：</strong>取试卷封面常数 $k_{\mathrm{B}} = 1.38\times 10^{-23}\text{ J/K}$ 及阿伏伽德罗常数 $N_{\mathrm{A}} = 6.022\times 10^{23}\text{ mol}^{-1}$：</p>
+              <div class="math-block">$$\begin{aligned}
+\sigma &= 0.3523\text{ nm} = 3.523\times 10^{-10}\text{ m}, \\
+\varepsilon_0 &= 2318.8\text{ K}\times 1.38\times 10^{-23}\text{ J/K} = 3.1999\times 10^{-20}\text{ J}, \\
+m &= \frac{M}{N_{\mathrm{A}}} = \frac{58.6934\times 10^{-3}\text{ kg/mol}}{6.022\times 10^{23}\text{ mol}^{-1}} = 9.7465\times 10^{-26}\text{ kg}.
+\end{aligned}$$</div>
+              <p>代入时间尺度表达式得：</p>
+              <div class="math-block">$$\tau = 3.523\times 10^{-10}\sqrt{\frac{9.7465\times 10^{-26}}{3.1999\times 10^{-20}}} = 6.148\times 10^{-13}\text{ s} \approx 0.615\text{ ps}.$$</div>
+              <figure class="exam-fig sol-fig sol-fig-wide">
+                <div class="fig-frame">
+                  <button type="button" class="fig-trigger" data-title="Lennard-Jones 势特征尺度与无量纲时间单位合成" aria-label="放大查看 Lennard-Jones 势特征尺度与无量纲时间单位合成">
+                    <img src="assets/figures/sol_25-26_q4a_lj_units/sol_25-26_q4a_lj_units.svg" width="624" height="267" alt="Left: Lennard-Jones potential curve Phi(r)/eps_0 vs r highlighting zero-crossing length unit sigma=0.3523 nm and well-depth energy unit eps_0=3.200e-20 J. Right: dimensional synthesis combining sigma, eps_0, and atomic mass m=9.746e-26 kg via Newton's second law to yield tau = sigma*sqrt(m/eps_0) = 6.148e-13 s (0.615 ps)." loading="lazy">
+                  </button>
+                </div>
+                <figcaption>LJ 势能曲线的特征尺度（$\sigma$、$\varepsilon_0$）与原子质量 $m$ 共同决定 MD 无量纲时间单位 $\tau \approx 0.615\text{ ps}$</figcaption>
+              </figure>
+              <p>注：若采用 CODATA 精确值 $k_{\mathrm{B}} = 1.380649\times 10^{-23}\text{ J/K}$，得 $\tau = 6.147\times 10^{-13}\text{ s}$，三位有效数字完全一致。</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="variant-box" id="q-24-25-q4a">
+        <summary>24-25 · Q4(a)</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+<p>In the molecular dynamics simulation of a system with $N$ atoms the inter-atomic potential is written as</p>
+<div class="math-block">$$\Phi(r_{ij}) = 4\varepsilon_0\left[\left(\frac{\sigma}{r_{ij}}\right)^{12} - \left(\frac{\sigma}{r_{ij}}\right)^6\right]\,,$$</div>
+<p>where $r_{ij}$ is the distance between two atoms $i$ and $j$. $V$ and $T$ are the volume and temperature of the system, respectively. $\sigma=0.3523\text{ nm}$ and $\varepsilon_0/k_B=2318.8\text{ K}$. The molar mass of atoms is $58.6934\text{ (g/mol)}$. If the positions are in units of $\sigma$ and all variables, quantities and equations in the simulation are dimensionless, what are the magnitudes of units for the quantities listed as follows?</p>
+<ol class="subparts subparts-roman">
+  <li class="subpart-item">
+    <span class="subpart-label">(i)</span>
+    <div class="subpart-body">
+<p>Time $t$; <span class="subpart-marks">(3 marks)</span></p>
+    </div>
+  </li>
+  <li class="subpart-item">
+    <span class="subpart-label">(ii)</span>
+    <div class="subpart-body">
+<p>Pressure. <span class="subpart-marks">(3 marks)</span></p>
+    </div>
+  </li>
+</ol>
+          </div>
+          <details class="solution-box">
+            <summary>与 25-26 例题的区别</summary>
+            <div class="solution-content">
+              <ul class="calc-list">
+                <li><strong>(i) 与 25-26 例题完全相同</strong>（材料参数 $\sigma,\varepsilon_0/k_B,M$ 与时间单位 $\tau=6.148\times 10^{-13}\text{ s}$ 一字不差）。</li>
+                <li><strong>(ii) 新增压强（Pressure）的约化单位：</strong>一旦选定长度 $\sigma$ 与能量 $\varepsilon_0$ 为基本单位，所有派生量都由量纲分析唯一确定。压强的物理量纲为“力/面积 = 能量/体积”（$\mathrm{N/m^2}=\mathrm{J/m^3}$），因此压强单位直接为 $P_0=\varepsilon_0/\sigma^3 \approx 7.318\times 10^{8}\text{ Pa}\;(731.8\text{ MPa})$，且与原子质量 $m$ 无关。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="variant-box" id="q-23-24-q4a">
+        <summary>23-24 · Q4(a)</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+<p>In the molecular dynamics simulation of a system with $N$ atoms the inter-atomic potential is written as</p>
+<div class="math-block">$$\Phi(r_{ij}) = 4\varepsilon_0\left[\left(\frac{\sigma}{r_{ij}}\right)^{12} - \left(\frac{\sigma}{r_{ij}}\right)^6\right],$$</div>
+<p>where $r_{ij}$ is the distance between two atoms $i$ and $j$. $V$ and $T$ are the volume and temperature of the system, respectively. $\sigma=0.3523\text{ nm}$ and $\varepsilon_0/k_B=2318.8\text{ K}$. The molar mass of atoms is $58.6934\text{ (g/mol)}$. If the positions are in units of $\sigma$ and all variables, quantities and equations in the simulation are dimensionless, what are the units for the quantities listed as follows?</p>
+<ol class="subparts subparts-roman">
+  <li class="subpart-item">
+    <span class="subpart-label">(i)</span>
+    <div class="subpart-body">
+<p>Time $t$; <span class="subpart-marks">(3 marks)</span></p>
+    </div>
+  </li>
+  <li class="subpart-item">
+    <span class="subpart-label">(ii)</span>
+    <div class="subpart-body">
+<p>Stress. <span class="subpart-marks">(3 marks)</span></p>
+    </div>
+  </li>
+</ol>
+          </div>
+          <details class="solution-box">
+            <summary>与 25-26 例题的区别</summary>
+            <div class="solution-content">
+              <ul class="calc-list">
+                <li><strong>(i) 与 25-26 例题完全相同</strong>；<strong>(ii) 将 24-25 的 Pressure 改问 Stress（应力）。</strong></li>
+                <li><strong>原因：</strong>应力（单位截面积上的内力）与压强具有完全相同的物理量纲 $\mathrm{N/m^2}=\mathrm{J/m^3}$，因此应力的约化单位与压强完全一致，仍为 $\varepsilon_0/\sigma^3 \approx 7.318\times 10^{8}\text{ Pa}$。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="variant-box" id="q-22-23-q4a">
+        <summary>22-23 · Q4(a)</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+<p>In the molecular dynamics simulation of a system with $N$ atoms the inter-atomic potential is written as</p>
+<div class="math-block">$$\Phi(r_{ij}) = 4\varepsilon_0\left[\left(\frac{\sigma}{r_{ij}}\right)^{12} - \left(\frac{\sigma}{r_{ij}}\right)^6\right],$$</div>
+<p>where $r_{ij}$ is the distance between two atoms $i$ and $j$. $V$ and $T$ are the volume and temperature of the system, respectively. $\sigma=0.3523$ nm and $\varepsilon_0/k_B=2318.8$ K. The molar mass of atoms is $58.6934$ (g/mol). If the positions are in unit of $\sigma$ and all variables, quantities and equations in the simulation are dimensionless, what are the units for the quantities listed as follows?</p>
+<ol class="subparts subparts-roman">
+  <li class="subpart-item">
+    <span class="subpart-label">(i)</span>
+    <div class="subpart-body">
+<p>Time $t$; <span class="subpart-marks">(3 marks)</span></p>
+    </div>
+  </li>
+  <li class="subpart-item">
+    <span class="subpart-label">(ii)</span>
+    <div class="subpart-body">
+<p>Hear flow $J_x = \frac{1}{V}\sum_i \delta E_i \cdot v_i^x + \sum_i \sum_{j&gt;i} (\vec{v}_i \cdot \vec{f}_{ij})r_{ij}^x$ , where $\vec{v}_i$ and $\delta E_i$ are the velocity and the deviation of energy of the $i$-th atom, respectively; $r_{ij}^x$ and $\vec{f}_{ij}$ are the $x$-component of $\mathbf{r}_{ij}$ and the force between the $i$-th and $j$-th atoms, respectively. <span class="subpart-marks">(6 marks)</span></p>
+    </div>
+  </li>
+</ol>
+          </div>
+          <details class="solution-box">
+            <summary>与 25-26 例题的区别</summary>
+            <div class="solution-content">
+              <ul class="calc-list">
+                <li><strong>(i) 与 25-26 例题完全相同</strong>；<strong>(ii) 新增复合输运量——热流密度（Heat flow / flux）$J_x$ 的约化单位。</strong></li>
+                <li><strong>量纲推导与物理含义：</strong>热流密度定义为“单位时间通过单位截面积的能量”（$\mathrm{W/m^2}=\mathrm{J/(m^2\cdot s)}$）。从第一项 $\frac{1}{V}\sum_i \delta E_i v_i^x$ 代入基本量纲（$V\sim\sigma^3$，$\delta E_i\sim\varepsilon_0$，$v_i^x\sim\sigma/\tau$）得：
+                  $$J_0 = \frac{1}{\sigma^3}\cdot \varepsilon_0 \cdot \frac{\sigma}{\tau} = \frac{\varepsilon_0}{\sigma^2 \tau} = \frac{\varepsilon_0^{3/2}}{\sigma^3 \sqrt{m}} \approx 4.193\times 10^{11}\text{ W/m}^2.$$
+                </li>
+                <li><strong>关于题干第二项的印刷说明：</strong>第二项维里热流贡献 $(\vec{v}_i\cdot\vec{f}_{ij})r_{ij}^x$ 原卷漏印了公共因子 $\frac{1}{V}$；补上 $\frac{1}{V}$ 后其量纲为 $\frac{1}{\sigma^3}\cdot\frac{\sigma}{\tau}\cdot\frac{\varepsilon_0}{\sigma}\cdot\sigma = \frac{\varepsilon_0}{\sigma^2\tau}$，与第一项严格一致。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+
+    <nav class="bottom-pager" aria-label="题型页翻页">
+      <div><a href="type-05-mc-potts-model.html">← Type 5</a></div>
+      <div><a href="index.html">目录</a></div>
+      <div><a href="type-07-md-cell-linked-list.html">Type 7 →</a></div>
+    </nav>
+  </main>
+  <dialog id="img-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-head">
+      <h2 id="lightbox-title">插图预览</h2>
+      <form method="dialog">
+        <button type="submit" class="lightbox-close" autofocus aria-label="关闭放大预览">✕</button>
+      </form>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" alt="">
+    </div>
+  </dialog>
+</body>
+</html>

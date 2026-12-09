@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Type 5 — ME6602 2022-2026考题</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, { delimiters: [ { left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false } ], throwOnError: false })"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="top-nav" aria-label="页面导航">
+      <div class="nav-crumbs">
+        <a href="index.html">← ME6602 2022-2026考题</a>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="btn" id="toggle-all-variants" aria-pressed="false">展开全部</button>
+      </div>
+    </nav>
+
+    <header class="type-header">
+      <h1>Type 5</h1>
+    </header>
+
+    <section class="year-list" aria-label="历年原题">
+      <details class="variant-box" id="q-25-26-q3b" open>
+        <summary>25-26 · Q3(b)</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+<p>In a two-dimensional (2D) Potts model, the Hamiltonian is written as follows:</p>
+<div class="math-block">$$H = -J \sum_{[i,j]}^{N} \delta(S_i, S_j) - \sum_{i=1}^{N} h \cdot S_i,$$</div>
+<p>where $S_i$ represents the spin at site $i$ and has a value chosen from $-1$, $0$ or $1$; $[i, j]$ denotes the neighboring sites. $\delta$ is Kronecker delta. $h$ is an applied external field. Periodic boundary conditions are applied to the spin system. $J$ is the exchange interaction between two spins. Monte Carlo simulation is employed to simulate the order-to-disorder transition in a system described by this model in a 5-by-5 square lattice, as shown in Figure Q3, where the solid triangle, circle and square represent $S_i=-1$, $0$ and $1$, respectively. Metropolis algorithm is used in the Monte Carlo simulation at the temperature $T=2J/k_B$, where $k_B$ is the Boltzmann constant.</p>
+<figure class="exam-fig">
+  <div class="fig-frame">
+    <button type="button" class="fig-trigger" data-title="25-26 Question 3(b) Figure Q3" aria-label="放大查看 25-26 Question 3(b) Figure Q3">
+      <img src="assets/25-26_q3_fig1.png" width="1029" height="956" alt="5-by-5 square lattice with spins represented by solid triangles, open circles, and open squares. Row 2 col 1 (open square) is enclosed in a dashed circle; row 4 col 3 (solid triangle) is enclosed in a dashed square.">
+    </button>
+  </div>
+  <figcaption>Figure Q3</figcaption>
+</figure>
+<ol class="subparts subparts-roman">
+  <li class="subpart-item">
+    <span class="subpart-label">(i)</span>
+    <div class="subpart-body">
+<p>Describe briefly how the Monte Carlo simulation is used to investigate the order-to-disorder transition of the system with $h=0$. <span class="subpart-marks">(4 marks)</span></p>
+    </div>
+  </li>
+  <li class="subpart-item">
+    <span class="subpart-label">(ii)</span>
+    <div class="subpart-body">
+<p>For the spins marked by a dash circle and a dash square in the system with $h=0$, what are the probabilities that they are updated into $S_i=0$, respectively? <span class="subpart-marks">(8 marks)</span></p>
+    </div>
+  </li>
+  <li class="subpart-item">
+    <span class="subpart-label">(iii)</span>
+    <div class="subpart-body">
+<p>For the spins marked by a dash circle and a dash square in the system with $h/\mathrm{J}=0.1$, what are the probabilities that they are updated into $S_i=0$, respectively? <span class="subpart-marks">(8 marks)</span></p>
+    </div>
+  </li>
+</ol>
+          </div>
+          <details class="solution-box">
+            <summary>解答</summary>
+            <div class="solution-content">
+              <h3>(i)</h3>
+              <p>当外场 $h=0$ 时，利用 Metropolis Monte Carlo 模拟研究 $5\times 5$ 周期晶格上 3 态 Potts 模型的有序—无序相变流程如下：</p>
+              <ul class="calc-list">
+                <li><strong>初始化与扫温：</strong>设定初始自旋构型（如全有序态或随机态）并施加周期性边界条件（PBC），从低温（$k_B T \ll J$）逐步升温至高温（$k_B T \gg J$）。</li>
+                <li><strong>Metropolis 抽样：</strong>在每一温度 $T$ 下，随机选取格点 $i$ 并提议新自旋 $S_i'\in\{-1,0,1\}\setminus\{S_i\}$，计算能量变化 $\Delta E = -J\sum_{j\in\mathrm{nn}(i)}[\delta(S_i',S_j)-\delta(S_i,S_j)]$；若 $\Delta E \le 0$ 则直接接受，若 $\Delta E > 0$ 则生成均匀随机数 $r\in(0,1)$，当 $r < \exp(-\Delta E / k_B T)$ 时接受该翻转，否则保留原构型。</li>
+                <li><strong>平衡态统计与相变判据：</strong>丢弃前期弛豫步后，统计各温度下的热力学系综平均量，包括 $q$ 态 Potts 序参量 $m = \frac{q\max_\alpha(N_\alpha/N)-1}{q-1}$（本题 $q=3$）、磁化率 $\chi = \frac{N}{k_B T}(\langle m^2\rangle - \langle m\rangle^2)$ 与定容比热 $C_v = \frac{\langle E^2\rangle - \langle E\rangle^2}{N k_B T^2}$。随温度升高经过临界温度 $T_c$ 时，序参量 $m$ 从有序态陡降至接近无序值，同时 $C_v(T)$ 与 $\chi(T)$ 在 $T_c$ 处出现尖锐峰值，标志有序—无序相变发生。</li>
+              </ul>
+
+              <h3>(ii)</h3>
+              <p>单格点自旋由 $S_i$ 试探更新为 $S_i'$ 时（按每条无向近邻键计一次，与课程习题 Ch.3 Q4 一致），能量变化为</p>
+              <div class="math-block">$$\Delta E = -J\bigl(n_{\text{new}} - n_{\text{old}}\bigr) - h(S_i' - S_i),$$</div>
+              <p>其中 $n_{\text{old}}$、$n_{\text{new}}$ 分别为 4 个最近邻中与原态 $S_i$、新态 $S_i'$ 相同的自旋个数。由 Figure Q3 读出两标记格点及其 4 个周期近邻（记行列为 $(r,c)$，$1\le r,c\le 5$）：</p>
+              <ul class="calc-list">
+                <li><strong>虚圆 $(2,1)$（$\square$，$S_i = +1 \to 0$）：</strong>4 个近邻为上 $(1,1)=-1$、下 $(3,1)=-1$、右 $(2,2)=+1$、左跨周期边界 $(2,5)=-1$。原态有 $n_{\text{old}} = 1$ 个同态近邻（$+1$），新态 $0$ 有 $n_{\text{new}} = 0$ 个同态近邻。当 $h=0$、$k_B T = 2J$ 时：</li>
+              </ul>
+              <div class="math-block">$$\Delta E_{\circ} = -J(0 - 1) = +J > 0 \implies w'_{\circ} = \exp\!\left(-\frac{\Delta E_{\circ}}{k_B T}\right) = e^{-1/2} \approx 0.6065.$$</div>
+              <ul class="calc-list">
+                <li><strong>虚框 $(4,3)$（$\blacktriangle$，$S_i = -1 \to 0$）：</strong>4 个近邻为上 $(3,3)=+1$、下 $(5,3)=+1$、左 $(4,2)=-1$、右 $(4,4)=+1$。同样有 $n_{\text{old}} = 1$（$-1$）、$n_{\text{new}} = 0$（$0$）。当 $h=0$、$k_B T = 2J$ 时：</li>
+              </ul>
+              <div class="math-block">$$\Delta E_{\square} = -J(0 - 1) = +J > 0 \implies w'_{\square} = \exp\!\left(-\frac{\Delta E_{\square}}{k_B T}\right) = e^{-1/2} \approx 0.6065.$$</div>
+
+              <h3>(iii)</h3>
+              <p>施加正外场 $h/J = 0.1$ 后，交换作用能差仍为 $+J$，但外场项 $-h(S_i'-S_i)$ 使两格点产生相反偏移：</p>
+              <div class="math-block">$$\begin{aligned}
+\text{虚圆 }(2,1)\;(S_i:+1\to 0,\;\Delta S=-1):&\quad \Delta E_{\circ} = J - 0.1J(-1) = 1.1J \implies w'_{\circ} = e^{-1.1/2} = e^{-0.55} \approx 0.5769, \\[4pt]
+\text{虚框 }(4,3)\;(S_i:-1\to 0,\;\Delta S=+1):&\quad \Delta E_{\square} = J - 0.1J(+1) = 0.9J \implies w'_{\square} = e^{-0.9/2} = e^{-0.45} \approx 0.6376.
+\end{aligned}$$</div>
+              <p>注：以上结果按课程习题（Ch.3 Q4）惯例，给出给定试探态 $S_i'=0$ 时的 Metropolis 接受概率 $w'=e^{-\Delta E/(k_B T)}$；若同时乘入从其余 $q-1=2$ 个状态中均匀随机提议 $S_i'=0$ 的提议概率 $\frac{1}{2}$，则单步总转移概率 $\frac{1}{2}w'$ 分别为 $0.3033$（$h=0$）与 $0.2885$（虚圆）、$0.3188$（虚框，$h/J=0.1$）。</p>
+              <figure class="exam-fig sol-fig sol-fig-wide">
+                <div class="fig-frame">
+                  <button type="button" class="fig-trigger" data-title="5x5 Potts 晶格 PBC 近邻识别与外场对翻转概率的影响" aria-label="放大查看 5x5 Potts 晶格 PBC 近邻识别与外场对翻转概率的影响">
+                    <img src="assets/figures/sol_25-26_q3b_potts/sol_25-26_q3b_potts.svg" width="651" height="304" alt="Left: 5x5 3-state Potts lattice highlighting dashed circle (2,1) with its PBC wrap-around neighbor (2,5) and matching bond to (2,2), and dashed square (4,3) with matching bond to (4,2). Right: horizontal bar chart comparing Metropolis acceptance probabilities w'=0.6065 at h=0 versus w'=0.5769 (circle) and w'=0.6376 (square) at h/J=0.1." loading="lazy">
+                  </button>
+                </div>
+                <figcaption>左：两标记格点的 4 近邻（含 $(2,1)\leftrightarrow(2,5)$ 周期回绕）及唯一同态键 $\delta=1$；右：外场 $h/J=0.1$ 引起接受概率双向分裂</figcaption>
+              </figure>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="variant-box" id="q-24-25-q3b">
+        <summary>24-25 · Q3(b)</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+<p>In a two-dimensional (2D) Potts model, the Hamiltonian is written as follows:</p>
+<div class="math-block">$$H = -J \sum_{[i,j]}^N \delta(S_i, S_j)\,,$$</div>
+<p>where $S_i$ represents the spin at site $i$ and has a value chosen from 1, 2 or 3; $[i, j]$ denotes the neighboring sites. $\delta$ is Kronecker delta. Periodic boundary conditions are applied to the spin system. $J$ is the exchange interaction between two spins. Monte Carlo simulation is employed to simulate the order-to-disorder transition in a system described by this model in a 5-by-5 square lattice, as shown in Figure Q3, where the solid triangle, circle and square represent $S_i=1$, 2 and 3, respectively. Metropolis algorithm is used in the Monte Carlo simulation at the temperature $T=J/k_B$, where $k_B$ is the Boltzmann constant.</p>
+<ol class="subparts subparts-roman">
+  <li class="subpart-item">
+    <span class="subpart-label">(i)</span>
+    <div class="subpart-body">
+<p>Describe briefly how the Monte Carlo simulation is used to investigate the order-to-disorder transition of the system. <span class="subpart-marks">(5 marks)</span></p>
+    </div>
+  </li>
+  <li class="subpart-item">
+    <span class="subpart-label">(ii)</span>
+    <div class="subpart-body">
+<p>For the spins marked by a dash circle and a dash square, what are the probabilities that they are updated into $S_i = 1$, respectively? <span class="subpart-marks">(10 marks)</span></p>
+<figure class="exam-fig">
+  <div class="fig-frame">
+    <button type="button" class="fig-trigger" data-title="24-25 Question 3(b) Figure Q3" aria-label="放大查看 24-25 Question 3(b) Figure Q3">
+      <img src="assets/24-25_q3_fig1.png" width="840" height="715" alt="A 5x5 square lattice of spins with shapes at each site: solid triangle (S_i=1), circle (S_i=2), square (S_i=3). Row 1 (top): circle, triangle, circle, triangle, triangle. Row 2: triangle, square, triangle, circle, circle (marked with a dashed circle). Row 3: circle, circle, square (marked with a dashed square), circle, circle. Row 4: circle, triangle, circle, square, triangle. Row 5 (bottom): triangle, triangle, square, square, triangle." loading="lazy">
+    </button>
+  </div>
+  <figcaption>Figure Q3</figcaption>
+</figure>
+    </div>
+  </li>
+</ol>
+          </div>
+          <details class="solution-box">
+            <summary>与 25-26 例题的区别</summary>
+            <div class="solution-content">
+              <ul class="calc-list">
+                <li><strong>无外场 $h$、自旋编号改为 $\{1,2,3\}$、温度减半为 $T=J/k_B$：</strong>因没有外场项 $-hS_i$，Kronecker $\delta(S_i,S_j)$ 只判别相邻自旋“是否相同”而与具体编号无关，故 $\{1,2,3\}$ 与 $\{-1,0,1\}$ 物理等价；温度由 $2J/k_B$ 降至 $J/k_B$ 后，若出现 $\Delta E > 0$，热激发接受率 $e^{-\Delta E/J}$ 衰减更快。</li>
+                <li><strong>核心差异——两标记格点均满足 $\Delta E \le 0$，直接以概率 $1$ 接受：</strong>与 25-26 例题两格点均为 $\Delta E > 0$（必须算指数）不同，本题虚圆 $(2,5)$（右跨 PBC 邻接 $(2,1)$）翻至 $S'=1$ 时同态近邻由 $2\to 2$（$\Delta E=0$），虚框 $(3,3)$ 翻至 $S'=1$ 时同态近邻由 $0\to 3$（$\Delta E=-3J \lt 0$）。由 Metropolis 准则 $w'=\min(1,e^{-\Delta E/(k_B T)})$，能量下降或不变的更新无条件接受，两者均得 $w'=1$——切忌机械代入 $e^{3J/J}$ 得出大于 $1$ 的错误结果。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="variant-box" id="q-23-24-q3b">
+        <summary>23-24 · Q3(b)</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+<p>In a two-dimensional (2D) Potts model, the Hamiltonian is written as follows:</p>
+<div class="math-block">$$H = -J \sum_{[i,j]}^N \delta(S_i, S_j)\,,$$</div>
+<p>where $S_i$ represents the spin at site $i$ and has a value chosen from $1$, $2$ or $3$; $[i, j]$ denotes the neighboring sites. $\delta$ is Kronecker delta. Periodic boundary conditions are applied to the spin system. $J$ is the exchange interaction between two spins. Monte Carlo simulation is employed to simulate the order-to-disorder transition in a system described by this model in a 5-by-5 square lattice, as shown in Figure Q3, where the solid triangle, circle and square represent $S_i=1$, $2$ and $3$, respectively. Metropolis algorithm is used in the Monte Carlo simulation at the temperature $T=J/k_B$, where $k_B$ is the Boltzmann constant.</p>
+<ol class="subparts subparts-roman">
+  <li class="subpart-item">
+    <span class="subpart-label">(i)</span>
+    <div class="subpart-body">
+<p>Describe briefly how the Monte Carlo simulation is used to investigate the order-to-disorder transition of the system. <span class="subpart-marks">(5 marks)</span></p>
+    </div>
+  </li>
+  <li class="subpart-item">
+    <span class="subpart-label">(ii)</span>
+    <div class="subpart-body">
+<p>For the spins marked by a dash circle and a dash square, what are the probabilities that they are updated into $S_i=1$, respectively? <span class="subpart-marks">(8 marks)</span></p>
+<figure class="exam-fig">
+  <div class="fig-frame">
+    <button type="button" class="fig-trigger" data-title="23-24 Question 3(b) Figure Q3" aria-label="放大查看 23-24 Question 3(b) Figure Q3">
+      <img src="assets/23-24_q3_fig1.png" width="1551" height="1332" alt="5-by-5 square lattice for the 2D Potts model containing solid black triangles, open circles, and open squares at the 25 lattice sites. An open circle at row 3, column 1 is enclosed in a dashed square, and an open square at row 4, column 4 is enclosed in a dashed circle." loading="lazy">
+    </button>
+  </div>
+  <figcaption>Figure Q3</figcaption>
+</figure>
+    </div>
+  </li>
+</ol>
+          </div>
+          <details class="solution-box">
+            <summary>与 25-26 例题的区别</summary>
+            <div class="solution-content">
+              <ul class="calc-list">
+                <li><strong>同 24-25 无外场模型与低温 $T=J/k_B$，仅更换标记格点位置：</strong>底层 5×5 晶格与 24-25 完全相同，但虚框移至左边界 $(3,1)$（需跨左周期边界连接 $(3,5)$），虚圆移至内点 $(4,4)$。</li>
+                <li><strong>结果同样落入 Metropolis 无条件接受分支：</strong>虚框 $(3,1)$ 翻至 $S'=1$ 时同态近邻 $2\to 2$（$\Delta E=0$），虚圆 $(4,4)$ 翻至 $S'=1$ 时同态近邻 $1\to 2$（$\Delta E=-J \lt 0$），均满足 $\Delta E\le 0$，故两者接受概率均为 $w'=1$（原因同 24-25，与 25-26 的正能垒情形形成对照）。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="variant-box" id="q-22-23-q3b">
+        <summary>22-23 · Q3(b)</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+<p>In a two-dimensional (2D) Potts model, the Hamiltonian is written as follows:</p>
+<div class="math-block">$$H = -J \sum_{[i, j]}^N \delta(S_i, S_j),$$</div>
+<p>where $S_i$ represents the spin at site $i$ and has a value chosen from 1, 2 or 3; $[i, j]$ denotes the neighboring sites. $\delta$ is Kronecker delta. Periodic boundary conditions are applied to the spin system. $J$ is the exchange interaction between two spins. Monte Carlo simulation is employed to simulate the order-to-disorder transition in a system described by this model in a 5-by-5 square lattice, as shown in Figure Q3, where the solid triangle, circle and square represent $S_i=1, 2$ and $3$, respectively. Metropolis algorithm is used in the Monte Carlo simulation at the temperature $T=J/k_B$, where $k_B$ is the Boltzmann constant.</p>
+<ol class="subparts subparts-roman">
+  <li class="subpart-item">
+    <span class="subpart-label">(i)</span>
+    <div class="subpart-body">
+<p>Describe briefly how the Monte Carlo simulation is used to investigate the order-to-disorder transition of the system. <span class="subpart-marks">(5 marks)</span></p>
+    </div>
+  </li>
+  <li class="subpart-item">
+    <span class="subpart-label">(ii)</span>
+    <div class="subpart-body">
+<p>For the spins marked by a dash circle and a dash square, what are the probabilities that they are updated into $S_i =1$, respectively? <span class="subpart-marks">(10 marks)</span></p>
+    </div>
+  </li>
+</ol>
+<figure class="exam-fig">
+  <div class="fig-frame">
+    <button type="button" class="fig-trigger" data-title="22-23 Question 3(b) Figure Q3" aria-label="放大查看 22-23 Question 3(b) Figure Q3">
+      <img src="assets/22-23_q3_fig1.png" width="723" height="714" alt="5-by-5 square lattice showing spins at each site as solid triangles, circles, and squares. A dashed circle encloses the square at row 1, column 2, and a dashed square encloses the circle at row 4, column 3." loading="lazy">
+    </button>
+  </div>
+  <figcaption>Figure Q3</figcaption>
+</figure>
+          </div>
+          <details class="solution-box">
+            <summary>与 25-26 例题的区别</summary>
+            <div class="solution-content">
+              <ul class="calc-list">
+                <li><strong>无外场、$T=J/k_B$，且两格点恰好同时考到 Metropolis 的两种分支：</strong>虚圆位于顶行 $(1,2)$，需用到<strong>纵向周期边界回绕</strong>（上近邻跨回底行 $(5,2)$）。</li>
+                <li><strong>为何两格点结果截然不同：</strong>虚圆 $(1,2)$（$\square$）翻至 $S'=1$（$\blacktriangle$）时，上回绕 $(5,2)$ 与下邻 $(2,2)$ 均为 $\square$，同态近邻由 $2\to 0$ 得 $\Delta E=+2J > 0$，在 $k_B T=J$ 下须按 Boltzmann 因子计算得 $w'=e^{-2J/J}=e^{-2}\approx 0.1353$（低温且连断两键，比 25-26 的 $e^{-0.5}$ 低得多）；而虚框 $(4,3)$（$\circ$）翻至 $S'=1$ 时同态近邻 $1\to 1$（$\Delta E=0$），直接以 $w'=1$ 接受。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+
+    <nav class="bottom-pager" aria-label="题型页翻页">
+      <div><a href="type-04-mc-sampling-integration.html">← Type 4</a></div>
+      <div><a href="index.html">目录</a></div>
+      <div><a href="type-06-md-reduced-units.html">Type 6 →</a></div>
+    </nav>
+  </main>
+  <dialog id="img-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-head">
+      <h2 id="lightbox-title">原卷插图</h2>
+      <form method="dialog">
+        <button type="submit" class="lightbox-close" autofocus aria-label="关闭放大预览">✕</button>
+      </form>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" alt="">
+    </div>
+  </dialog>
+</body>
+</html>

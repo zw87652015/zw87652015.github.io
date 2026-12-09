@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="356pt" height="156pt" viewBox="0 0 356 156">
+  <defs>
+    <marker id="rbc-arrow" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0.8 L 9 4 L 0 7.2 z" fill="#111827"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Arial, "Microsoft YaHei", sans-serif; }
+    .s { font-size: 72%; }
+  </style>
+
+  <!-- Unit 1: original 5-point stencil + insulated right wall -->
+  <g id="before-elim" transform="translate(10, 10)">
+<!-- Physical plate right-edge slice outline -->
+  <path d="M 116 18 H 8 V 112 H 116" fill="none" stroke="#cbd5e1" stroke-width="0.85" stroke-dasharray="3 2.5"/>
+  <line x1="116" y1="18" x2="116" y2="112" fill="none" stroke="#0f766e" stroke-width="1.6"/>
+  <g fill="none" stroke="#0f766e" stroke-width="0.8">
+    <line x1="116" y1="24" x2="121" y2="19"/>
+    <line x1="116" y1="34" x2="121" y2="29"/>
+    <line x1="116" y1="44" x2="121" y2="39"/>
+    <line x1="116" y1="54" x2="121" y2="49"/>
+    <line x1="116" y1="64" x2="121" y2="59"/>
+    <line x1="116" y1="74" x2="121" y2="69"/>
+    <line x1="116" y1="84" x2="121" y2="79"/>
+    <line x1="116" y1="94" x2="121" y2="89"/>
+    <line x1="116" y1="104" x2="121" y2="99"/>
+    <line x1="116" y1="112" x2="121" y2="107"/>
+  </g>
+  <text x="104" y="13" font-size="8" font-weight="700" fill="#0f766e">T<tspan class="s" font-size="6" dy="2">x</tspan><tspan dy="-2">=0</tspan></text>
+
+  <!-- 5-point stencil legs at (3,j) = (70, 65) -->
+  <line x1="24" y1="65" x2="116" y2="65" fill="none" stroke="#111827" stroke-width="1.3"/>
+  <line x1="70" y1="28" x2="70" y2="102" fill="none" stroke="#111827" stroke-width="1.3"/>
+
+  <!-- Weights (all 1/4) -->
+  <text x="47" y="59" font-size="8" font-weight="700" text-anchor="middle" fill="#374151">1/4</text>
+  <text x="92" y="59" font-size="8" font-weight="700" text-anchor="middle" fill="#374151">1/4</text>
+  <text x="82" y="48" font-size="8" font-weight="700" text-anchor="middle" fill="#374151">1/4</text>
+  <text x="82" y="87" font-size="8" font-weight="700" text-anchor="middle" fill="#374151">1/4</text>
+
+  <!-- Dashed elimination box around (4,j) -->
+  <rect x="106" y="55" width="20" height="20" rx="2" fill="none" stroke="#0f766e" stroke-width="1.05" stroke-dasharray="3.5 2"/>
+
+  <!-- Nodes -->
+  <circle cx="24" cy="65" r="3.2" fill="#ffffff" stroke="#111827" stroke-width="1.3"/>
+  <circle cx="70" cy="65" r="3.8" fill="#111827"/>
+  <circle cx="116" cy="65" r="3.2" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <circle cx="70" cy="28" r="3.2" fill="#ffffff" stroke="#111827" stroke-width="1.3"/>
+  <circle cx="70" cy="102" r="3.2" fill="#ffffff" stroke="#111827" stroke-width="1.3"/>
+
+  <!-- Node labels -->
+  <text x="24" y="79" font-size="8" text-anchor="middle" fill="#374151">(2,j)</text>
+  <text x="58" y="79" font-size="8" font-weight="700" text-anchor="middle" fill="#111827">(3,j)</text>
+  <text x="122" y="86" font-size="8" font-weight="700" text-anchor="start" fill="#0f766e">(4,j)</text>
+  <text x="70" y="13" font-size="8" text-anchor="middle" fill="#374151">(3,j+1)</text>
+  <text x="70" y="123" font-size="8" text-anchor="middle" fill="#374151">(3,j&#x2212;1)</text>
+  </g>
+  <text x="78" y="148" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111827">原五点模板 + 绝热壁</text>
+
+  <!-- Process connector -->
+  <line x1="158" y1="75" x2="195" y2="75" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <polygon points="193,71.8 201,75 193,78.2" fill="#111827"/>
+  <text x="180" y="66" font-size="8.5" font-weight="700" text-anchor="middle" fill="#0f766e">代入 T(4,j)</text>
+  <text x="180" y="88" font-size="8" text-anchor="middle" fill="#475569">消去边界点</text>
+
+  <!-- Unit 2: eliminated asymmetric stencil at i = 3 -->
+  <g id="after-elim" transform="translate(210, 10)">
+<!-- Physical plate right-edge slice outline -->
+  <path d="M 116 18 H 8 V 112 H 116" fill="none" stroke="#cbd5e1" stroke-width="0.85" stroke-dasharray="3 2.5"/>
+  <line x1="116" y1="18" x2="116" y2="112" fill="none" stroke="#0f766e" stroke-width="1.6"/>
+  <g fill="none" stroke="#0f766e" stroke-width="0.8">
+    <line x1="116" y1="24" x2="121" y2="19"/>
+    <line x1="116" y1="34" x2="121" y2="29"/>
+    <line x1="116" y1="44" x2="121" y2="39"/>
+    <line x1="116" y1="54" x2="121" y2="49"/>
+    <line x1="116" y1="64" x2="121" y2="59"/>
+    <line x1="116" y1="74" x2="121" y2="69"/>
+    <line x1="116" y1="84" x2="121" y2="79"/>
+    <line x1="116" y1="94" x2="121" y2="89"/>
+    <line x1="116" y1="104" x2="121" y2="99"/>
+    <line x1="116" y1="112" x2="121" y2="107"/>
+  </g>
+  <text x="104" y="13" font-size="8" font-weight="700" fill="#0f766e">T<tspan class="s" font-size="6" dy="2">x</tspan><tspan dy="-2">=0</tspan></text>
+
+  <!-- Asymmetric 3-neighbor legs into (3,j) = (70, 65) -->
+  <line x1="24" y1="65" x2="70" y2="65" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
+  <line x1="70" y1="102" x2="70" y2="65" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
+  <line x1="70" y1="28" x2="70" y2="65" fill="none" stroke="#6b7280" stroke-width="1.35" stroke-dasharray="3.5 2.5"/>
+
+  <!-- Eliminated weights -->
+  <text x="47" y="58" font-size="8.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">1/4</text>
+  <text x="89" y="87" font-size="8.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">1.5/4</text>
+  <text x="89" y="48" font-size="8.5" font-weight="700" text-anchor="middle" fill="#6b7280">1.5/4</text>
+
+  <!-- Nodes -->
+  <circle cx="24" cy="65" r="3.4" fill="#1d4ed8"/>
+  <circle cx="70" cy="65" r="4" fill="#b91c1c"/>
+  <circle cx="70" cy="28" r="3.4" fill="#ffffff" stroke="#6b7280" stroke-width="1.4"/>
+  <circle cx="70" cy="102" r="3.4" fill="#1d4ed8"/>
+
+  <!-- Node labels -->
+  <text x="24" y="79" font-size="8" text-anchor="middle" fill="#374151">(2,j)</text>
+  <text x="58" y="79" font-size="8" font-weight="700" text-anchor="middle" fill="#111827">(3,j)</text>
+  <text x="70" y="13" font-size="8" text-anchor="middle" fill="#374151">(3,j+1)</text>
+  <text x="70" y="123" font-size="8" text-anchor="middle" fill="#374151">(3,j&#x2212;1)</text>
+  </g>
+  <text x="278" y="148" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111827">i = 3 消元后模板</text>
+</svg>
