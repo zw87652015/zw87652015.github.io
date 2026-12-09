@@ -41,17 +41,22 @@
           <details class="solution-box">
             <summary>解答</summary>
             <div class="solution-content">
-              <p><strong>1. 定义离散 Fourier 变换与非线性项谱系数：</strong>在周期区间 $0\le x\le 1$（周期 $L=1$）的均匀网格 $x_j = j\Delta x = j/N$ 上，取中心化波数下标 $n\in\{-N/2+1,\dots,N/2-1\}$（记波数 $k_n = 2\pi n/L = 2\pi n$；若按 $0\le n\le N-1$ 编号，则 $n > N/2$ 的高频分量对应 $n - N$，Nyquist 模态 $N/2$ 置零），定义 $u$ 与非线性项 $u^3$ 的离散 Fourier 变换为</p>
+              <p><strong>1. 定义离散 Fourier 变换与非线性项谱系数：</strong>在周期区间 $0\le x\le 1$（周期 $L=1$）的均匀网格 $x_j = j\Delta x = j/N$ 上，取中心化波数下标 $n\in\{-N/2+1,\dots,N/2-1\}$（波数 $k_n = 2\pi n/L = 2\pi n$；若按 $0\le n\le N-1$ 编号，则 $n > N/2$ 的高频分量对应 $n - N$，Nyquist 模态 $N/2$ 置零）。分别记 $u$ 与非线性项 $u^3$ 的离散 Fourier 变换为：</p>
               <div class="math-block">$$\hat{u}_n(t) = \sum_{j=0}^{N-1} u(x_j,t)\,e^{-i2\pi n x_j}, \qquad \widehat{u^3}_n(t) = \sum_{j=0}^{N-1} u^3(x_j,t)\,e^{-i2\pi n x_j}.$$</div>
-              <p>数值推进中非线性项 $\widehat{u^3}_n(t)$ 通常以伪谱法计算（逆变换回物理空间 $\to$ 逐点立方 $u^3(x_j,t)$ $\to$ 再做离散 Fourier 变换），等价于谱空间的三重离散卷积。</p>
-              <p><strong>2. 周期边界下的逐项谱变换：</strong>对 $|n| < N/2$ 的模态，由逆变换 $u(x,t) = \frac{1}{N}\sum_{n} \hat{u}_n(t)e^{i2\pi n x}$ 对 $x$ 求导，每次求导等价于乘以 $ik_n = i2\pi n$，故原 PDE 右端三项分别映射为：</p>
+              <p>（注意：非线性项 $u^3$ 的变换不能写成 $(\hat{u}_n)^3$，实际计算时通常用伪谱法：逆变换回物理空间 $\to$ 逐点求立方 $u^3(x_j,t)$ $\to$ 再做离散 Fourier 变换。）</p>
+              <p><strong>2. 导出空间二阶导数与时间导数的变换关系：</strong>由离散 Fourier 逆变换表达式 $u(x,t) = \frac{1}{N}\sum_{n} \hat{u}_n(t)\,e^{i2\pi n x}$，对空间变量 $x$ 逐次求导（注意 $i^2 = -1$）：</p>
               <div class="math-block">$$\begin{aligned}
--0.5\,u &\;\longmapsto\; -0.5\,\hat{u}_n, \\
-+u^3 &\;\longmapsto\; +\widehat{u^3}_n, \\
--0.01\frac{\partial^2 u}{\partial x^2} &\;\longmapsto\; -0.01\,(i2\pi n)^2\,\hat{u}_n = +0.04\pi^2 n^2\,\hat{u}_n.
+\frac{\partial u}{\partial x} &= \frac{1}{N}\sum_{n} \hat{u}_n(t)\cdot (i2\pi n)\,e^{i2\pi n x}, \\[4pt]
+\frac{\partial^2 u}{\partial x^2} &= \frac{1}{N}\sum_{n} \hat{u}_n(t)\cdot (i2\pi n)^2\,e^{i2\pi n x} = \frac{1}{N}\sum_{n} \bigl(-4\pi^2 n^2\,\hat{u}_n(t)\bigr)\,e^{i2\pi n x}.
 \end{aligned}$$</div>
-              <p><strong>3. 变换后的谱空间控制方程：</strong>合并各项即得各波数模态 $n$ 的常微分方程：</p>
-              <div class="math-block">$$\frac{d\hat{u}_n}{dt} = \left(-0.5 + 0.04\pi^2 n^2\right)\hat{u}_n + \widehat{u^3}_n.$$</div>
+              <p>由此对比逆变换系数，立即得到二阶空间导数与时间导数的谱系数：</p>
+              <div class="math-block">$$\mathcal{F}\!\left\{\frac{\partial u}{\partial t}\right\}_n = \frac{d\hat{u}_n}{dt}, \qquad \mathcal{F}\!\left\{\frac{\partial^2 u}{\partial x^2}\right\}_n = -4\pi^2 n^2\,\hat{u}_n.$$</div>
+              <p><strong>3. 对原方程逐项取变换并合并同类项：</strong>将上述关系逐项代入 $\frac{\partial u}{\partial t} = -0.5u + u^3 - 0.01\frac{\partial^2 u}{\partial x^2}$：</p>
+              <div class="math-block">$$\begin{aligned}
+\frac{d\hat{u}_n}{dt} &= -0.5\,\hat{u}_n + \widehat{u^3}_n - 0.01\cdot\bigl(-4\pi^2 n^2\,\hat{u}_n\bigr) \\[4pt]
+&= -0.5\,\hat{u}_n + \widehat{u^3}_n + 0.04\pi^2 n^2\,\hat{u}_n \\[4pt]
+&= \left(-0.5 + 0.04\pi^2 n^2\right)\hat{u}_n + \widehat{u^3}_n.
+\end{aligned}$$</div>
               <p>注：上式严格按原题所印 $-0.01\,\partial^2 u/\partial x^2$ 推导；若原方程扩散项为正号 $+0.01\,\partial^2 u/\partial x^2$（物理正扩散，如期中参考解），则结果为 $\frac{d\hat{u}_n}{dt} = -(0.5 + 0.04\pi^2 n^2)\hat{u}_n + \widehat{u^3}_n$。另原题求和下标印作 $\sum_{n=0}^{N-1}$，实为对空间节点 $j=0,\dots,N-1$ 求和。</p>
             </div>
           </details>

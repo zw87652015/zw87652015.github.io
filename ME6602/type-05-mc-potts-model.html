@@ -76,23 +76,40 @@
               </ul>
 
               <h3>(ii)</h3>
-              <p>单格点自旋由 $S_i$ 试探更新为 $S_i'$ 时（按每条无向近邻键计一次，与课程习题 Ch.3 Q4 一致），能量变化为</p>
-              <div class="math-block">$$\Delta E = -J\bigl(n_{\text{new}} - n_{\text{old}}\bigr) - h(S_i' - S_i),$$</div>
-              <p>其中 $n_{\text{old}}$、$n_{\text{new}}$ 分别为 4 个最近邻中与原态 $S_i$、新态 $S_i'$ 相同的自旋个数。由 Figure Q3 读出两标记格点及其 4 个周期近邻（记行列为 $(r,c)$，$1\le r,c\le 5$）：</p>
+              <p><strong>1. 单格点翻转的能量变化公式：</strong>当且仅当格点 $i$ 由原自旋 $S_i$ 变为试探态 $S_i'$ 时，哈密顿量 $H = -J\sum_{[i,j]}\delta(S_i,S_j) - \sum_i hS_i$ 中所有不涉及格点 $i$ 的键能与外场项前后完全抵消，只剩格点 $i$ 与其 4 个最近邻 $j\in\mathrm{nn}(i)$ 的键能及自身外场能（按每条无向键计一次，与课程习题 Ch.3 Q4 一致）：</p>
+              <div class="math-block">$$\begin{aligned}
+E_{i,\text{old}} &= -J\sum_{j\in\mathrm{nn}(i)}\delta(S_i, S_j) - h S_i = -J\,n_{\text{old}} - h S_i, \\[4pt]
+E_{i,\text{new}} &= -J\sum_{j\in\mathrm{nn}(i)}\delta(S_i', S_j) - h S_i' = -J\,n_{\text{new}} - h S_i', \\[4pt]
+\Delta E &= E_{i,\text{new}} - E_{i,\text{old}} = -J\bigl(n_{\text{new}} - n_{\text{old}}\bigr) - h(S_i' - S_i),
+\end{aligned}$$</div>
+              <p>其中 $n_{\text{old}}$、$n_{\text{new}}$ 分别为 4 个最近邻中与 $S_i$、$S_i'$ 相同的自旋个数（因 $\delta(a,b)=1$ 当且仅当 $a=b$，否则为 $0$）。</p>
+              <p><strong>2. 逐个读取 4 近邻并代入 $h=0$、$k_B T = 2J$：</strong>由 Figure Q3 按行列 $(r,c)$（$1\le r,c\le 5$）读出：</p>
               <ul class="calc-list">
-                <li><strong>虚圆 $(2,1)$（$\square$，$S_i = +1 \to 0$）：</strong>4 个近邻为上 $(1,1)=-1$、下 $(3,1)=-1$、右 $(2,2)=+1$、左跨周期边界 $(2,5)=-1$。原态有 $n_{\text{old}} = 1$ 个同态近邻（$+1$），新态 $0$ 有 $n_{\text{new}} = 0$ 个同态近邻。当 $h=0$、$k_B T = 2J$ 时：</li>
+                <li><strong>虚圆 $(2,1)$（$\square$，$S_i = +1 \to S_i' = 0$）：</strong>4 个近邻依次为上 $(1,1)=-1$、下 $(3,1)=-1$、右 $(2,2)=+1$、左跨周期边界 $(2,5)=-1$。逐项计 Kronecker $\delta$：
+                  <div class="math-block">$$\begin{aligned}
+n_{\text{old}} &= \delta(+1,-1) + \delta(+1,-1) + \delta(+1,+1) + \delta(+1,-1) = 0 + 0 + 1 + 0 = 1, \\[3pt]
+n_{\text{new}} &= \delta(0,-1) + \delta(0,-1) + \delta(0,+1) + \delta(0,-1) = 0 + 0 + 0 + 0 = 0.
+\end{aligned}$$</div>
+                  <p>代入 $\Delta E$（$h=0$）并因 $\Delta E \gt 0$ 按 Metropolis 公式 $w' = \exp(-\Delta E / k_B T)$ 计算：</p>
+                  <div class="math-block">$$\Delta E_{\circ} = -J(0 - 1) = +J \gt 0 \implies w'_{\circ} = \exp\!\left(-\frac{J}{2J}\right) = e^{-0.5} \approx 0.6065.$$</div>
+                </li>
+                <li><strong>虚框 $(4,3)$（$\blacktriangle$，$S_i = -1 \to S_i' = 0$）：</strong>4 个近邻依次为上 $(3,3)=+1$、下 $(5,3)=+1$、左 $(4,2)=-1$、右 $(4,4)=+1$。逐项计 Kronecker $\delta$：
+                  <div class="math-block">$$\begin{aligned}
+n_{\text{old}} &= \delta(-1,+1) + \delta(-1,+1) + \delta(-1,-1) + \delta(-1,+1) = 0 + 0 + 1 + 0 = 1, \\[3pt]
+n_{\text{new}} &= \delta(0,+1) + \delta(0,+1) + \delta(0,-1) + \delta(0,+1) = 0 + 0 + 0 + 0 = 0.
+\end{aligned}$$</div>
+                  <p>代入 $\Delta E$ 与 $k_B T = 2J$：</p>
+                  <div class="math-block">$$\Delta E_{\square} = -J(0 - 1) = +J \gt 0 \implies w'_{\square} = \exp\!\left(-\frac{J}{2J}\right) = e^{-0.5} \approx 0.6065.$$</div>
+                </li>
               </ul>
-              <div class="math-block">$$\Delta E_{\circ} = -J(0 - 1) = +J > 0 \implies w'_{\circ} = \exp\!\left(-\frac{\Delta E_{\circ}}{k_B T}\right) = e^{-1/2} \approx 0.6065.$$</div>
-              <ul class="calc-list">
-                <li><strong>虚框 $(4,3)$（$\blacktriangle$，$S_i = -1 \to 0$）：</strong>4 个近邻为上 $(3,3)=+1$、下 $(5,3)=+1$、左 $(4,2)=-1$、右 $(4,4)=+1$。同样有 $n_{\text{old}} = 1$（$-1$）、$n_{\text{new}} = 0$（$0$）。当 $h=0$、$k_B T = 2J$ 时：</li>
-              </ul>
-              <div class="math-block">$$\Delta E_{\square} = -J(0 - 1) = +J > 0 \implies w'_{\square} = \exp\!\left(-\frac{\Delta E_{\square}}{k_B T}\right) = e^{-1/2} \approx 0.6065.$$</div>
 
               <h3>(iii)</h3>
-              <p>施加正外场 $h/J = 0.1$ 后，交换作用能差仍为 $+J$，但外场项 $-h(S_i'-S_i)$ 使两格点产生相反偏移：</p>
+              <p>当施加外场 $h/J = 0.1$（即 $h = 0.1J$）时，两格点的交换能差 $-J(n_{\text{new}}-n_{\text{old}})=+J$ 不变，只需加上外场能差 $-h(S_i'-S_i)$：</p>
               <div class="math-block">$$\begin{aligned}
-\text{虚圆 }(2,1)\;(S_i:+1\to 0,\;\Delta S=-1):&\quad \Delta E_{\circ} = J - 0.1J(-1) = 1.1J \implies w'_{\circ} = e^{-1.1/2} = e^{-0.55} \approx 0.5769, \\[4pt]
-\text{虚框 }(4,3)\;(S_i:-1\to 0,\;\Delta S=+1):&\quad \Delta E_{\square} = J - 0.1J(+1) = 0.9J \implies w'_{\square} = e^{-0.9/2} = e^{-0.45} \approx 0.6376.
+\text{虚圆 }(2,1)\;(S_i=+1\to S_i'=0):&\quad \Delta E_{\circ} = +J - 0.1J\cdot(0 - 1) = J + 0.1J = 1.1J, \\[3pt]
+&\quad w'_{\circ} = \exp\!\left(-\frac{1.1J}{2J}\right) = e^{-0.55} \approx 0.5769; \\[8pt]
+\text{虚框 }(4,3)\;(S_i=-1\to S_i'=0):&\quad \Delta E_{\square} = +J - 0.1J\cdot\bigl(0 - (-1)\bigr) = J - 0.1J = 0.9J, \\[3pt]
+&\quad w'_{\square} = \exp\!\left(-\frac{0.9J}{2J}\right) = e^{-0.45} \approx 0.6376.
 \end{aligned}$$</div>
               <p>注：以上结果按课程习题（Ch.3 Q4）惯例，给出给定试探态 $S_i'=0$ 时的 Metropolis 接受概率 $w'=e^{-\Delta E/(k_B T)}$；若同时乘入从其余 $q-1=2$ 个状态中均匀随机提议 $S_i'=0$ 的提议概率 $\frac{1}{2}$，则单步总转移概率 $\frac{1}{2}w'$ 分别为 $0.3033$（$h=0$）与 $0.2885$（虚圆）、$0.3188$（虚框，$h/J=0.1$）。</p>
               <figure class="exam-fig sol-fig">

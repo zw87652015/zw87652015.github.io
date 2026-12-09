@@ -62,16 +62,28 @@
             <summary>解答</summary>
             <div class="solution-content">
               <h3>(i)</h3>
-              <p><strong>1. 读取三节点坐标并计算行列式 $\Delta$：</strong>由 Figure Q2 网格得三顶点坐标分别为 $(x_1,y_1)=(0.2,\,0.9)$、$(x_2,y_2)=(0.9,\,0.5)$、$(x_3,y_3)=(0.1,\,0.3)$。对三节点线性三角形单元，形函数满足 $N_i(x_j,y_j)=\delta_{ij}$，统一写为 $N_i(x,y) = (a_i + b_i x + c_i y)/\Delta$，其中</p>
-              <div class="math-block">$$\Delta = \begin{vmatrix} 1 & x_1 & y_1 \\ 1 & x_2 & y_2 \\ 1 & x_3 & y_3 \end{vmatrix} = \begin{vmatrix} 1 & 0.2 & 0.9 \\ 1 & 0.9 & 0.5 \\ 1 & 0.1 & 0.3 \end{vmatrix} = (0.27 - 0.05) - (0.06 - 0.09) + (0.10 - 0.81) = -0.46 = -\frac{23}{50}.$$</div>
-              <p>（节点 $1\to 2\to 3$ 为顺时针编号，故 $\Delta = -2A < 0$，三角形面积 $A = |\Delta|/2 = 0.23$，负号在分子分母中自动抵消。）</p>
-              <p><strong>2. 逐项求解形函数系数：</strong>按轮换次序 $(i,j,k)\in\{(1,2,3),(2,3,1),(3,1,2)\}$，取 $a_i = x_j y_k - x_k y_j$、$b_i = y_j - y_k$、$c_i = x_k - x_j$：</p>
+              <p><strong>1. 读取节点坐标并建立形函数线性方程组：</strong>由 Figure Q2 网格直接读出三顶点坐标：</p>
+              <div class="math-block">$$(x_1,y_1) = (0.2,\,0.9), \qquad (x_2,y_2) = (0.9,\,0.5), \qquad (x_3,y_3) = (0.1,\,0.3).$$</div>
+              <p>设线性形函数为 $N_i(x,y) = \alpha_i + \beta_i x + \gamma_i y$（$i=1,2,3$）。由插值条件 $U(x_j,y_j)=U_j$，形函数须满足 Kronecker 性质 $N_i(x_j,y_j)=\delta_{ij}$（在自身节点取 $1$，在另两节点取 $0$）。以 $N_1$ 为例，列出三元线性方程组：</p>
+              <div class="math-block">$$\begin{bmatrix} 1 & x_1 & y_1 \\ 1 & x_2 & y_2 \\ 1 & x_3 & y_3 \end{bmatrix} \begin{bmatrix} \alpha_1 \\ \beta_1 \\ \gamma_1 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}.$$</div>
+              <p>由 Cramer 法则解此方程组，三个形函数可统一写成 $N_i(x,y) = \dfrac{a_i + b_i x + c_i y}{\Delta}$，其中系数行列式 $\Delta$ 按第一列展开计算：</p>
               <div class="math-block">$$\begin{aligned}
-N_1(x,y) &= \frac{(0.9\times 0.3 - 0.1\times 0.5) + (0.5 - 0.3)x + (0.1 - 0.9)y}{-0.46} = \frac{0.22 + 0.2x - 0.8y}{-0.46} = -\frac{11}{23} - \frac{10}{23}x + \frac{40}{23}y, \\[6pt]
-N_2(x,y) &= \frac{(0.1\times 0.9 - 0.2\times 0.3) + (0.3 - 0.9)x + (0.2 - 0.1)y}{-0.46} = \frac{0.03 - 0.6x + 0.1y}{-0.46} = -\frac{3}{46} + \frac{30}{23}x - \frac{5}{23}y, \\[6pt]
-N_3(x,y) &= \frac{(0.2\times 0.5 - 0.9\times 0.9) + (0.9 - 0.5)x + (0.9 - 0.2)y}{-0.46} = \frac{-0.71 + 0.4x + 0.7y}{-0.46} = \frac{71}{46} - \frac{20}{23}x - \frac{35}{23}y.
+\Delta = \begin{vmatrix} 1 & 0.2 & 0.9 \\ 1 & 0.9 & 0.5 \\ 1 & 0.1 & 0.3 \end{vmatrix}
+&= 1\cdot\begin{vmatrix} 0.9 & 0.5 \\ 0.1 & 0.3 \end{vmatrix} - 1\cdot\begin{vmatrix} 0.2 & 0.9 \\ 0.1 & 0.3 \end{vmatrix} + 1\cdot\begin{vmatrix} 0.2 & 0.9 \\ 0.9 & 0.5 \end{vmatrix} \\[4pt]
+&= (0.27 - 0.05) - (0.06 - 0.09) + (0.10 - 0.81) \\[4pt]
+&= 0.22 + 0.03 - 0.71 = -0.46 = -\frac{23}{50}.
 \end{aligned}$$</div>
-              <p>化为小数形式（保留 4 位小数，自检满足 $N_1+N_2+N_3 \equiv 1$ 及 $N_i(x_j,y_j)=\delta_{ij}$）：</p>
+              <p>（注意：节点 $1\to 2\to 3$ 按顺时针编号，故 $\Delta = -2A < 0$，三角形面积 $A = |\Delta|/2 = 0.23$，负号在分子分母中自动抵消。）</p>
+              <p><strong>2. 逐项计算 $a_i, b_i, c_i$ 并化简：</strong>按轮换下标 $(i,j,k)\in\{(1,2,3),(2,3,1),(3,1,2)\}$，分别代入 $a_i = x_j y_k - x_k y_j$、$b_i = y_j - y_k$、$c_i = x_k - x_j$：</p>
+              <div class="math-block">$$\begin{aligned}
+N_1(x,y) &= \frac{(0.9\times 0.3 - 0.1\times 0.5) + (0.5 - 0.3)x + (0.1 - 0.9)y}{-0.46} \\[4pt]
+&= \frac{0.22 + 0.2x - 0.8y}{-0.46} = -\frac{22}{46} - \frac{20}{46}x + \frac{80}{46}y = -\frac{11}{23} - \frac{10}{23}x + \frac{40}{23}y, \\[8pt]
+N_2(x,y) &= \frac{(0.1\times 0.9 - 0.2\times 0.3) + (0.3 - 0.9)x + (0.2 - 0.1)y}{-0.46} \\[4pt]
+&= \frac{0.03 - 0.6x + 0.1y}{-0.46} = -\frac{3}{46} + \frac{60}{46}x - \frac{10}{46}y = -\frac{3}{46} + \frac{30}{23}x - \frac{5}{23}y, \\[8pt]
+N_3(x,y) &= \frac{(0.2\times 0.5 - 0.9\times 0.9) + (0.9 - 0.5)x + (0.9 - 0.2)y}{-0.46} \\[4pt]
+&= \frac{-0.71 + 0.4x + 0.7y}{-0.46} = \frac{71}{46} - \frac{40}{46}x - \frac{70}{46}y = \frac{71}{46} - \frac{20}{23}x - \frac{35}{23}y.
+\end{aligned}$$</div>
+              <p>化为小数形式（保留 4 位小数；自检可知常数项之和为 $-\frac{11}{23}-\frac{3}{46}+\frac{71}{46}=1$，且 $x,y$ 系数之和均为 $0$，即 $N_1+N_2+N_3 \equiv 1$）：</p>
               <div class="math-block">$$\begin{aligned}
 N_1(x,y) &\approx -0.4783 - 0.4348x + 1.7391y, \\
 N_2(x,y) &\approx -0.0652 + 1.3043x - 0.2174y, \\
@@ -79,12 +91,18 @@ N_3(x,y) &\approx \phantom{-}1.5435 - 0.8696x - 1.5217y.
 \end{aligned}$$</div>
 
               <h3>(ii)</h3>
-              <p>三角形板形心（质心）坐标为三顶点算术平均：</p>
-              <div class="math-block">$$x_c = \frac{x_1+x_2+x_3}{3} = \frac{0.2+0.9+0.1}{3} = 0.4, \qquad y_c = \frac{y_1+y_2+y_3}{3} = \frac{0.9+0.5+0.3}{3} = \frac{17}{30} \approx 0.5667.$$</div>
-              <p>由面积坐标性质（或直接代入 $(x_c,y_c)$ 至 $N_1,N_2,N_3$ 验证），形心将原三角形均分为三个等面积子三角形，因此 $N_1(x_c,y_c) = N_2(x_c,y_c) = N_3(x_c,y_c) = \dfrac{1}{3}$，形心位移即三节点位移的等权平均：</p>
+              <p><strong>1. 求形心坐标：</strong>三角形板形心（质心）坐标为三顶点坐标的算术平均：</p>
+              <div class="math-block">$$x_c = \frac{x_1+x_2+x_3}{3} = \frac{0.2+0.9+0.1}{3} = 0.4 = \frac{2}{5}, \qquad y_c = \frac{y_1+y_2+y_3}{3} = \frac{0.9+0.5+0.3}{3} = \frac{17}{30} \approx 0.5667.$$</div>
+              <p><strong>2. 代入形函数求权重：</strong>将 $(x_c, y_c) = \left(\frac{2}{5},\,\frac{17}{30}\right)$ 直接代入 (i) 中三式（与几何上形心均分三角形面积得 $N_i = A_i/A = 1/3$ 一致）：</p>
               <div class="math-block">$$\begin{aligned}
-u_c &= \frac{1}{3}(u_1 + u_2 + u_3) = \frac{0.015 + 0.01 + 0.01}{3} = \frac{7}{600} \approx 0.0117, \\[4pt]
-v_c &= \frac{1}{3}(v_1 + v_2 + v_3) = \frac{0.015 + 0.02 + 0.01}{3} = \frac{0.045}{3} = 0.0150.
+N_1(x_c,y_c) &= -\frac{11}{23} - \frac{10}{23}\cdot\frac{2}{5} + \frac{40}{23}\cdot\frac{17}{30} = -\frac{11}{23} - \frac{4}{23} + \frac{68}{69} = \frac{-45 + 68}{69} = \frac{23}{69} = \frac{1}{3}, \\[4pt]
+N_2(x_c,y_c) &= -\frac{3}{46} + \frac{30}{23}\cdot\frac{2}{5} - \frac{5}{23}\cdot\frac{17}{30} = -\frac{3}{46} + \frac{12}{23} - \frac{17}{138} = \frac{-9 + 72 - 17}{138} = \frac{46}{138} = \frac{1}{3}, \\[4pt]
+N_3(x_c,y_c) &= \frac{71}{46} - \frac{20}{23}\cdot\frac{2}{5} - \frac{35}{23}\cdot\frac{17}{30} = \frac{71}{46} - \frac{8}{23} - \frac{119}{138} = \frac{213 - 48 - 119}{138} = \frac{46}{138} = \frac{1}{3}.
+\end{aligned}$$</div>
+              <p><strong>3. 代入节点位移求形心位移：</strong></p>
+              <div class="math-block">$$\begin{aligned}
+u_c &= N_1 u_1 + N_2 u_2 + N_3 u_3 = \frac{1}{3}(0.015 + 0.01 + 0.01) = \frac{0.035}{3} = \frac{7}{600} \approx 0.0117, \\[4pt]
+v_c &= N_1 v_1 + N_2 v_2 + N_3 v_3 = \frac{1}{3}(0.015 + 0.02 + 0.01) = \frac{0.045}{3} = 0.0150.
 \end{aligned}$$</div>
               <figure class="exam-fig sol-fig">
                 <div class="fig-frame">

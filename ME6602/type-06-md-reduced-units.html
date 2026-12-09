@@ -39,16 +39,26 @@
           <details class="solution-box">
             <summary>解答</summary>
             <div class="solution-content">
-              <p><strong>1. 由无量纲运动方程导出时间单位 $\tau$：</strong>取长度单位为 $\sigma$、能量单位为 $\varepsilon_0$、单原子质量为单位质量 $m$，并设时间单位为 $\tau$，令无量纲变量 $r^* = r/\sigma$、$\Phi^* = \Phi/\varepsilon_0$、$t^* = t/\tau$。代入牛顿第二定律 $m\frac{d^2 r}{dt^2} = -\frac{d\Phi}{dr}$：</p>
-              <div class="math-block">$$\frac{m\sigma}{\tau^2}\frac{d^2 r^*}{d(t^*)^2} = -\frac{\varepsilon_0}{\sigma}\frac{d\Phi^*}{dr^*} \implies \frac{m\sigma^2}{\varepsilon_0 \tau^2} = 1 \implies \tau = \sigma\sqrt{\frac{m}{\varepsilon_0}}.$$</div>
-              <p><strong>2. 换算国际单位制（SI）基准量并代入求解：</strong>取试卷封面常数 $k_{\mathrm{B}} = 1.38\times 10^{-23}\text{ J/K}$ 及阿伏伽德罗常数 $N_{\mathrm{A}} = 6.022\times 10^{23}\text{ mol}^{-1}$：</p>
+              <p><strong>1. 由牛顿第二定律无量纲化导出时间单位 $\tau$：</strong>选定三个基本物理量基准——长度单位 $\sigma$、能量单位 $\varepsilon_0$、单原子质量 $m$，并设待求时间单位为 $\tau$。将有量纲变量写成“单位 × 无量纲数”的形式：</p>
+              <div class="math-block">$$r = \sigma\,r^*, \qquad \Phi = \varepsilon_0\,\Phi^*, \qquad t = \tau\,t^*.$$</div>
+              <p>按微分换元法则，速度、加速度与受力分别化为：</p>
+              <div class="math-block">$$\frac{d^2 r}{dt^2} = \frac{\sigma}{\tau^2}\frac{d^2 r^*}{d(t^*)^2}, \qquad -\frac{d\Phi}{dr} = -\frac{\varepsilon_0}{\sigma}\frac{d\Phi^*}{dr^*}.$$</div>
+              <p>代入牛顿第二定律 $m\dfrac{d^2 r}{dt^2} = -\dfrac{d\Phi}{dr}$，两边同除以 $\dfrac{\varepsilon_0}{\sigma}$：</p>
+              <div class="math-block">$$m\frac{\sigma}{\tau^2}\frac{d^2 r^*}{d(t^*)^2} = -\frac{\varepsilon_0}{\sigma}\frac{d\Phi^*}{dr^*} \implies \left(\frac{m\sigma^2}{\varepsilon_0 \tau^2}\right)\frac{d^2 r^*}{d(t^*)^2} = -\frac{d\Phi^*}{dr^*}.$$</div>
+              <p>为使运动方程完全无量纲（即 $\frac{d^2 r^*}{d(t^*)^2} = -\frac{d\Phi^*}{dr^*}$），令前方系数等于 $1$，解出时间单位 $\tau$：</p>
+              <div class="math-block">$$\frac{m\sigma^2}{\varepsilon_0 \tau^2} = 1 \implies \tau^2 = \frac{m\sigma^2}{\varepsilon_0} \implies \tau = \sigma\sqrt{\frac{m}{\varepsilon_0}}.$$</div>
+              <p><strong>2. 统一换算为国际单位制（SI）并逐步代入：</strong>取试卷封面常数 $k_{\mathrm{B}} = 1.38\times 10^{-23}\text{ J/K}$ 及阿伏伽德罗常数 $N_{\mathrm{A}} = 6.022\times 10^{23}\text{ mol}^{-1}$（注意 $1\text{ nm} = 10^{-9}\text{ m}$，$1\text{ g/mol} = 10^{-3}\text{ kg/mol}$）：</p>
               <div class="math-block">$$\begin{aligned}
-\sigma &= 0.3523\text{ nm} = 3.523\times 10^{-10}\text{ m}, \\
-\varepsilon_0 &= 2318.8\text{ K}\times 1.38\times 10^{-23}\text{ J/K} = 3.1999\times 10^{-20}\text{ J}, \\
+\sigma &= 0.3523\text{ nm} = 0.3523\times 10^{-9}\text{ m} = 3.523\times 10^{-10}\text{ m}, \\[4pt]
+\varepsilon_0 &= \left(\frac{\varepsilon_0}{k_{\mathrm{B}}}\right)\cdot k_{\mathrm{B}} = 2318.8\text{ K}\times 1.38\times 10^{-23}\text{ J/K} = 3.1999\times 10^{-20}\text{ J}, \\[4pt]
 m &= \frac{M}{N_{\mathrm{A}}} = \frac{58.6934\times 10^{-3}\text{ kg/mol}}{6.022\times 10^{23}\text{ mol}^{-1}} = 9.7465\times 10^{-26}\text{ kg}.
 \end{aligned}$$</div>
-              <p>代入时间尺度表达式得：</p>
-              <div class="math-block">$$\tau = 3.523\times 10^{-10}\sqrt{\frac{9.7465\times 10^{-26}}{3.1999\times 10^{-20}}} = 6.148\times 10^{-13}\text{ s} \approx 0.615\text{ ps}.$$</div>
+              <p>先算根号内比值再开方，最后乘以 $\sigma$：</p>
+              <div class="math-block">$$\begin{aligned}
+\frac{m}{\varepsilon_0} &= \frac{9.7465\times 10^{-26}\text{ kg}}{3.1999\times 10^{-20}\text{ J}} = 3.0458\times 10^{-6}\text{ s}^2/\text{m}^2, \\[4pt]
+\sqrt{\frac{m}{\varepsilon_0}} &= \sqrt{3.0458\times 10^{-6}} = 1.7452\times 10^{-3}\text{ s/m}, \\[4pt]
+\tau &= 3.523\times 10^{-10}\text{ m} \times 1.7452\times 10^{-3}\text{ s/m} = 6.148\times 10^{-13}\text{ s} \approx 0.615\text{ ps}.
+\end{aligned}$$</div>
               <p>注：若采用 CODATA 精确值 $k_{\mathrm{B}} = 1.380649\times 10^{-23}\text{ J/K}$，得 $\tau = 6.147\times 10^{-13}\text{ s}$，三位有效数字完全一致。</p>
             </div>
           </details>

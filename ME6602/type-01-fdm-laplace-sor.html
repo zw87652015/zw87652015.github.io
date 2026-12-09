@@ -66,18 +66,37 @@
             <summary>解答</summary>
             <div class="solution-content">
               <h3>(a)</h3>
-              <p>取等间距三点 $x-2h$、$x-h$、$x$，对 $f(x-h)$ 与 $f(x-2h)$ 在 $x$ 处作 Taylor 展开：</p>
+              <p>取等间距三点 $x-2h$、$x-h$、$x$，先将 $f(x-h)$ 与 $f(x-2h)$ 在 $x$ 处作 Taylor 展开（展开至 $h^3$ 项）：</p>
               <div class="math-block">$$\begin{aligned}
-f(x-h) &= f(x) - h f'(x) + \frac{h^2}{2}f''(x) - \frac{h^3}{6}f'''(x) + O(h^4), \\
-f(x-2h) &= f(x) - 2h f'(x) + 2h^2 f''(x) - \frac{4h^3}{3}f'''(x) + O(h^4).
+f(x-h) &= f(x) - h f'(x) + \frac{h^2}{2}f''(x) - \frac{h^3}{6}f'''(x) + O(h^4), \tag{1} \\[4pt]
+f(x-2h) &= f(x) - 2h f'(x) + \frac{(2h)^2}{2}f''(x) - \frac{(2h)^3}{6}f'''(x) + O(h^4) \\
+&= f(x) - 2h f'(x) + 2h^2 f''(x) - \frac{4h^3}{3}f'''(x) + O(h^4). \tag{2}
 \end{aligned}$$</div>
-              <p>用 $4f(x-h) - f(x-2h)$ 消去 $f''(x)$ 项，整理即得二阶精度向后差分公式（首项截断误差为 $+\frac{h^2}{3}f'''(x)$）：</p>
+              <p>为消去二阶导数 $f''(x)$（从而使截断误差升至二阶），将 $(1)$ 式乘以 $4$：</p>
+              <div class="math-block">$$4f(x-h) = 4f(x) - 4h f'(x) + 2h^2 f''(x) - \frac{2h^3}{3}f'''(x) + O(h^4).$$</div>
+              <p>用上式减去 $(2)$ 式，可见 $+2h^2 f''(x)$ 恰好相消：</p>
+              <div class="math-block">$$\begin{aligned}
+4f(x-h) - f(x-2h) &= (4-1)f(x) + (-4+2)h f'(x) + \left(-\frac{2}{3} + \frac{4}{3}\right)h^3 f'''(x) + O(h^4) \\[4pt]
+&= 3f(x) - 2h f'(x) + \frac{2}{3}h^3 f'''(x) + O(h^4).
+\end{aligned}$$</div>
+              <p>将 $2h f'(x)$ 移至左端、其余项移至右端，两边同除以 $2h$，即得二阶精度向后差分公式（首项截断误差为 $+\frac{h^2}{3}f'''(x)$）：</p>
               <div class="math-block">$$f'(x) = \frac{3f(x) - 4f(x-h) + f(x-2h)}{2h} + \frac{h^2}{3}f'''(x) + O(h^3).$$</div>
 
               <h3>(b)</h3>
-              <p><strong>1. 绝热右边界消元与扫描顺序：</strong>固定边界 $T(0,j)=5^\circ\text{C}$、$T(i,0)=200^\circ\text{C}$、$T(i,4)=0^\circ\text{C}$，初值 $T^0(i,j)=0$。在绝热右壁 $i=4$ 处对 $T_x=0$ 应用 (a) 的二阶向后差分：</p>
-              <div class="math-block">$$\frac{3T(4,j) - 4T(3,j) + T(2,j)}{2\Delta x} = 0 \implies T(4,j) = \frac{4T(3,j) - T(2,j)}{3}.$$</div>
-              <p>将其代数消元代入 $i=3$ 处的五点中心差分模板，得两类内点 Gauss–Seidel 递推式（按行从下到上 $j=1\to 3$、从左到右 $i=1\to 3$ 原地扫描，左、下邻点取本轮新值 $T^{l+1}$，右、上邻点取旧值 $T^l$）：</p>
+              <p><strong>1. 内点五点模板与绝热右边界消元：</strong>已知 $\Delta x = \Delta y = 0.25$，固定边界为左壁 $T(0,j)=5^\circ\text{C}$、底壁 $T(i,0)=200^\circ\text{C}$、顶壁 $T(i,4)=0^\circ\text{C}$，初值 $T^0(i,j)=0$。先对二维 Laplace 方程 $\frac{\partial^2 T}{\partial x^2}+\frac{\partial^2 T}{\partial y^2}=0$ 应用二阶中心差分：</p>
+              <div class="math-block">$$\frac{T(i-1,j) - 2T(i,j) + T(i+1,j)}{\Delta x^2} + \frac{T(i,j-1) - 2T(i,j) + T(i,j+1)}{\Delta y^2} = 0.$$</div>
+              <p>因 $\Delta x = \Delta y$，两边同乘 $\Delta x^2$ 并整理即得标准五点方程：</p>
+              <div class="math-block">$$4T(i,j) = T(i-1,j) + T(i+1,j) + T(i,j-1) + T(i,j+1).$$</div>
+              <p>在绝热右壁 $i=4$（即 $x=1$）处，$\frac{\partial T}{\partial x}=0$，对其应用 (a) 问的二阶向后差分（三点依次为 $i=2,3,4$）：</p>
+              <div class="math-block">$$\frac{3T(4,j) - 4T(3,j) + T(2,j)}{2\Delta x} = 0 \implies 3T(4,j) = 4T(3,j) - T(2,j) \implies T(4,j) = \frac{4T(3,j) - T(2,j)}{3}.$$</div>
+              <p>当内点位于右壁相邻列 $i=3$ 时，将 $T(4,j)$ 代入五点方程 $4T(3,j)=T(2,j)+T(4,j)+T(3,j-1)+T(3,j+1)$，逐项合并同类项：</p>
+              <div class="math-block">$$\begin{aligned}
+4T(3,j) &= T(2,j) + \frac{4T(3,j) - T(2,j)}{3} + T(3,j-1) + T(3,j+1), \\[4pt]
+\left(4 - \frac{4}{3}\right)T(3,j) &= \left(1 - \frac{1}{3}\right)T(2,j) + T(3,j-1) + T(3,j+1), \\[4pt]
+\frac{8}{3}T(3,j) &= \frac{2}{3}T(2,j) + T(3,j-1) + T(3,j+1), \\[4pt]
+T(3,j) &= \frac{2/3}{8/3}T(2,j) + \frac{1}{8/3}\bigl[T(3,j-1) + T(3,j+1)\bigr] = \frac{1}{4}T(2,j) + \frac{3}{8}\bigl[T(3,j-1) + T(3,j+1)\bigr].
+\end{aligned}$$</div>
+              <p>按行优先从下到上（$j=1\to 3$）、从左到右（$i=1\to 3$）原地扫描（左、下邻点已更新故取 $T^{l+1}$，右、上邻点尚未更新故取 $T^l$），得两类 Gauss–Seidel 递推式：</p>
               <div class="math-block">$$T_{\text{GS}}^{l+1}(i,j) = \begin{cases}
 \dfrac{T^{l+1}(i-1,j) + T^{l}(i+1,j) + T^{l+1}(i,j-1) + T^{l}(i,j+1)}{4}, & i=1,2, \\[10pt]
 \dfrac{1}{4}T^{l+1}(2,j) + \dfrac{3}{8}\bigl[T^{l+1}(3,j-1) + T^{l}(3,j+1)\bigr], & i=3.
@@ -102,25 +121,25 @@ f(x-2h) &= f(x) - 2h f'(x) + 2h^2 f''(x) - \frac{4h^3}{3}f'''(x) + O(h^4).
                   <ul class="calc-list">
                     <li>$(1,1)$：$T_{\text{GS}}^1 = (5 + 0 + 200 + 0)/4 = 51.2500 \;\Rightarrow\; T^1 = 76.8750$</li>
                     <li>$(2,1)$：$T_{\text{GS}}^1 = (76.8750 + 0 + 200 + 0)/4 = 69.2188 \;\Rightarrow\; T^1 = 103.8281$</li>
-                    <li>$(3,1)$：$T_{\text{GS}}^1 = (103.8281 + 1.5\times 200 + 1.5\times 0)/4 = 100.9570 \;\Rightarrow\; T^1 = 151.4355$</li>
+                    <li>$(3,1)$：$T_{\text{GS}}^1 = \frac{1}{4}(103.8281) + \frac{3}{8}(200 + 0) = 100.9570 \;\Rightarrow\; T^1 = 151.4355$</li>
                     <li>$(1,2)$：$T_{\text{GS}}^1 = (5 + 0 + 76.8750 + 0)/4 = 20.4688 \;\Rightarrow\; T^1 = 30.7031$</li>
                     <li>$(2,2)$：$T_{\text{GS}}^1 = (30.7031 + 0 + 103.8281 + 0)/4 = 33.6328 \;\Rightarrow\; T^1 = 50.4492$</li>
-                    <li>$(3,2)$：$T_{\text{GS}}^1 = (50.4492 + 1.5\times 151.4355 + 1.5\times 0)/4 = 69.4006 \;\Rightarrow\; T^1 = 104.1010$</li>
+                    <li>$(3,2)$：$T_{\text{GS}}^1 = \frac{1}{4}(50.4492) + \frac{3}{8}(151.4355 + 0) = 69.4006 \;\Rightarrow\; T^1 = 104.1010$</li>
                     <li>$(1,3)$：$T_{\text{GS}}^1 = (5 + 0 + 30.7031 + 0)/4 = 8.9258 \;\Rightarrow\; T^1 = 13.3887$</li>
                     <li>$(2,3)$：$T_{\text{GS}}^1 = (13.3887 + 0 + 50.4492 + 0)/4 = 15.9595 \;\Rightarrow\; T^1 = 23.9392$</li>
-                    <li>$(3,3)$：$T_{\text{GS}}^1 = (23.9392 + 1.5\times 104.1010 + 1.5\times 0)/4 = 45.0227 \;\Rightarrow\; T^1 = 67.5340$</li>
+                    <li>$(3,3)$：$T_{\text{GS}}^1 = \frac{1}{4}(23.9392) + \frac{3}{8}(104.1010 + 0) = 45.0227 \;\Rightarrow\; T^1 = 67.5340$</li>
                   </ul>
                   <p><strong>第 2 次迭代（$T^2 = 1.5\,T_{\text{GS}}^2 - 0.5\,T^1$）：</strong></p>
                   <ul class="calc-list">
                     <li>$(1,1)$：$T_{\text{GS}}^2 = (5 + 103.8281 + 200 + 30.7031)/4 = 84.8828 \;\Rightarrow\; T^2 = 88.8867$</li>
                     <li>$(2,1)$：$T_{\text{GS}}^2 = (88.8867 + 151.4355 + 200 + 50.4492)/4 = 122.6929 \;\Rightarrow\; T^2 = 132.1252$</li>
-                    <li>$(3,1)$：$T_{\text{GS}}^2 = (132.1252 + 1.5\times 200 + 1.5\times 104.1010)/4 = 147.0692 \;\Rightarrow\; T^2 = 144.8860$</li>
+                    <li>$(3,1)$：$T_{\text{GS}}^2 = \frac{1}{4}(132.1252) + \frac{3}{8}(200 + 104.1010) = 147.0692 \;\Rightarrow\; T^2 = 144.8860$</li>
                     <li>$(1,2)$：$T_{\text{GS}}^2 = (5 + 50.4492 + 88.8867 + 13.3887)/4 = 39.4312 \;\Rightarrow\; T^2 = 43.7952$</li>
                     <li>$(2,2)$：$T_{\text{GS}}^2 = (43.7952 + 104.1010 + 132.1252 + 23.9392)/4 = 75.9901 \;\Rightarrow\; T^2 = 88.7606$</li>
-                    <li>$(3,2)$：$T_{\text{GS}}^2 = (88.7606 + 1.5\times 144.8860 + 1.5\times 67.5340)/4 = 101.8476 \;\Rightarrow\; T^2 = 100.7210$</li>
+                    <li>$(3,2)$：$T_{\text{GS}}^2 = \frac{1}{4}(88.7606) + \frac{3}{8}(144.8860 + 67.5340) = 101.8476 \;\Rightarrow\; T^2 = 100.7210$</li>
                     <li>$(1,3)$：$T_{\text{GS}}^2 = (5 + 23.9392 + 43.7952 + 0)/4 = 18.1836 \;\Rightarrow\; T^2 = 20.5811$</li>
                     <li>$(2,3)$：$T_{\text{GS}}^2 = (20.5811 + 67.5340 + 88.7606 + 0)/4 = 44.2189 \;\Rightarrow\; T^2 = 54.3588$</li>
-                    <li>$(3,3)$：$T_{\text{GS}}^2 = (54.3588 + 1.5\times 100.7210 + 1.5\times 0)/4 = 51.3601 \;\Rightarrow\; T^2 = 43.2731$</li>
+                    <li>$(3,3)$：$T_{\text{GS}}^2 = \frac{1}{4}(54.3588) + \frac{3}{8}(100.7210 + 0) = 51.3601 \;\Rightarrow\; T^2 = 43.2731$</li>
                   </ul>
                 </div>
               </details>

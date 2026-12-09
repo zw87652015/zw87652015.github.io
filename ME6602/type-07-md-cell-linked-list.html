@@ -54,7 +54,12 @@
                 </div>
                 <figcaption>Cell I 与 Cell II 的有向链表遍历序列（尾原子指向终止符 $0$）</figcaption>
               </figure>
-              <p><strong>2. 写入 HEAD 与 LIST 数组：</strong>每个晶胞的首原子编号存入 $\mathrm{HEAD}$；每条有向链接 $a \to b$ 记为 $\mathrm{LIST}(a) = b$，链尾原子写入 $0$：</p>
+              <p><strong>2. 逐条箭头写入 HEAD 与 LIST 元素：</strong>规则为“每个晶胞入口指向的首原子存入 $\mathrm{HEAD}(c)$；每条有向箭头 $a \to b$ 记为 $\mathrm{LIST}(a) = b$；无后继的链尾原子记为 $0$”：</p>
+              <ul class="calc-list">
+                <li><strong>Cell I（$c=1$）：</strong>入口指向 $7 \Rightarrow \mathrm{HEAD}(1)=7$；依次读箭头得 $\mathrm{LIST}(7)=3$、$\mathrm{LIST}(3)=5$、$\mathrm{LIST}(5)=2$、$\mathrm{LIST}(2)=1$、链尾 $\mathrm{LIST}(1)=0$。</li>
+                <li><strong>Cell II（$c=2$）：</strong>入口指向 $8 \Rightarrow \mathrm{HEAD}(2)=8$；依次读箭头得 $\mathrm{LIST}(8)=10$、$\mathrm{LIST}(10)=6$、$\mathrm{LIST}(6)=4$、$\mathrm{LIST}(4)=9$、链尾 $\mathrm{LIST}(9)=0$。</li>
+              </ul>
+              <p><strong>3. 按索引 $i = 1, 2, \dots, 10$ 汇总整理为数组：</strong></p>
               <table class="sol-table" aria-label="HEAD 与 LIST 数组结果">
                 <thead>
                   <tr>
