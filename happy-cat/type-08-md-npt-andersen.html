@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Type 8 — happy cat</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, { delimiters: [ { left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false } ], throwOnError: false })"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="top-nav" aria-label="页面导航">
+      <div class="nav-crumbs">
+        <a href="index.html">← happy cat</a>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="btn" id="toggle-all-variants" aria-pressed="false">展开全部</button>
+      </div>
+    </nav>
+
+    <header class="type-header">
+      <h1>Type 8</h1>
+    </header>
+
+    <section class="year-list" aria-label="例题与变式">
+      <details class="variant-box" id="p8-ex" open>
+        <summary>例题</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+<p>在立方模拟盒的恒压分子动力学模拟中，引入体积 $V$ 动力学后的扩展哈密顿量为：</p>
+<div class="math-block">$$H = K + U + H_V = K + U + \frac{1}{2}Q\dot{V}^2 + PV,$$</div>
+<p>其中 $P$ 为目标外压，$Q$ 为活塞质量常数，$K$ 与 $U$ 分别为分子总动能与总势能。第 $i$ 个原子（质量 $m$、受力 $\mathbf{f}_i$）的位置按立方盒边长缩放为 $\vec{r}_i = \vec{s}_i V^{1/3}$。</p>
+<ol class="subparts subparts-roman">
+  <li class="subpart-item">
+    <span class="subpart-label">(i)</span>
+    <div class="subpart-body">
+<p>写出速度 $\vec{v}_i$ 的表达式以及缩放坐标 $\vec{s}_i$ 的运动方程（须显式包含体积动力学变量 $V$ 与 $\dot{V}$）。</p>
+    </div>
+  </li>
+  <li class="subpart-item">
+    <span class="subpart-label">(ii)</span>
+    <div class="subpart-body">
+<p>设分子动能与相互作用共同产生的压力张量为 $\tilde{T}$，写出体积 $V$ 的运动方程（以 $\mathrm{Tr}(\tilde{T}) = (T_{xx}+T_{yy}+T_{zz})/3$ 表示）。</p>
+    </div>
+  </li>
+  <li class="subpart-item">
+    <span class="subpart-label">(iii)</span>
+    <div class="subpart-body">
+<p>简述在恒压恒温（$NPT$）分子动力学模拟中如何控制体系温度。</p>
+    </div>
+  </li>
+</ol>
+          </div>
+          <details class="solution-box">
+            <summary>解答</summary>
+            <div class="solution-content">
+              <h3>(i)</h3>
+              <p><strong>1. 缩放速度与扩展拉格朗日量：</strong>立方模拟盒边长为 $V^{1/3}$，已知第 $i$ 个原子位置缩放为 $\vec{r}_i = \vec{s}_i V^{1/3}$。对时间求全导数（应用乘积法则与 $\frac{d}{dt}(V^{1/3})=\frac{1}{3}V^{-2/3}\dot{V}$），对比 Andersen 动能所用的缩放速度 $\vec{v}_i$ 与真实坐标全导数 $\dot{\vec{r}}_i$：</p>
+              <div class="math-block">$$\vec{v}_i = \dot{\vec{s}}_i V^{1/3}, \qquad \dot{\vec{r}}_i = \frac{d}{dt}\bigl(\vec{s}_i V^{1/3}\bigr) = \dot{\vec{s}}_i V^{1/3} + \frac{1}{3}\vec{s}_i V^{-2/3}\dot{V}.$$</div>
+              <p>（注意：Andersen 恒压法将分子动能定义为 $K = \frac{1}{2}m\sum_{i=1}^{N}|\vec{v}_i|^2 = \frac{1}{2}mV^{2/3}\sum_{i=1}^{N}|\dot{\vec{s}}_i|^2$。）由哈密顿量 $H = (K + \frac{1}{2}Q\dot{V}^2) + (U + PV)$，动能减势能得扩展拉格朗日量：</p>
+              <div class="math-block">$$L = K + \frac{1}{2}Q\dot{V}^2 - U\!\left(V^{1/3}\vec{s}\right) - PV = \frac{1}{2}mV^{2/3}\sum_{i=1}^{N}|\dot{\vec{s}}_i|^2 + \frac{1}{2}Q\dot{V}^2 - U\!\left(V^{1/3}\vec{s}\right) - PV.$$</div>
+              <p><strong>2. 逐项计算 Euler–Lagrange 方程求 $\ddot{\vec{s}}_i$：</strong>对广义坐标 $\vec{s}_i$ 应用 $\dfrac{d}{dt}\!\left(\dfrac{\partial L}{\partial \dot{\vec{s}}_i}\right) = \dfrac{\partial L}{\partial \vec{s}_i}$：</p>
+              <div class="math-block">$$\begin{aligned}
+\text{左端：}\quad \frac{\partial L}{\partial \dot{\vec{s}}_i} &= \frac{1}{2}mV^{2/3}\cdot 2\dot{\vec{s}}_i = mV^{2/3}\dot{\vec{s}}_i, \\[4pt]
+\frac{d}{dt}\!\left(mV^{2/3}\dot{\vec{s}}_i\right) &= mV^{2/3}\ddot{\vec{s}}_i + m\left(\frac{2}{3}V^{-1/3}\dot{V}\right)\dot{\vec{s}}_i; \\[8pt]
+\text{右端：}\quad \frac{\partial L}{\partial \vec{s}_i} &= -\frac{\partial U}{\partial \vec{s}_i} = -\frac{\partial U}{\partial \vec{r}_i}\cdot\frac{\partial \vec{r}_i}{\partial \vec{s}_i} = \mathbf{f}_i V^{1/3} \qquad \left(\text{利用 }\mathbf{f}_i = -\frac{\partial U}{\partial \vec{r}_i}\text{ 及 }\frac{\partial \vec{r}_i}{\partial \vec{s}_i}=V^{1/3}\right).
+\end{aligned}$$</div>
+              <p>令左端等于右端，两边同除以 $mV^{2/3}$（注意 $\frac{V^{1/3}}{V^{2/3}} = V^{-1/3}$，$\frac{V^{-1/3}}{V^{2/3}} = V^{-1}$）并移项：</p>
+              <div class="math-block">$$mV^{2/3}\ddot{\vec{s}}_i + \frac{2}{3}mV^{-1/3}\dot{V}\dot{\vec{s}}_i = \mathbf{f}_i V^{1/3} \implies \ddot{\vec{s}}_i + \frac{2}{3}\dot{\vec{s}}_i\frac{\dot{V}}{V} = \frac{\mathbf{f}_i}{mV^{1/3}} \implies \ddot{\vec{s}}_i = \frac{\mathbf{f}_i}{mV^{1/3}} - \frac{2}{3}\dot{\vec{s}}_i\frac{\dot{V}}{V}.$$</div>
+
+              <h3>(ii)</h3>
+              <p>对体积广义坐标 $V$ 应用 Euler–Lagrange 方程 $\dfrac{d}{dt}\!\left(\dfrac{\partial L}{\partial \dot{V}}\right) = \dfrac{\partial L}{\partial V}$，先分别求左端与右端三项偏导：</p>
+              <div class="math-block">$$\begin{aligned}
+\text{左端：}\quad \frac{\partial L}{\partial \dot{V}} &= Q\dot{V} \implies \frac{d}{dt}\!\left(\frac{\partial L}{\partial \dot{V}}\right) = Q\ddot{V}; \\[8pt]
+\text{右端第 1 项（动能）：}\quad \frac{\partial K}{\partial V} &= \frac{1}{2}m\left(\frac{2}{3}V^{-1/3}\right)\sum_{i=1}^{N}|\dot{\vec{s}}_i|^2 = \frac{1}{3}mV^{-1/3}\sum_{i=1}^{N}\left(|\vec{v}_i|^2 V^{-2/3}\right) = \frac{1}{3V}\sum_{i=1}^{N}m|\vec{v}_i|^2, \\[6pt]
+\text{右端第 2 项（势能）：}\quad -\frac{\partial U}{\partial V} &= -\sum_{i=1}^{N}\frac{\partial U}{\partial \vec{r}_i}\cdot\frac{\partial \vec{r}_i}{\partial V} = \sum_{i=1}^{N}\mathbf{f}_i\cdot\left(\frac{1}{3}\vec{s}_i V^{-2/3}\right) = \sum_{i=1}^{N}\mathbf{f}_i\cdot\left(\frac{1}{3}\vec{r}_i V^{-1}\right) = \frac{1}{3V}\sum_{i=1}^{N}\mathbf{f}_i\cdot\vec{r}_i, \\[6pt]
+\text{右端第 3 项（压浴势）：}\quad -\frac{\partial (PV)}{\partial V} &= -P.
+\end{aligned}$$</div>
+              <p>（上式换回非缩放量时用到了 $\dot{\vec{s}}_i = \vec{v}_i V^{-1/3}$ 与 $\vec{s}_i = \vec{r}_i V^{-1/3}$。）将三项合并得：</p>
+              <div class="math-block">$$Q\ddot{V} = \frac{1}{3V}\left(\sum_{i=1}^{N}m|\vec{v}_i|^2 + \sum_{i=1}^{N}\mathbf{f}_i\cdot\vec{r}_i\right) - P.$$</div>
+              <p>上式右端第一项即由分子动能与相互作用维里项决定的瞬时内压 $\mathcal{P} = \mathrm{Tr}(\tilde{T}) = (T_{xx}+T_{yy}+T_{zz})/3$（按 MD 维里压张量正压约定；若 $\tilde{T}$ 取连续介质 Cauchy 应力号约定则 $\mathcal{P} = -\mathrm{Tr}(\tilde{T})$；在周期性边界条件下，维里相互作用项通常写成成对形式 $\sum_{i \lt j}\mathbf{r}_{ij}\cdot\mathbf{f}_{ij}$），故体积 $V$ 的运动方程为：</p>
+              <div class="math-block">$$\ddot{V} = \frac{\mathrm{Tr}(\tilde{T}) - P}{Q}, \qquad \mathrm{Tr}(\tilde{T}) = \frac{T_{xx}+T_{yy}+T_{zz}}{3} = \frac{1}{3V}\left(\sum_{i=1}^{N}m|\vec{v}_i|^2 + \sum_{i=1}^{N}\mathbf{f}_i\cdot\vec{r}_i\right).$$</div>
+
+              <h3>(iii)</h3>
+              <p>仅用 Andersen 压浴模拟采样的是等焓等压（$NPH$）系综；要实现恒压恒温（$NPT$）MD，需将压浴与<strong>恒温器（thermostat）</strong>联用。体系瞬时温度 $T$ 由能量均分定理与总动能相联系：$E_k = \sum_{i=1}^{N}\frac{1}{2}m|\vec{v}_i|^2 = \frac{3}{2}Nk_{\mathrm{B}}T$（质心动量固定时严格为 $\frac{3N-3}{2}k_{\mathrm{B}}T$），常用控温方法包括：</p>
+              <ul class="calc-list">
+                <li><strong>速度标定法（Velocity Scaling / Berendsen 热浴）：</strong>按目标温度与当前动能温度之比缩放各原子速度 $\vec{v}_i' = \lambda\vec{v}_i$（直接标定 $\lambda = \sqrt{T_0/T}$，或弱耦合 $\lambda = \sqrt{1 + \frac{\Delta t}{\tau_T}(\frac{T_0}{T}-1)}$），使体系温度趋近并维持在 $T_0$（简单高效，但不严格采样正则分布）。</li>
+                <li><strong>Nosé–Hoover 扩展热浴：</strong>引入与体系接触的虚拟热库及扩展变量 $s_N$（具热惯量 $Q_T$，与缩放坐标 $\vec{s}_i$ 区分），通过扩展拉格朗日量导出原子与热库耦合的运动方程，借助 $s_N$ 吸收或释放热量；与恒压压浴联用（严格形式如 Martyna–Tobias–Klein 方程）可精确采样 $NPT$ 系综。</li>
+                <li><strong>Andersen 随机热浴：</strong>每隔一定时间步随机选取部分原子，按目标温度 $T_0$ 下的 Maxwell–Boltzmann 分布重新抽样其速度，模拟粒子与热浴的随机热碰撞。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <details class="variant-box" id="p8-v1">
+        <summary>变式 1</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+<p>在与例题相同的立方盒恒压哈密顿量 $H = K + U + \frac{1}{2}Q\dot{V}^2 + PV$ 下，已知原子位置与速度分别按 $\vec{r}_i = \vec{s}_i V^{1/3}$ 和 $\vec{v}_i = \dot{\vec{s}}_i V^{1/3}$ 缩放，原子质量为 $m$、受力为 $\mathbf{f}_i$。</p>
+<ol class="subparts subparts-roman">
+  <li class="subpart-item">
+    <span class="subpart-label">(i)</span>
+    <div class="subpart-body">
+<p>推导缩放坐标 $\vec{s}_i$ 的运动方程（包含 $V$ 与 $\dot{V}$）。</p>
+    </div>
+  </li>
+  <li class="subpart-item">
+    <span class="subpart-label">(ii)</span>
+    <div class="subpart-body">
+<p>简述在恒压恒温分子动力学模拟中如何控制体系温度。</p>
+    </div>
+  </li>
+</ol>
+          </div>
+          <details class="solution-box">
+            <summary>与例题的区别</summary>
+            <div class="solution-content">
+              <ul class="calc-list">
+                <li><strong>题设已直接给出缩放速度 $\vec{v}=\dot{\vec{s}}V^{1/3}$：</strong>例题要求在 (i) 中自行写出速度表达式并区分 $\vec{v}_i$ 与全导数 $\dot{\vec{r}}_i$；本题已将其作为已知条件，可直接写入动能 $K=\frac{1}{2}mV^{2/3}\sum|\dot{\vec{s}}_i|^2$ 并推导 $\ddot{\vec{s}}_i$。</li>
+                <li><strong>省去了体积活塞运动方程 $\ddot{V}$：</strong>相比例题减少了 (ii) 问（由压力张量迹 $\mathrm{Tr}(\tilde{T})$ 推导 $\ddot{V}=(\mathrm{Tr}(\tilde{T})-P)/Q$），只保留对 $\vec{s}_i$ 做一次 Euler–Lagrange 推导与 NPT 控温方法两问，计算量更轻。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <details class="variant-box" id="p8-v2">
+        <summary>变式 2</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+<p>在与例题相同的立方盒恒压哈密顿量 $H = K + U + \frac{1}{2}Q\dot{V}^2 + PV$ 下，已知原子位置与速度分别按 $\vec{r} = \vec{s}V^{1/3}$、$\vec{v} = \dot{\vec{s}}V^{1/3}$ 缩放，质量为 $m$、受力为 $\mathbf{f}$，仅求缩放坐标 $\vec{s}$ 含体积动力学变量 $V,\dot{V}$ 的运动方程。</p>
+          </div>
+          <details class="solution-box">
+            <summary>与例题的区别</summary>
+            <div class="solution-content">
+              <ul class="calc-list">
+                <li><strong>进一步精简为单问：</strong>题设已给出 $\vec{v}=\dot{\vec{s}}V^{1/3}$，仅推导缩放坐标 $\vec{s}_i$ 的运动方程 $\ddot{\vec{s}}_i = \frac{\mathbf{f}}{mV^{1/3}} - \frac{2}{3}\dot{\vec{s}}_i\frac{\dot{V}}{V}$，既不求体积活塞方程 $\ddot{V}$，也不涉及恒温器控温机制。</li>
+                <li><strong>核心要点：</strong>只需由扩展拉格朗日量对 $\vec{s}_i$ 应用一次 Euler–Lagrange 方程，关键在于对 $mV^{2/3}\dot{\vec{s}}_i$ 求时间导数时勿漏乘积法则产生的体积耦合项 $+\frac{2}{3}mV^{-1/3}\dot{V}\dot{\vec{s}}_i$（移项除以 $mV^{2/3}$ 即得 $-\frac{2}{3}\dot{\vec{s}}_i\frac{\dot{V}}{V}$）。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+
+    <nav class="bottom-pager" aria-label="题型页翻页">
+      <div><a href="type-07-md-cell-linked-list.html">← Type 7</a></div>
+      <div><a href="index.html">目录</a></div>
+      <div></div>
+    </nav>
+  </main>
+</body>
+</html>
