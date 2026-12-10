@@ -27,6 +27,36 @@
       <h1>Type 8</h1>
     </header>
 
+    <details class="appendix-box study-guide" id="p8-guide" open>
+      <summary>思路拆解与推导巧招</summary>
+      <div class="appendix-content">
+        <h3>1. 物理故事与那条“少了一项”的速度公式</h3>
+        <p>普通分子动力学是把原子关在固定大小的死铁盒里跑，而恒压模拟要让盒子自己会呼吸：内压比外压 $P$ 大就膨胀，内压比外压小就收缩。Andersen 的妙招就是把盒子体积 $V$ 也当成一个带虚拟质量 $Q$ 的活塞！立方体边长是 $V^{1/3}$，原子在盒子里的百分比位置记作 $\vec{s}_i$，真实位置就是 $\vec{r}_i = \vec{s}_i V^{1/3}$。</p>
+        <div class="math-block">$$\vec{r}_i = \vec{s}_i V^{1/3}, \qquad \vec{v}_i = \dot{\vec{s}}_i V^{1/3}.$$</div>
+        <p>最容易让人看懵的是热运动速度 $\vec{v}_i = \dot{\vec{s}}_i V^{1/3}$：按乘积法则对 $\vec{r}_i$ 求时间导数明明有两项 $\dot{\vec{r}}_i = \dot{\vec{s}}_i V^{1/3} + \frac{1}{3}\vec{s}_i V^{-2/3}\dot{V}$，为什么第二项没了？千万别以为是求导漏写了一项——$\vec{v}_i = \dot{\vec{s}}_i V^{1/3}$ 根本不是对 $\vec{r}_i$ 求导推出来的，而是模型直接硬性规定的第二条并行缩放规则！原因特别硬核：要是真把完整的 $\dot{\vec{r}}_i$ 塞进动能里，那 $\vec{r}_i = \vec{s}_i V^{1/3}$ 就纯粹只是个数学换元，原子和体积 $V$ 会彻底各玩各的，算出来盒子根本感受不到原子的撞击压强，直接被外压 $-P$ 一路压塌到零！只有故意规定动能只用 $\vec{v}_i = \dot{\vec{s}}_i V^{1/3}$，才真正给盒子装上了能感受原子推力的虚拟墙壁，而且动能也不会跟着坐标原点乱变。</p>
+
+        <h3>2. 从 $H$ 写 $L$，一台拉格朗日机器推到底</h3>
+        <p>哈密顿量 $H$ 就是系统的总机械能，也就是总动能加总势能；而拉格朗日量 $L$ 是运动方程发生器，等于总动能减去总势能。只要把 $H$ 里带速度平方的项留作正号、把只跟位置和体积有关的势能项 $U$ 和 $PV$ 前面的加号改成减号，起手第一行立刻就能写出 $L$：</p>
+        <div class="math-block">$$L = \frac{1}{2}m V^{2/3}\sum_{j=1}^{N}|\dot{\vec{s}}_j|^2 + \frac{1}{2}Q\dot{V}^2 - U - PV.$$</div>
+        <p>顺带提一句，有时会看到 $-U(V^{1/3}\vec{s})$ 这种写法，那个括号是函数 $f(x)$ 的自变量记号，绝不是拿 $U$ 去乘 $V^{1/3}\vec{s}$！它只是提醒你 $U$ 肚子里藏着 $\vec{r}_i = V^{1/3}\vec{s}_i$，求导时别把 $U$ 当常数消成 $0$ 了。</p>
+        <p>所谓求某变量 $q$ 的运动方程，就是把它的二阶导数加速度 $\ddot{q}$ 单独解出来，全程只套一个公式 $\dfrac{d}{dt}\!\left(\dfrac{\partial L}{\partial \dot{q}}\right) = \dfrac{\partial L}{\partial q}$，外加保守力负梯度定义 $\mathbf{f}_i = -\dfrac{\partial U}{\partial \vec{r}_i}$——力永远往势能低的地方走所以带负号，正好跟 $-U$ 负负得正消成 $+\mathbf{f}_i$！求导时守好两条规矩就行：算偏导 $\frac{\partial}{\partial}$ 时像静态拍照，所有位置和速度互相当死常数，所以对某一个原子的 $\dot{\vec{s}}_i$ 求偏导时，其他 $N-1$ 个原子的项全死光变成 $0$，求和号 $\sum$ 当场消失；而对体积 $V$ 求偏导时，所有原子都共用同一个盒子 $V$，求和号 $\sum_{i=1}^{N}$ 就一直留着。一旦走到最外层的 $\frac{d}{dt}$ 就开始播放视频，所有变量全都随时间 $t$ 变化，$mV^{2/3}\dot{\vec{s}}_i$ 相乘求导千万记得用乘积法则拆出 $+\frac{2}{3}mV^{-1/3}\dot{V}\dot{\vec{s}}_i$，两边同除以 $mV^{2/3}$ 就直接拿到 $\ddot{\vec{s}}_i = \dfrac{\mathbf{f}_i}{mV^{1/3}} - \dfrac{2}{3}\dot{\vec{s}}_i\dfrac{\dot{V}}{V}$！</p>
+
+        <h3>3. 一眼认出压力张量的迹 $\mathrm{Tr}(\tilde{T})$ 与 $NPT$ 控温</h3>
+        <p>对体积 $q = V$ 再套一次拉格朗日方程，左边直接是活塞质量乘加速度 $Q\ddot{V}$，右边对 $K, -U, -PV$ 逐项求 $V$ 的偏导并换回 $\vec{v}_i, \vec{r}_i$ 后，减号 $-P$ 前面会冒出一大串含动能与作用力的式子。这里的 $\tilde{T}$ 是微观 $3\times 3$ 压力张量矩阵，主对角线上 $T_{xx}, T_{yy}, T_{zz}$ 分别是内部沿 $x, y, z$ 三个方向往外顶的正压力，每一项都由分子撞击动压与分子间作用力维里项组成。把这三行竖着加起来再除以 $3$ 取平均，速度分量平方和变成 $|\vec{v}_i|^2$，力与位置乘积之和变成 $f_{ix}r_{ix}+f_{iy}r_{iy}+f_{iz}r_{iz}$，刚好跟拉格朗日求导出来的那一整串一字不差：</p>
+        <div class="math-block">$$\mathrm{Tr}(\tilde{T}) = \frac{T_{xx}+T_{yy}+T_{zz}}{3} = \frac{1}{3V}\sum_{i=1}^{N}\Bigl(m|\vec{v}_i|^2 + f_{ix}r_{ix} + f_{iy}r_{iy} + f_{iz}r_{iz}\Bigr), \qquad \ddot{V} = \frac{\mathrm{Tr}(\tilde{T}) - P}{Q}.$$</div>
+        <p>就算临时忘了维里公式也不怕：能跟外压 $P$ 直接相减的物理量只能是内压，把 $-P$ 前面那一整块直接认成 $\mathrm{Tr}(\tilde{T})$ 就严丝合缝对上了！</p>
+        <p>最后，$NPT$ 这三个字母代表把原子数 $N$、压强 $P$、温度 $T$ 全都锁死不变。光加体积活塞只锁住了压强，总能量守恒但温度还会乱飘；而微观世界里的温度其实就是原子跑得有多快，由 $\sum_{i=1}^{N}\frac{1}{2}m|\vec{v}_i|^2 = \frac{3}{2}N k_{\mathrm{B}} T$ 决定。所谓控制温度，说白了就是给系统接一个恒温器实时盯紧原子速度——跑太快过热了就踩刹车减速，跑太慢偏冷了就踩油门加速。三种常用控温机制的英文表达如下：</p>
+        <div class="en-template">
+          <p>By the equipartition theorem, the instantaneous temperature $T$ is linked to the total kinetic energy via $K = \sum_{i=1}^{N}\frac{1}{2}m|\vec{v}_i|^2 = \frac{3}{2}N k_{\mathrm{B}} T$. To maintain a constant target temperature $T_0$ in an $NPT$ simulation, the barostat is coupled with a thermostat through methods such as:</p>
+          <ol class="calc-list">
+            <li>Velocity scaling or Berendsen thermostat: rescaling atomic velocities by $\vec{v}_i' = \sqrt{T_0 / T}\,\vec{v}_i$ so that the kinetic temperature stays at $T_0$.</li>
+            <li>Andersen thermostat: periodically selecting random atoms and reassigning their velocities from the Maxwell–Boltzmann distribution at $T_0$ to mimic stochastic collisions with a heat bath.</li>
+            <li>Nosé–Hoover thermostat: introducing an extra heat-bath degree of freedom as a dynamic friction variable in the extended equations of motion to exchange heat automatically.</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+
     <section class="year-list" aria-label="例题与变式">
       <details class="variant-box" id="p8-ex" open>
         <summary>例题</summary>

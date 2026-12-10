@@ -526,6 +526,45 @@ details.appendix-box[open] > summary {
   border-radius: 8px 8px 0 0;
 }
 
+/* 方法要点折叠区 */
+details.study-guide {
+  margin: 14px 0 22px;
+  border-left: 3px solid var(--accent);
+}
+
+details.study-guide > summary {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.study-guide .appendix-content h3 {
+  margin: 1.1em 0 0.4em;
+  font-size: 1.02em;
+}
+
+.study-guide .appendix-content h3:first-child {
+  margin-top: 0;
+}
+
+.study-guide .appendix-content p {
+  margin: 0.5em 0;
+}
+
+.en-template {
+  margin: 0.6em 0 0.4em;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--surface-subtle);
+  font-size: 0.93em;
+  line-height: 1.7;
+}
+
+.en-template p {
+  margin: 0.4em 0;
+}
+
 .variant-content,
 .appendix-content {
   padding: 16px 20px 18px;

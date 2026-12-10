@@ -27,6 +27,26 @@
       <h1>Type 2</h1>
     </header>
 
+    <details class="appendix-box study-guide" id="p2-guide" open>
+      <summary>思路拆解与手算巧招</summary>
+      <div class="appendix-content">
+        <h3>1. 为什么要全换成“戴帽子”的变量？</h3>
+        <p>原方程既有时间求导又有空间二阶求导 $\dfrac{\partial^2 u}{\partial x^2}$，网格上每个点都跟左右邻居死死绑在一起。做离散 Fourier 变换就是把波形 $u(x,t)$ 拆成不同频率的波 $e^{i2\pi n x}$ 叠加，每个频率的振幅记成戴帽子的 $\hat{u}_n(t)$。一旦换到频率空间，所有讨厌的“对空间 $x$ 求导”都会直接退化成简单的“乘以 $i2\pi n$”，偏微分方程当场变成只对时间 $t$ 求导的普通一阶方程，程序只要先做快速变换戴上帽子，按时间步往前推，最后逆变换摘掉帽子就搞定了！</p>
+
+        <h3>2. 起手第一行先写什么？照着正变换改两处就行</h3>
+        <p>整道题唯一需要主动先写下来的就是逆变换式子，而且根本不用硬背。已知条件里一定给了正变换 $\hat{u}_n(t) = \sum_{j=0}^{N-1} u(x_j,t)\,e^{-i2\pi n x_j}$，你只要对着它改两个小地方——求和前面乘个 $1/N$ 改成对 $n$ 求和，再把指数上的负号改成正号，第一行直接写：</p>
+        <div class="math-block">$$u(x,t) = \frac{1}{N}\sum_{n} \hat{u}_n(t)\,e^{i2\pi n x}.$$</div>
+        <p>盯着右边看一眼就全通了：时间 $t$ 只待在 $\hat{u}_n(t)$ 里，空间 $x$ 只挂在指数 $e^{i2\pi n x}$ 上！所以对 $t$ 求导系数就是 $\dfrac{d\hat{u}_n}{dt}$；对 $x$ 求一次导，指数自动掉下来一个 $i2\pi n$；对 $x$ 求两次导，就掉下来 $(i2\pi n)^2$，算上 $i^2 = -1$ 正好就是 $-4\pi^2 n^2$！</p>
+        <p>唯一容易踩的坑就是 $u^3$、$u^5$ 这种高次非线性项：变换是求和，和的立方不等于立方的和，所以绝对不能写成 $(\hat{u}_n)^3$！遇到任何 $u^k$，老老实实把它捆成一个整体盖顶大宽帽 $\widehat{u^k}_n$，顺手补一句定义就稳了：</p>
+        <div class="math-block">$$\widehat{u^k}_n(t) = \sum_{j=0}^{N-1} u^k(x_j,t)\,e^{-i2\pi n x_j}, \qquad u^k(x,t) = \frac{1}{N}\sum_{n} \widehat{u^k}_n(t)\,e^{i2\pi n x}.$$</div>
+
+        <h3>3. 统一穿上外套，再两边同时脱掉外套</h3>
+        <p>很多人把求完导的式子往原方程里代的时候会卡壳：左边带着 $\frac{1}{N}\sum_n e^{i2\pi n x}$，右边却直接写成了光杆的 $-2\hat{u}_n + \widehat{u^3}_n$，两边长相不一样怎么消？秘诀就是让原方程里的每一项——包括 $u$、$u^3$、$u^5$——全都统一穿上逆变换这件外套 $\frac{1}{N}\sum_n [\cdots]\,e^{i2\pi n x}$ 再代进去：</p>
+        <div class="math-block">$$\frac{1}{N}\sum_{n}\left[\frac{d\hat{u}_n}{dt}\right]e^{i2\pi n x} = \frac{1}{N}\sum_{n}\Bigl[c_1\hat{u}_n + \widehat{u^3}_n + c_2(-4\pi^2 n^2\hat{u}_n)\Bigr]e^{i2\pi n x}.$$</div>
+        <p>就像多项式两边同次幂系数必须对应相等一样，不同频率的波 $e^{i2\pi n x}$ 互相正交独立，所以对每一个固定的 $n$，两边方括号里的内容必须相等！两边同时脱掉 $\frac{1}{N}\sum_n \cdots e^{i2\pi n x}$ 这件外套，把带 $\hat{u}_n$ 的项合并到一起，直接收工！</p>
+      </div>
+    </details>
+
     <section class="year-list" aria-label="例题与变式">
       <details class="variant-box" id="p2-ex" open>
         <summary>例题</summary>
