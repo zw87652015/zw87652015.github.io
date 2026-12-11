@@ -27,6 +27,36 @@
       <h1>Type 4</h1>
     </header>
 
+    <details class="appendix-box study-guide" id="p4-guide" open>
+      <summary>思路拆解与手算巧招</summary>
+      <div class="appendix-content">
+        <h3>1. 线性分布四步流水线与归一化验算</h3>
+        <p>程序自带的随机数发生器默认只能吐出 $[0,1]$ 上均匀分布的随机数 $r$，想把它捏成任意目标概率密度 $P(s)$，先得守住概率密度的两条铁规矩：在取值区间 $[s_{\min}, s_{\max}]$ 内处处 $P(s) \ge 0$，而且曲线下总面积严格等于 $1$，即 $\int_{s_{\min}}^{s_{\max}} P(s)\,ds = 1$。最简单的特例是把 $[0,1]$ 均匀随机数 $u$ 变成 $[-1,1]$ 均匀随机数：目标宽度是 $2$，先乘 $2$ 拉成 $[0,2]$ 再减 $1$ 往左挪一格，一行 $r = 2u - 1$ 就搞定；推广到任意均匀区间 $[a,b]$ 永远是 $r = a + (b-a)u$。</p>
+        <p>遇到斜线形状的线性概率密度 $P(s)$，按反函数变换法走固定四步就行：第一步千万别省，先算一下默认区间 $[0,1]$ 上的积分等不等于 $1$；第二步利用累积概率面积相等列方程 $r = \int_{s_{\min}}^{s} P(t)\,dt$，注意上限写的是待求的未知位置 $s$ 而不是区间总终点；第三步对一次函数积完分必出一元二次方程，用求根公式反解出 $s(r)$，面对根号前的正负号，直接把 $r=0$ 和 $r=1$ 代进去试一下，飞出取值区间外面的那个根当场淘汰；第四步别只扔个公式就停笔，补上三句生成流程：生成均匀随机数 $r$、代入反函数算出 $s$、重复抽样得到目标序列。</p>
+        <p>为什么第一步验面积能救命？拿 $P(s) = (4-3s)/4$ 来看，在 $[0,1]$ 上积分只有 $5/8$；就算从 $0$ 一路积到直线跌破零点的极限位置 $s = 4/3$，整个正半轴直角三角形面积也才 $\frac{1}{2}\times\frac{4}{3}\times 1 = 2/3$，只要左端点死守在 $0$ 就永远凑不够 $1$！遇到这种题设声称已归一化却没给支撑区间的情况，有两条自洽路子：要么锁定区间 $[0,1]$ 先除以 $5/8$ 重归一化为 $\tilde{P}(s) = (8-6s)/5$ 再积分反解；要么保留原式系数不变、取右端点 $1$ 反解出使总面积等于 $1$ 的左端点 $s_{\min} = -1/3$，再从 $-1/3$ 积到 $s$。</p>
+
+        <h3>2. 一维积不出就拉两个凑极坐标：Box–Muller 高斯抽样</h3>
+        <p>标准高斯分布的概率密度是固定式子 $P(z) = \frac{1}{\sqrt{2\pi}}e^{-z^2/2}$，如果照搬一维反函数法去积 $\int e^{-t^2/2}\,dt$ 会当场卡死，因为外面缺了一个一次项因子来接住指数求导，它根本没有初等原函数！破局妙招是一次同时生成两个互相独立的标准高斯随机变量 $z_1$ 和 $z_2$，把两个密度直接相乘凑出二维联合分布 $\frac{1}{2\pi}e^{-(z_1^2+z_2^2)/2}\,dz_1\,dz_2$。换成极坐标 $z_1 = R\cos\theta,\ z_2 = R\sin\theta$ 后，微元小格子的面积等于径向长 $dR$ 乘以圆弧宽 $R\,d\theta$，即 $dz_1\,dz_2 = R\,dR\,d\theta$，白送出来的这个 $R$ 太救命了！联合概率当场拆成只含 $R$ 的 $e^{-R^2/2}R\,dR$ 乘以只含 $\theta$ 的 $\frac{1}{2\pi}\,d\theta$，说明半径 $R \in [0,+\infty)$ 和角度 $\theta \in [0,2\pi)$ 互相独立、各玩各的，二维难题瞬间裂变成两道独立的一维反函数题。</p>
+        <p>算半径积分 $\int_0^R e^{-t^2/2}t\,dt$ 时不用死背：令指数顶上的 $u = -t^2/2$，求导就是 $du = -t\,dt$，原式直接变成 $-\int e^u\,du = -e^{-t^2/2}$，代入上下限 $0$ 到 $R$ 就拿到 $1 - e^{-R^2/2}$。老老实实令它等于第一个均匀随机数 $r_1$，即 $1 - e^{-R^2/2} = r_1$，移项得 $e^{-R^2/2} = 1 - r_1$；因为 $1 - r_1$ 和 $r_1$ 同样在 $(0,1]$ 上均匀分布，为了少算一次减法直接把 $1 - r_1$ 记作均匀随机数 $u_1$，解出 $R = \sqrt{-2\ln u_1}$。角度那边从 $0$ 积到 $\theta$ 得 $\theta/(2\pi) = u_2$，即 $\theta = 2\pi u_2$。最后把过渡桥梁 $R$ 和 $\theta$ 塞回 $R\cos\theta$ 与 $R\sin\theta$，就二换二同时吐出一对独立的标准高斯随机数：</p>
+        <div class="math-block">$$z_1 = \sqrt{-2\ln u_1}\cos(2\pi u_2), \qquad z_2 = \sqrt{-2\ln u_1}\sin(2\pi u_2).$$</div>
+        <p>如果题目要求任意均值 $\mu$ 与标准差 $\sigma$ 的高斯分布，最后补一步线性缩放平移 $x = \mu + \sigma z_1$ 就齐活了。</p>
+
+        <h3>3. 反函数解不出怎么办？投飞镖舍选法与重要性积分</h3>
+        <p>遇到 $P(s) = A\sin^2(\pi s)$ 在 $[0,1]$ 上先求归一化常数 $A$，有个三秒心算法：$\sin^2(\pi s)$ 和 $\cos^2(\pi s)$ 在半周期 $[0,1]$ 上波形面积一模一样大，而它俩加起来恒等于 $1$，所以每个面积必定是一半 $1/2$，立刻得出 $A/2 = 1 \implies A = 2$！写正式推导步骤时用二倍角降幂 $\sin^2(\pi s) = \frac{1 - \cos(2\pi s)}{2}$ 就能积出同样结果。但接下来如果继续写累积积分 $r = \int_0^s 2\sin^2(\pi t)\,dt = s - \frac{\sin(2\pi s)}{2\pi}$，一个 $s$ 在外面、另一个 $s$ 锁在 $\sin$ 里面，根本没法反解出 $s$！</p>
+        <p>只要反函数解不出来，直接换投飞镖舍选法：$P(s) = 2\sin^2(\pi s)$ 在中间 $s = 0.5$ 处达到最高峰 $P_{\max} = 2$，找一块横轴 $[0,1]$、纵轴 $[0,2]$ 的长方形靶子把整条曲线框在里面。每次抽两个独立的 $[0,1]$ 均匀随机数 $r_1, r_2$，令横坐标 $s = r_1$、纵坐标 $y = 2r_2$ 往靶子上均匀投一镖：只要满足 $y \le 2\sin^2(\pi s)$ 扎在曲线下方就命中收下 $s$；要是扎在曲线上方空白处就作废重抽，留存下来的 $s$ 天然正比于各点曲线高度！</p>
+        <p>如果进一步让你用服从非均匀分布 $P(x)$ 的随机数 $x_k$ 去算蒙特卡洛积分 $I = \int_0^1 f(x)\,dx$，直接对 $f(x_k)$ 求平均肯定会往点密的那一头歪。只需在积分号里先除以 $P(x)$ 再乘以 $P(x)$ 做个恒等变形：</p>
+        <div class="math-block">$$I = \int_0^1 \left[\frac{f(x)}{P(x)}\right] P(x)\,dx \approx \frac{1}{M}\sum_{k=1}^{M} \frac{f(x_k)}{P(x_k)}.$$</div>
+        <p>点抽得密的地方除以大的 $P(x_k)$ 把权重压回去，点抽得稀的地方除以小的 $P(x_k)$ 把权重补上来，两边正好扯平！当 $P(x)$ 与 $|f(x)|$ 高低走势相近时，比值 $f(x)/P(x)$ 起伏极平缓，比盲目均匀撒点算得准得多。三类方法的简洁英文表述如下：</p>
+        <div class="en-template">
+          <ol class="calc-list">
+            <li>Box–Muller method for standard Gaussian $P(z) = \frac{1}{\sqrt{2\pi}}e^{-z^2/2}$: draw two independent uniform random numbers $u_1, u_2 \in (0,1]$ and compute $z_1 = \sqrt{-2\ln u_1}\cos(2\pi u_2)$ and $z_2 = \sqrt{-2\ln u_1}\sin(2\pi u_2)$, then shift and scale via $x = \mu + \sigma z_1$ if mean $\mu$ and standard deviation $\sigma$ are required.</li>
+            <li>Acceptance–rejection method for $P(s) = 2\sin^2(\pi s)$ on $[0,1]$ with peak $P_{\max} = 2$: draw two independent uniform random numbers $r_1, r_2 \in [0,1]$, set trial coordinates $s = r_1$ and $y = 2r_2$, accept $s$ if $y \le 2\sin^2(\pi s)$, and otherwise reject and repeat.</li>
+            <li>Importance sampling Monte Carlo integration for $I = \int_0^1 f(x)\,dx$ using samples $x_k \sim P(x)$: generate $M$ samples $x_1, \dots, x_M$ from $P(x)$ via inverse CDF, rewrite $I = \int_0^1 [f(x)/P(x)]P(x)\,dx$, and estimate $I \approx \frac{1}{M}\sum_{k=1}^{M} f(x_k)/P(x_k)$.</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+
     <section class="year-list" aria-label="例题与变式">
       <details class="variant-box" id="p4-ex" open>
         <summary>例题</summary>

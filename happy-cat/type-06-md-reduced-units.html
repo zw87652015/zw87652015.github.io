@@ -27,6 +27,22 @@
       <h1>Type 6</h1>
     </header>
 
+    <details class="appendix-box study-guide" id="p6-guide" open>
+      <summary>思路拆解与手算巧招</summary>
+      <div class="appendix-content">
+        <h3>1. 势函数里的基准常数与约化单位制</h3>
+        <p>这类问题根本不需要去解 $r_{ij}$。在分子动力学模拟里，国际单位制下的单个原子尺寸在 $10^{-10}\text{ m}$、质量在 $10^{-26}\text{ kg}$、能量在 $10^{-20}\text{ J}$ 量级，直接拿这些极小数字写程序既容易下溢又拖着一堆常数。于是干脆扔掉米、千克、焦耳、秒，直接拿这颗原子自带的三个物理常数定一套新单位制：看 Lennard-Jones 势 $\Phi(r_{ij}) = 4\varepsilon_0[(\sigma/r_{ij})^{12} - (\sigma/r_{ij})^6]$，括号里的 $\sigma/r_{ij}$ 无量纲说明 $\sigma$ 就是长度基准，括号外面的 $\varepsilon_0$ 就是能量基准，再配上单个原子的质量 $m$ 当质量基准。题目要算的就是这套新单位制里的“1 个时间单位 $\tau$”以及其他派生量单位究竟等于多少国际单位。</p>
+
+        <h3>2. 导出时间特征单位 $\tau$ 的两条路</h3>
+        <p>最快且不用死背的办法是直接按量纲拼凑：能量的量纲是质量乘以速度平方，也就是质量乘以长度平方除以时间平方，把三个基准直接代进去得 $\varepsilon_0 = m\sigma^2/\tau^2$，一移项立马拿到 $\tau = \sigma\sqrt{m/\varepsilon_0}$！如果想写完整的运动方程推导，就把真实变量写成“基准单位乘以无量纲数”，即 $r = \sigma r^*,\ \Phi = \varepsilon_0 \Phi^*,\ t = \tau t^*$，代入牛顿第二定律 $m\dfrac{d^2 r}{dt^2} = -\dfrac{d\Phi}{dr}$ 整理出：</p>
+        <div class="math-block">$$\left(\frac{m\sigma^2}{\varepsilon_0 \tau^2}\right)\frac{d^2 r^*}{d(t^*)^2} = -\frac{d\Phi^*}{dr^*}, \qquad \frac{m\sigma^2}{\varepsilon_0 \tau^2} = 1 \implies \tau = \sigma\sqrt{\frac{m}{\varepsilon_0}}.$$</div>
+
+        <h3>3. 国际单位制换算与派生量纲拼凑</h3>
+        <p>代入数值前务必先把全部已知量统一换成标准国际单位 $\text{m}$、$\text{J}$、$\text{kg}$，这里藏着两个最容易手滑的点：一是别漏掉 $1\text{ nm} = 10^{-9}\text{ m}$ 以及摩尔质量必须从 $\text{g/mol}$ 乘以 $10^{-3}$ 变成 $\text{kg/mol}$；二是记住阿伏伽德罗常数 $N_{\mathrm{A}} = 6.022\times 10^{23}\text{ mol}^{-1}$，单个原子质量必须用摩尔质量除以 $N_{\mathrm{A}}$，即 $m = M / N_{\mathrm{A}}$，能量基准直接用 $\varepsilon_0 = (\varepsilon_0/k_{\mathrm{B}})k_{\mathrm{B}}$ 乘出来。</p>
+        <p>一旦手里集齐 $\sigma, \varepsilon_0, m, \tau$ 四个基准，遇到任何派生物理量直接按定义把每个符号替换成对应基准单位就完事了：压强和应力量纲完全相同，都是力除以面积或能量除以体积，特征单位直接是 $\varepsilon_0/\sigma^3$，单位为 $\text{Pa}$；遇到像热流密度 $J_x = \frac{1}{V}\sum_i \delta E_i v_i^x + \cdots$ 这种看着吓人的长公式反而更好算，直接拿第一项把体积换成 $\sigma^3$、能量换成 $\varepsilon_0$、速度换成 $\sigma/\tau$，一约分立刻得出 $\varepsilon_0 / (\sigma^2 \tau)$，单位为 $\text{W/m}^2$！</p>
+      </div>
+    </details>
+
     <section class="year-list" aria-label="例题与变式">
       <details class="variant-box" id="p6-ex" open>
         <summary>例题</summary>

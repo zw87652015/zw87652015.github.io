@@ -27,6 +27,32 @@
       <h1>Type 5</h1>
     </header>
 
+    <details class="appendix-box study-guide" id="p5-guide" open>
+      <summary>思路拆解与手算巧招</summary>
+      <div class="appendix-content">
+        <h3>1. 棋盘抱团游戏与穿墙邻居规则</h3>
+        <p>二维三态 Potts 模型可以当成一张 $5\times 5$ 棋盘上的邻居抱团游戏：每个格点有三种阵营可选，体系通过不断随机翻转格点阵营，来模拟随温度升高从整齐有序瓦解成混乱无序的相变过程。棋盘带有周期性边界条件，上下相通、左右相通，像贪吃蛇一样穿墙——最左一列的左邻居穿墙绕到同一行最右边，最顶一行的上邻居穿墙绕到同一列最底边。因此不管格点在中间还是在边界角落，上下左右都稳稳有四个邻居！</p>
+        <p>看懂哈密顿量 $H = -J\sum_{[i,j]}\delta(S_i,S_j) - \sum_{i=1}^{N} hS_i$ 只要两句话：$\delta(S_i,S_j)$ 是同不同类裁判，两邻居阵营相同得 $1$、不同得 $0$，前面带负号 $-J$ 说明每多一个同类邻居能量就降低 $J$，越抱团越舒服；当有外场 $h > 0$ 时，自旋数值越大能量 $-hS_i$ 越低，说明外场偏爱更大数值的阵营。</p>
+
+        <h3>2. 三秒口算能量差与 Metropolis 接受概率</h3>
+        <p>单步只试探翻转一个格点 $i$，把旧阵营 $S_i$ 改成新阵营 $S_i'$，棋盘其余部分全没动，能量前后完全抵消，只用盯着这一个格点和它的四个邻居。先数出四个邻居里跟旧阵营相同的个数 $n_{\text{old}}$，再数出跟新阵营相同的个数 $n_{\text{new}}$，直接代入：</p>
+        <div class="math-block">$$\Delta E = -J(n_{\text{new}} - n_{\text{old}}) - h(S_i' - S_i).$$</div>
+        <p>算完立刻顺手验一眼正负号：如果翻转后同类邻居变少了，变孤单肯定更难受，交换能差为正；如果同类邻居变多了，抱团更舒服，交换能差为负！接着套 Metropolis 接受概率公式：</p>
+        <div class="math-block">$$w' = \begin{cases} 1, & \Delta E \le 0, \\[4pt] \exp\bigl(-\Delta E / k_{\mathrm{B}}T\bigr), & \Delta E > 0. \end{cases}$$</div>
+        <p>最容易翻车的坑就在第一条分支：只要算出 $\Delta E \le 0$，比如能量不变 $\Delta E = 0$ 或能量下降 $\Delta E = -3J$，接受概率直接就是 $1$！千万别机械地把负数 $\Delta E$ 塞进指数里算出一个大于 $1$ 的离谱概率。</p>
+
+        <h3>3. 有序到无序相变的模拟流程</h3>
+        <p>研究有序到无序相变就是把这套随机翻转游戏从低温一路升温跑完，观察系统在哪个临界温度 $T_c$ 突然散伙。先在 $5\times 5$ 周期晶格上给定初态并从低温逐步升温到高温；在每个温度下反复随机挑格点提议翻转，算 $\Delta E$ 后按 Metropolis 规则决定接受或拒绝，即 $\Delta E \le 0$ 直接接受，$\Delta E > 0$ 时抽一个 $(0,1)$ 均匀随机数 $r$，满足 $r < \exp(-\Delta E / k_{\mathrm{B}}T)$ 才接受；扔掉前期还没稳定的弛豫步后，统计各温度下的平均能量、衡量最大阵营占比的序参量 $m$、比热 $C_v = (\langle E^2\rangle - \langle E\rangle^2)/(N k_{\mathrm{B}}T^2)$ 与磁化率 $\chi$。在临界温度 $T_c$ 附近，序参量 $m$ 从接近 $1$ 断崖式跌落到接近 $0$，同时比热与磁化率冒出尖锐峰值，即标志有序到无序相变发生。简洁英文表述如下：</p>
+        <div class="en-template">
+          <ol class="calc-list">
+            <li>Initialize a $5\times 5$ spin lattice with periodic boundary conditions and sweep temperature $T$ gradually from low to high across the transition region.</li>
+            <li>At each temperature $T$, repeatedly pick a random site $i$, propose a trial spin $S_i'$, and compute $\Delta E$: accept immediately if $\Delta E \le 0$; otherwise draw a uniform random number $r \in (0,1)$ and accept if $r < \exp(-\Delta E / k_{\mathrm{B}}T)$.</li>
+            <li>After equilibration, average the Potts order parameter $m$, specific heat $C_v = (\langle E^2\rangle - \langle E\rangle^2)/(N k_{\mathrm{B}}T^2)$, and susceptibility $\chi$: a sharp drop in $m$ accompanied by peaks in $C_v$ and $\chi$ identifies the critical temperature $T_c$ of the order-to-disorder transition.</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+
     <section class="year-list" aria-label="例题与变式">
       <details class="variant-box" id="p5-ex" open>
         <summary>例题</summary>
