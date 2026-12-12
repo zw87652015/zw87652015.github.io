@@ -202,7 +202,9 @@ h3 { font-size: 1.1em; line-height: 1.45; margin: 0.4em 0; }
   border-color: var(--accent);
 }
 
-.type-card[hidden] { display: none; }
+.type-card-link[hidden],
+.type-card[hidden],
+.topic-dir-group[hidden] { display: none; }
 
 .type-card-head {
   display: flex;
@@ -389,10 +391,96 @@ table.matrix-table {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
+}
+
+.family-title {
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+  font-size: 1.08em;
+  line-height: 1.45;
+}
+
+/* 总览页全题库考点直达清单 */
+.topic-dir {
+  margin-top: 28px;
+}
+
+.topic-dir-heading {
+  margin: 0 0 12px;
+  padding-top: 0.9em;
+  border-top: 1px solid var(--border);
+  font-size: 1.16em;
+}
+
+.topic-dir-group {
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.topic-dir-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.topic-dir-title {
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+  font-size: 0.98em;
+  font-weight: 600;
+}
+
+.topic-dir-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.topic-dir-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.topic-dir-item:last-child {
+  border-bottom: 0;
+}
+
+.topic-dir-link {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 10px 16px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.topic-dir-link:hover {
+  background: var(--accent-soft);
+  text-decoration: none;
+}
+
+.topic-dir-name {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.topic-dir-meta {
+  font-size: 0.85em;
+  opacity: 0.78;
 }
 
 .rep-banner {

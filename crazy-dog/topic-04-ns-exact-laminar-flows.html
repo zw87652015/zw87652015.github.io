@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>Type 4 — crazy dog</title>
+  <title>Navier–Stokes 方程不可压层流精确解 — crazy dog</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -17,17 +17,20 @@
     <nav class="top-nav" aria-label="页面导航">
       <div class="nav-crumbs">
         <a href="index.html">← crazy dog</a>
+        <span class="nav-sep">/</span>
+        <span>流体力学</span>
       </div>
       <div class="toolbar">
-        <button type="button" class="btn" id="toggle-all-variants" aria-pressed="false">展开全部</button>
+        <button type="button" class="btn" id="toggle-all-solutions" aria-pressed="false">展开全部解答</button>
       </div>
     </nav>
 
     <header class="type-header">
-      <h1>Type 4</h1>
+      <h1>专题四：Navier–Stokes 方程不可压层流精确解</h1>
+      <p class="page-sub">本专题 4 类流动真正共享同一套四刀砍项与二阶常微分积分母法，区别仅在于坐标系、驱动机制与边界条件组合。通用控制方程已统一提取至下方参考框，4 类几何场景横向并列对照。</p>
     </header>
 
-    <details class="appendix-box study-guide" id="p4-guide" open>
+    <details class="appendix-box study-guide" id="t4-guide" open>
       <summary>思路拆解与手算巧招</summary>
       <div class="appendix-content">
         <h3>1. 四刀砍项流水线：看着吓人的偏微分方程其实全是纸老虎</h3>
@@ -52,10 +55,36 @@
       </div>
     </details>
 
-    <section class="year-list" aria-label="例题与变式">
-      <details class="variant-box" id="p4-ex" open>
-        <summary>例题</summary>
-        <div class="variant-content">
+    <details class="appendix-box" id="ns-ref">
+      <summary>通用控制方程参考：直角坐标与柱坐标不可压连续性及 Navier–Stokes 方程</summary>
+      <div class="appendix-content">
+        <h3>1. 直角坐标系 $(x, y, z)$，速度分量 $(u, v, w)$，适用于场景 4-1、4-3、4-4</h3>
+        <div class="math-block">$$\begin{aligned}
+\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} &= 0, \\[4pt]
+\rho\left(\frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} + w\frac{\partial u}{\partial z}\right) &= -\frac{\partial P}{\partial x} + \rho g_x + \mu\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + \frac{\partial^2 u}{\partial z^2}\right), \\[4pt]
+\rho\left(\frac{\partial v}{\partial t} + u\frac{\partial v}{\partial x} + v\frac{\partial v}{\partial y} + w\frac{\partial v}{\partial z}\right) &= -\frac{\partial P}{\partial y} + \rho g_y + \mu\left(\frac{\partial^2 v}{\partial x^2} + \frac{\partial^2 v}{\partial y^2} + \frac{\partial^2 v}{\partial z^2}\right), \\[4pt]
+\rho\left(\frac{\partial w}{\partial t} + u\frac{\partial w}{\partial x} + v\frac{\partial w}{\partial y} + w\frac{\partial w}{\partial z}\right) &= -\frac{\partial P}{\partial z} + \rho g_z + \mu\left(\frac{\partial^2 w}{\partial x^2} + \frac{\partial^2 w}{\partial y^2} + \frac{\partial^2 w}{\partial z^2}\right).
+\end{aligned}$$</div>
+
+        <h3>2. 沿管轴线为 $x$ 的柱坐标系 $(r, \theta, x)$，速度分量 $(u_r, u_\theta, u_x)$，适用于场景 4-2</h3>
+        <div class="math-block">$$\begin{aligned}
+\frac{1}{r}\frac{\partial(r u_r)}{\partial r} + \frac{1}{r}\frac{\partial u_\theta}{\partial\theta} + \frac{\partial u_x}{\partial x} &= 0, \\[4pt]
+\rho\left(\frac{\partial u_r}{\partial t} + u_r\frac{\partial u_r}{\partial r} + \frac{u_\theta}{r}\frac{\partial u_r}{\partial\theta} - \frac{u_\theta^2}{r} + u_x\frac{\partial u_r}{\partial x}\right) &= -\frac{\partial P}{\partial r} + \rho g_r + \mu\left[\frac{1}{r}\frac{\partial}{\partial r}\!\left(r\frac{\partial u_r}{\partial r}\right) - \frac{u_r}{r^2} + \frac{1}{r^2}\frac{\partial^2 u_r}{\partial\theta^2} - \frac{2}{r^2}\frac{\partial u_\theta}{\partial\theta} + \frac{\partial^2 u_r}{\partial x^2}\right], \\[4pt]
+\rho\left(\frac{\partial u_x}{\partial t} + u_r\frac{\partial u_x}{\partial r} + \frac{u_\theta}{r}\frac{\partial u_x}{\partial\theta} + u_x\frac{\partial u_x}{\partial x}\right) &= -\frac{\partial P}{\partial x} + \rho g_x + \mu\left[\frac{1}{r}\frac{\partial}{\partial r}\!\left(r\frac{\partial u_x}{\partial r}\right) + \frac{1}{r^2}\frac{\partial^2 u_x}{\partial\theta^2} + \frac{\partial^2 u_x}{\partial x^2}\right].
+\end{aligned}$$</div>
+      </div>
+    </details>
+
+    <section aria-label="专题四场景列表">
+      <article class="family-card" id="q4-1">
+        <div class="family-head">
+          <h2 class="family-title">场景 4-1：竖直无限大平板重力下落黏性油膜层流</h2>
+          <div class="badge-row">
+            <span class="badge badge-marks">直角坐标</span>
+            <span class="badge badge-rel">重力驱动 / 自由液面零切应力</span>
+          </div>
+        </div>
+        <div class="question-block">
           <div class="q-prose">
             <p>如图所示，黏性油液在重力作用下沿位于 $yz$ 平面内的无限大竖直平板向下作稳态定常平行层流，形成厚度恒为 $h$ 的均匀薄液膜。取垂直于竖直壁面向外为 $x$ 轴，壁面位于 $x = 0$，油膜与空气接触的自由液面位于 $x = h$；竖直向上为 $z$ 轴，重力加速度分量为 $g_x = g_y = 0$、$g_z = -g$。油液视为常密度 $\rho$、常动力黏度 $\mu$ 的不可压缩牛顿流体，周围空气压强恒为大气压 $P_{\text{atm}}$，忽略空气对液面的剪切阻力及空气自身的静水压强随高度变化。</p>
             <figure class="doc-fig">
@@ -66,17 +95,10 @@
               </div>
               <figcaption>沿竖直平板在重力作用下定常下落的黏性液膜</figcaption>
             </figure>
-            <p>直角坐标系 $(x, y, z)$ 下速度分量为 $(u, v, w)$ 时，不可压缩流体连续性方程与 Navier–Stokes 方程参考形式如下：</p>
-            <div class="math-block">$$\begin{aligned}
-\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} &= 0, \\[4pt]
-\rho\left(\frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} + w\frac{\partial u}{\partial z}\right) &= -\frac{\partial P}{\partial x} + \rho g_x + \mu\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + \frac{\partial^2 u}{\partial z^2}\right), \\[4pt]
-\rho\left(\frac{\partial v}{\partial t} + u\frac{\partial v}{\partial x} + v\frac{\partial v}{\partial y} + w\frac{\partial v}{\partial z}\right) &= -\frac{\partial P}{\partial y} + \rho g_y + \mu\left(\frac{\partial^2 v}{\partial x^2} + \frac{\partial^2 v}{\partial y^2} + \frac{\partial^2 v}{\partial z^2}\right), \\[4pt]
-\rho\left(\frac{\partial w}{\partial t} + u\frac{\partial w}{\partial x} + v\frac{\partial w}{\partial y} + w\frac{\partial w}{\partial z}\right) &= -\frac{\partial P}{\partial z} + \rho g_z + \mu\left(\frac{\partial^2 w}{\partial x^2} + \frac{\partial^2 w}{\partial y^2} + \frac{\partial^2 w}{\partial z^2}\right).
-\end{aligned}$$</div>
             <ol class="subparts subparts-alpha">
               <li class="subpart-item">
                 <span class="subpart-label">(a)</span>
-                <div class="subpart-body"><p>归纳简化上述控制方程的物理假设，化简控制方程并写出定解边界条件；</p></div>
+                <div class="subpart-body"><p>归纳简化直角坐标控制方程的物理假设，化简控制方程并写出定解边界条件；</p></div>
               </li>
               <li class="subpart-item">
                 <span class="subpart-label">(b)</span>
@@ -89,7 +111,7 @@
             <div class="solution-content">
               <h3>(a) 简化假设、控制方程逐项化简与边界条件</h3>
               <p>汇总流动简化条件如下：竖直平板在 $yz$ 平面内无限延伸，消去边界端部效应；流动定常 $\partial / \partial t = 0$；平行流动，无垂直壁面速度分量 $u = 0$；流体不可压缩、牛顿层流且 $\rho$、$\mu$ 为常数；二维流动，展向无运动 $v = 0$ 且所有物理量对 $y$ 的偏导数 $\partial / \partial y = 0$；无外加机械压差，自由液面 $x = h$ 处恒受大气压 $P_{\text{atm}}$；重力分量为 $g_x = g_y = 0$、$g_z = -g$。</p>
-              <p>将 $u = 0$、$v = 0$ 代入连续性方程得：</p>
+              <p>将 $u = 0$、$v = 0$ 代入直角坐标连续性方程得：</p>
               <div class="math-block">$$0 + 0 + \frac{\partial w}{\partial z} = 0 \implies \frac{\partial w}{\partial z} = 0.$$</div>
               <p>结合定常与二维条件 $\partial w / \partial t = \partial w / \partial y = 0$，可知竖直速度仅是壁面法向坐标 $x$ 的一元函数，即 $w = w(x)$，充分发展段速度剖面沿 $z$ 保持不变。</p>
               <p>代入 $x$ 方向与 $y$ 方向动量方程，左端与右端重力项、黏性项全部消去，仅余：</p>
@@ -117,11 +139,17 @@
             </div>
           </details>
         </div>
-      </details>
+      </article>
 
-      <details class="variant-box" id="p4-v1">
-        <summary>变式 1</summary>
-        <div class="variant-content">
+      <article class="family-card" id="q4-2">
+        <div class="family-head">
+          <h2 class="family-title">场景 4-2：水平直圆管充分发展轴对称压差 Poiseuille 层流</h2>
+          <div class="badge-row">
+            <span class="badge badge-marks">柱坐标</span>
+            <span class="badge badge-rel">压差驱动 / 轴线有限流速消 ln r</span>
+          </div>
+        </div>
+        <div class="question-block">
           <div class="q-prose">
             <p>如图所示，常密度 $\rho$、常动力黏度 $\mu$ 的不可压缩牛顿流体在直径 $D = 2R$ 的水平刚性直圆管内作稳态充分发展层流。采用沿管轴线为 $x$、径向为 $r$、周向为 $\theta$ 的柱坐标系 $(r, \theta, x)$，对应速度分量记为 $(u_r, u_\theta, u_x)$。流动轴对称且无周向旋流，忽略重力影响，流体在恒定轴向压强梯度 $\dfrac{\partial P}{\partial x} = \dfrac{P_2 - P_1}{x_2 - x_1} \lt 0$ 驱动下沿 $+x$ 方向流动。</p>
             <figure class="doc-fig">
@@ -132,16 +160,10 @@
               </div>
               <figcaption>圆管内压差驱动的轴对称充分发展层流</figcaption>
             </figure>
-            <p>柱坐标系 $(r, \theta, x)$ 下不可压缩流体的连续性方程与径向、轴向 Navier–Stokes 方程参考形式如下：</p>
-            <div class="math-block">$$\begin{aligned}
-\frac{1}{r}\frac{\partial(r u_r)}{\partial r} + \frac{1}{r}\frac{\partial u_\theta}{\partial\theta} + \frac{\partial u_x}{\partial x} &= 0, \\[4pt]
-\rho\left(\frac{\partial u_r}{\partial t} + u_r\frac{\partial u_r}{\partial r} + \frac{u_\theta}{r}\frac{\partial u_r}{\partial\theta} - \frac{u_\theta^2}{r} + u_x\frac{\partial u_r}{\partial x}\right) &= -\frac{\partial P}{\partial r} + \rho g_r + \mu\left[\frac{1}{r}\frac{\partial}{\partial r}\!\left(r\frac{\partial u_r}{\partial r}\right) - \frac{u_r}{r^2} + \frac{1}{r^2}\frac{\partial^2 u_r}{\partial\theta^2} - \frac{2}{r^2}\frac{\partial u_\theta}{\partial\theta} + \frac{\partial^2 u_r}{\partial x^2}\right], \\[4pt]
-\rho\left(\frac{\partial u_x}{\partial t} + u_r\frac{\partial u_x}{\partial r} + \frac{u_\theta}{r}\frac{\partial u_x}{\partial\theta} + u_x\frac{\partial u_x}{\partial x}\right) &= -\frac{\partial P}{\partial x} + \rho g_x + \mu\left[\frac{1}{r}\frac{\partial}{\partial r}\!\left(r\frac{\partial u_x}{\partial r}\right) + \frac{1}{r^2}\frac{\partial^2 u_x}{\partial\theta^2} + \frac{\partial^2 u_x}{\partial x^2}\right].
-\end{aligned}$$</div>
             <ol class="subparts subparts-alpha">
               <li class="subpart-item">
                 <span class="subpart-label">(a)</span>
-                <div class="subpart-body"><p>依据流动条件逐项化简上述连续性方程与动量方程，并写出定解边界条件；</p></div>
+                <div class="subpart-body"><p>依据流动条件逐项化简柱坐标连续性方程与径向、轴向动量方程，并写出定解边界条件；</p></div>
               </li>
               <li class="subpart-item">
                 <span class="subpart-label">(b)</span>
@@ -153,7 +175,7 @@
             <summary>解答</summary>
             <div class="solution-content">
               <h3>(a) 控制方程化简与边界条件</h3>
-              <p>由定常条件有 $\partial / \partial t = 0$；平行轴向流动无径向速度 $u_r = 0$；无旋轴对称流动有 $u_\theta = 0$ 且所有变量对周向角 $\theta$ 的偏导数 $\partial / \partial\theta = 0$；忽略重力有 $g_r = g_x = 0$。代入连续性方程得：</p>
+              <p>由定常条件有 $\partial / \partial t = 0$；平行轴向流动无径向速度 $u_r = 0$；无旋轴对称流动有 $u_\theta = 0$ 且所有变量对周向角 $\theta$ 的偏导数 $\partial / \partial\theta = 0$；忽略重力有 $g_r = g_x = 0$。代入柱坐标连续性方程得：</p>
               <div class="math-block">$$0 + 0 + \frac{\partial u_x}{\partial x} = 0 \implies \frac{\partial u_x}{\partial x} = 0 \implies u_x = u_x(r).$$</div>
               <p>代入径向 $r$ 动量方程，左端与右端黏性项全部为零，故 $\dfrac{\partial P}{\partial r} = 0$；又因轴对称 $\dfrac{\partial P}{\partial\theta} = 0$，故压强仅随轴向坐标变化 $P = P(x)$，轴向压强梯度为常导数 $\dfrac{\partial P}{\partial x} = \dfrac{dP}{dx} = \text{const}$。</p>
               <p>代入轴向 $x$ 动量方程，左端惯性项因 $\partial u_x / \partial t = 0$、$u_r = u_\theta = 0$ 及 $\partial u_x / \partial x = 0$ 全部消去，右端周向与轴向二阶黏性项亦为零，简化为一元二阶常微分方程：</p>
@@ -179,11 +201,17 @@
             </div>
           </details>
         </div>
-      </details>
+      </article>
 
-      <details class="variant-box" id="p4-v2">
-        <summary>变式 2</summary>
-        <div class="variant-content">
+      <article class="family-card" id="q4-3">
+        <div class="family-head">
+          <h2 class="family-title">场景 4-3：平行平板纯剪切 Couette 层流与窄环隙同心圆筒旋转黏度计</h2>
+          <div class="badge-row">
+            <span class="badge badge-marks">直角坐标</span>
+            <span class="badge badge-rel">运动壁面剪切 / 薄环隙展平</span>
+          </div>
+        </div>
+        <div class="question-block">
           <div class="q-prose">
             <p>如图所示，两块水平放置的无限大平行平板间距为 $h$，下板位于 $y = 0$ 保持静止，上板位于 $y = h$ 以恒定速率 $V$ 沿 $+x$ 方向平移。板间充满密度为 $\rho$、动力黏度为 $\mu$ 的不可压缩牛顿流体，流动处于稳态层流，顺流向无外加压强梯度 $\dfrac{\partial P}{\partial x} = 0$，重力沿垂直纸面的 $-z$ 方向，即 $g_x = g_y = 0$、$g_z = -g$。</p>
             <figure class="doc-fig">
@@ -227,11 +255,17 @@ z\text{ 方向：}\quad 0 &= -\frac{\partial P}{\partial z} - \rho g \implies \f
             </div>
           </details>
         </div>
-      </details>
+      </article>
 
-      <details class="variant-box" id="p4-v3">
-        <summary>变式 3</summary>
-        <div class="variant-content">
+      <article class="family-card" id="q4-4">
+        <div class="family-head">
+          <h2 class="family-title">场景 4-4：带顺流压差的平行平板 Couette–Poiseuille 复合层流</h2>
+          <div class="badge-row">
+            <span class="badge badge-marks">直角坐标</span>
+            <span class="badge badge-rel">剪切与压差叠加 / 回流判据</span>
+          </div>
+        </div>
+        <div class="question-block">
           <div class="q-prose">
             <p>如图所示，两块无限大水平平行平板间距为 $h$，下板 $y = 0$ 静止，上板 $y = h$ 以恒定速率 $V$ 沿 $+x$ 方向平移，同时沿 $+x$ 方向存在恒定外加压强梯度 $\dfrac{\partial P}{\partial x} = \dfrac{P_2 - P_1}{x_2 - x_1} = \text{const} \neq 0$。板间常密度 $\rho$、常黏度 $\mu$ 的不可压缩牛顿流体作二维稳态平行层流，重力分量为 $g_x = g_y = 0$、$g_z = -g$。</p>
             <figure class="doc-fig">
@@ -280,13 +314,13 @@ z\text{ 方向：}\quad 0 &= -\frac{\partial P}{\partial z} - \rho g \implies \f
             </div>
           </details>
         </div>
-      </details>
+      </article>
     </section>
 
-    <nav class="bottom-pager" aria-label="题型页翻页">
-      <div><a href="type-03-second-law-entropy.html">← Type 3</a></div>
+    <nav class="bottom-pager" aria-label="专题翻页">
+      <div><a href="topic-03-second-law-entropy.html">← 专题三：第二定律与熵</a></div>
       <div><a href="index.html">目录</a></div>
-      <div><a href="type-05-heat-exchangers-lmtd-ntu.html">Type 5 →</a></div>
+      <div><a href="topic-05-heat-exchangers-lmtd-ntu.html">专题五：双管换热器 →</a></div>
     </nav>
   </main>
 

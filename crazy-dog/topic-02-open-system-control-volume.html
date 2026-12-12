@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>Type 2 — crazy dog</title>
+  <title>开口控制体稳态流动分析 — crazy dog</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -17,17 +17,20 @@
     <nav class="top-nav" aria-label="页面导航">
       <div class="nav-crumbs">
         <a href="index.html">← crazy dog</a>
+        <span class="nav-sep">/</span>
+        <span>热力学</span>
       </div>
       <div class="toolbar">
-        <button type="button" class="btn" id="toggle-all-variants" aria-pressed="false">展开全部</button>
+        <button type="button" class="btn" id="toggle-all-solutions" aria-pressed="false">展开全部解答</button>
       </div>
     </nav>
 
     <header class="type-header">
-      <h1>Type 2</h1>
+      <h1>专题二：开口控制体稳态流动分析</h1>
+      <p class="page-sub">本专题 3 道题为并列独立题：虽然起手均基于稳态流动质量与能量守恒，但后半程分别衔接理想气体出口密度与管径限速、双流道不混合热平衡、高速流动比动能换算三类独立关系。</p>
     </header>
 
-    <details class="appendix-box study-guide" id="p2-guide" open>
+    <details class="appendix-box study-guide" id="t2-guide" open>
       <summary>思路拆解与手算巧招</summary>
       <div class="appendix-content">
         <h3>1. 开口控制体和闭口系统只差一个字：内能 $u$ 换成焓 $h$！</h3>
@@ -48,10 +51,15 @@
       </div>
     </details>
 
-    <section class="year-list" aria-label="例题与变式">
-      <details class="variant-box" id="p2-ex" open>
-        <summary>例题</summary>
-        <div class="variant-content">
+    <section aria-label="专题二题目列表">
+      <article class="family-card" id="q2-1">
+        <div class="family-head">
+          <h2 class="family-title">题 2-1：计算机机箱风扇强制风冷出口体积流量与风道直径设计</h2>
+          <div class="badge-row">
+            <span class="badge badge-rel">出口密度与圆形截面限速</span>
+          </div>
+        </div>
+        <div class="question-block">
           <div class="q-prose">
             <p>一台台式计算机采用风扇强制风冷，内部电子元件在满载工况下消耗电功率 $100\text{ W}$。该计算机需在最高环境温度 $45^\circ\text{C}$、平均大气压 $66.63\text{ kPa}$ 的条件下可靠运行，为满足可靠性要求，机箱出口空气温度不得超过 $60^\circ\text{C}$；同时为控制噪音，安装风扇处的机箱出口平均风速不得超过 $110\text{ m/min}$。按最严苛工况下的稳态运行分析，将空气视为常比热理想气体，取 $R = 0.287\text{ kJ/(kg K)}$、$C_p = 1.0065\text{ kJ/(kg K)}$，忽略动能与势能变化。求：</p>
             <ol class="subparts subparts-alpha">
@@ -86,11 +94,16 @@
             </div>
           </details>
         </div>
-      </details>
+      </article>
 
-      <details class="variant-box" id="p2-v1">
-        <summary>变式 1</summary>
-        <div class="variant-content">
+      <article class="family-card" id="q2-2">
+        <div class="family-head">
+          <h2 class="family-title">题 2-2：外绝热双流道不混合水气换热器质量流量比</h2>
+          <div class="badge-row">
+            <span class="badge badge-rel">多流道绝热焓变平衡</span>
+          </div>
+        </div>
+        <div class="question-block">
           <div class="q-prose">
             <p>在一台外表面绝热的稳态换热器中，利用热水加热空气，两股流体隔壁换热且互不混合。热水以 $45^\circ\text{C}$ 进入换热器，流经设备后温度下降 $20^\circ\text{C}$；空气流经换热器后温度升高 $25^\circ\text{C}$。取水的比热 $C_{p,w} = 4.18\text{ kJ/(kg K)}$，空气定压比热 $C_{p,\text{air}} = 1.005\text{ kJ/(kg K)}$，忽略动能与势能变化，求空气与水的质量流量之比 $\dot{m}_{\text{air}} / \dot{m}_w$。</p>
           </div>
@@ -106,11 +119,16 @@
             </div>
           </details>
         </div>
-      </details>
+      </article>
 
-      <details class="variant-box" id="p2-v2">
-        <summary>变式 2</summary>
-        <div class="variant-content">
+      <article class="family-card" id="q2-3">
+        <div class="family-head">
+          <h2 class="family-title">题 2-3：水平绝热高速喷管加速流动的出口温度计算</h2>
+          <div class="badge-row">
+            <span class="badge badge-rel">比动能与比焓千倍换算</span>
+          </div>
+        </div>
+        <div class="question-block">
           <div class="q-prose">
             <p>空气以初温 $T_1 = 200^\circ\text{C}$、入口流速 $\mathcal{V}_1 = 30\text{ m/s}$ 稳态进入一水平绝热喷管，在出口处加速至 $\mathcal{V}_2 = 250\text{ m/s}$。将空气视为常比热理想气体，取 $C_p = 1.005\text{ kJ/(kg K)}$，求喷管出口处的空气温度 $T_2$。</p>
           </div>
@@ -127,13 +145,13 @@ T_2 &= T_1 - \frac{30.80\text{ kJ/kg}}{1.005\text{ kJ/(kg K)}} = 200 - 30.65 = 1
             </div>
           </details>
         </div>
-      </details>
+      </article>
     </section>
 
-    <nav class="bottom-pager" aria-label="题型页翻页">
-      <div><a href="type-01-closed-system-energy.html">← Type 1</a></div>
+    <nav class="bottom-pager" aria-label="专题翻页">
+      <div><a href="topic-01-closed-system-energy.html">← 专题一：闭口系统</a></div>
       <div><a href="index.html">目录</a></div>
-      <div><a href="type-03-second-law-entropy.html">Type 3 →</a></div>
+      <div><a href="topic-03-second-law-entropy.html">专题三：第二定律与熵 →</a></div>
     </nav>
   </main>
 </body>

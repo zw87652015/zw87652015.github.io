@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>Type 3 — crazy dog</title>
+  <title>热力学第二定律、热机极值与产熵率 — crazy dog</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -17,17 +17,20 @@
     <nav class="top-nav" aria-label="页面导航">
       <div class="nav-crumbs">
         <a href="index.html">← crazy dog</a>
+        <span class="nav-sep">/</span>
+        <span>热力学</span>
       </div>
       <div class="toolbar">
-        <button type="button" class="btn" id="toggle-all-variants" aria-pressed="false">展开全部</button>
+        <button type="button" class="btn" id="toggle-all-solutions" aria-pressed="false">展开全部解答</button>
       </div>
     </nav>
 
     <header class="type-header">
-      <h1>Type 3</h1>
+      <h1>专题三：热力学第二定律、热机极值与产熵率</h1>
+      <p class="page-sub">本专题 4 道题分属热力学第二定律下解法完全独立的四类问题：内可逆热机代数换元求极值、稳态设备选不同边界求产熵率、吉布斯微分证理想气体双熵变等价、卡诺效率与 COP 上限判伪。</p>
     </header>
 
-    <details class="appendix-box study-guide" id="p3-guide" open>
+    <details class="appendix-box study-guide" id="t3-guide" open>
       <summary>思路拆解与手算巧招</summary>
       <div class="appendix-content">
         <h3>1. 有限温差卡诺热机极值证明：设比值 $x = T_L^* / T_H^*$ 五行搞定！</h3>
@@ -51,10 +54,15 @@
       </div>
     </details>
 
-    <section class="year-list" aria-label="例题与变式">
-      <details class="variant-box" id="p3-ex" open>
-        <summary>例题</summary>
-        <div class="variant-content">
+    <section aria-label="专题三题目列表">
+      <article class="family-card" id="q3-1">
+        <div class="family-head">
+          <h2 class="family-title">题 3-1：有限温差传热内可逆卡诺热机最大输出功率证明</h2>
+          <div class="badge-row">
+            <span class="badge badge-rel">温度比换元与求导极值</span>
+          </div>
+        </div>
+        <div class="question-block">
           <div class="q-prose">
             <p>理想卡诺热机假定吸热与排热过程均与高低温热源处于热平衡，即工质吸热温度 $T_H^* = T_H$、排热温度 $T_L^* = T_L$，此时无外部传热不可逆性，热效率为 $\eta_c = 1 - T_L / T_H$。然而实际工程中要在有限换热面积上获得可观的传热速率，必须在热源与工质之间维持有限温差，如下图所示，高低端传热速率分别为：</p>
             <div class="math-block">$$\dot{Q}_H = (hA)_H(T_H - T_H^*), \qquad \dot{Q}_L = (hA)_L(T_L^* - T_L),$$</div>
@@ -106,11 +114,16 @@
             </div>
           </details>
         </div>
-      </details>
+      </article>
 
-      <details class="variant-box" id="p3-v1">
-        <summary>变式 1</summary>
-        <div class="variant-content">
+      <article class="family-card" id="q3-2">
+        <div class="family-head">
+          <h2 class="family-title">题 3-2：稳态运行齿轮箱本体边界与环境扩大边界的产熵率</h2>
+          <div class="badge-row">
+            <span class="badge badge-rel">稳态双边界熵平衡</span>
+          </div>
+        </div>
+        <div class="question-block">
           <div class="q-prose">
             <p>一台平行轴齿轮箱在稳态工况下运行，高速轴输入机械功率 $600\text{ kW}$，因内部摩擦及其他不可逆耗散，低速轴输出功率为 $588\text{ kW}$。齿轮箱外表面通过对流向周围冷却，传热关系为：</p>
             <div class="math-block">$$\dot{Q} = -hA(T_b - T_0),$$</div>
@@ -146,11 +159,16 @@
             </div>
           </details>
         </div>
-      </details>
+      </article>
 
-      <details class="variant-box" id="p3-v2">
-        <summary>变式 2</summary>
-        <div class="variant-content">
+      <article class="family-card" id="q3-3">
+        <div class="family-head">
+          <h2 class="family-title">题 3-3：常比热理想气体双熵变公式等价证明与热机实测数据判伪</h2>
+          <div class="badge-row">
+            <span class="badge badge-rel">吉布斯微分与卡诺效率上限</span>
+          </div>
+        </div>
+        <div class="question-block">
           <div class="q-prose">
             <ol class="subparts subparts-alpha">
               <li class="subpart-item">
@@ -188,11 +206,16 @@ s_2 - s_1 &= C_v\ln\frac{T_2}{T_1} + R\left(\ln\frac{T_2}{T_1} - \ln\frac{P_2}{P
             </div>
           </details>
         </div>
-      </details>
+      </article>
 
-      <details class="variant-box" id="p3-v3">
-        <summary>变式 3</summary>
-        <div class="variant-content">
+      <article class="family-card" id="q3-4">
+        <div class="family-head">
+          <h2 class="family-title">题 3-4：家用制冷机 COP 声称判伪与冬季供暖热泵最小驱动功率</h2>
+          <div class="badge-row">
+            <span class="badge badge-rel">逆卡诺 COP 极限校核</span>
+          </div>
+        </div>
+        <div class="question-block">
           <div class="q-prose">
             <ol class="subparts subparts-alpha">
               <li class="subpart-item">
@@ -226,13 +249,13 @@ s_2 - s_1 &= C_v\ln\frac{T_2}{T_1} + R\left(\ln\frac{T_2}{T_1} - \ln\frac{P_2}{P
             </div>
           </details>
         </div>
-      </details>
+      </article>
     </section>
 
-    <nav class="bottom-pager" aria-label="题型页翻页">
-      <div><a href="type-02-open-system-control-volume.html">← Type 2</a></div>
+    <nav class="bottom-pager" aria-label="专题翻页">
+      <div><a href="topic-02-open-system-control-volume.html">← 专题二：开口控制体</a></div>
       <div><a href="index.html">目录</a></div>
-      <div><a href="type-04-ns-exact-laminar-flows.html">Type 4 →</a></div>
+      <div><a href="topic-04-ns-exact-laminar-flows.html">专题四：N–S 层流精确解 →</a></div>
     </nav>
   </main>
 

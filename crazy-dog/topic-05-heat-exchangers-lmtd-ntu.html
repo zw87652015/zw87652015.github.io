@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>Type 5 — crazy dog</title>
+  <title>双管换热器 LMTD 与效能单元数法 — crazy dog</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -17,17 +17,20 @@
     <nav class="top-nav" aria-label="页面导航">
       <div class="nav-crumbs">
         <a href="index.html">← crazy dog</a>
+        <span class="nav-sep">/</span>
+        <span>传热学</span>
       </div>
       <div class="toolbar">
-        <button type="button" class="btn" id="toggle-all-variants" aria-pressed="false">展开全部</button>
+        <button type="button" class="btn" id="toggle-all-solutions" aria-pressed="false">展开全部解答</button>
       </div>
     </nav>
 
     <header class="type-header">
-      <h1>Type 5</h1>
+      <h1>专题五：双管换热器 LMTD 与效能单元数法</h1>
+      <p class="page-sub">场景 5-1 与 5-2 共享双管顺逆流热平衡、LMTD 与 ε-NTU 核心计算流程；场景 5-3 单独拆出出口等温顺流物理禁区与分母归零极限推导；场景 5-4 拓展至多台串并联效能联立与经济性评估。</p>
     </header>
 
-    <details class="appendix-box study-guide" id="p5-guide" open>
+    <details class="appendix-box study-guide" id="t5-guide" open>
       <summary>思路拆解与手算巧招</summary>
       <div class="appendix-content">
         <h3>1. 起手第一式永远是热平衡账单：先把热容率 $C = \dot{m} c_p$ 算出来！</h3>
@@ -56,10 +59,15 @@
       </div>
     </details>
 
-    <section class="year-list" aria-label="例题与变式">
-      <details class="variant-box" id="p5-ex" open>
-        <summary>例题</summary>
-        <div class="variant-content">
+    <section aria-label="专题五场景列表">
+      <article class="family-card" id="q5-1">
+        <div class="family-head">
+          <h2 class="family-title">场景 5-1：逆流双管套管换热器管长设计 — LMTD 与 $\varepsilon$-NTU 双法互验</h2>
+          <div class="badge-row">
+            <span class="badge badge-rel">核心双法基准模板</span>
+          </div>
+        </div>
+        <div class="question-block">
           <div class="q-prose">
             <p>采用一台逆流双管套管换热器将流体 A 从 $20^\circ\text{C}$ 加热至 $80^\circ\text{C}$，流体 A 的质量流量为 $1.2\text{ kg/s}$，比热为 $4.18\text{ kJ/(kg }^\circ\text{C)}$；热源流体 B 以 $160^\circ\text{C}$、质量流量 $2\text{ kg/s}$ 进入换热器，比热为 $4.31\text{ kJ/(kg }^\circ\text{C)}$。内管为薄壁圆管，直径 $D = 1.5\text{ cm}$，总传热系数 $U = 640\text{ W/(m}^2\text{ }^\circ\text{C)}$。已知逆流换热器的传热单元数关系式为：</p>
             <div class="math-block">$$\mathrm{NTU} = \frac{1}{c - 1}\ln\!\left(\frac{\varepsilon - 1}{\varepsilon c - 1}\right),$$</div>
@@ -115,11 +123,16 @@ L &= \frac{A}{\pi D} = \frac{5.1129\text{ m}^2}{\pi \times 0.015\text{ m}} \appr
             </div>
           </details>
         </div>
-      </details>
+      </article>
 
-      <details class="variant-box" id="p5-v1">
-        <summary>变式 1</summary>
-        <div class="variant-content">
+      <article class="family-card" id="q5-2">
+        <div class="family-head">
+          <h2 class="family-title">场景 5-2：医疗血液加热双管换热器 — 顺逆流面积对比及变工况重算</h2>
+          <div class="badge-row">
+            <span class="badge badge-rel">小热容比顺逆流与变工况</span>
+          </div>
+        </div>
+        <div class="question-block">
           <div class="q-prose">
             <p>医疗热疗系统采用一台双管换热器将人体血液从进口温度 $37^\circ\text{C}$ 加热至出口温度 $41^\circ\text{C}$，血液侧热容率为 $\dot{m}_c c_{pc} = 0.5\text{ kW/}^\circ\text{C}$。加热侧采用进口温度为 $65^\circ\text{C}$、热容率为 $\dot{m}_h c_{ph} = 5\text{ kW/}^\circ\text{C}$ 的热水，总传热系数为 $U = 500\text{ W/(m}^2\text{ }^\circ\text{C)}$。已知顺流与逆流双管换热器的传热单元数关系式分别为：</p>
             <div class="math-block">$$\mathrm{NTU}_{\text{parallel}} = \frac{-\ln[1 - (1 + c)\varepsilon]}{1 + c}, \qquad \mathrm{NTU}_{\text{counter}} = \frac{1}{c - 1}\ln\!\left(\frac{\varepsilon - 1}{\varepsilon c - 1}\right).$$</div>
@@ -166,11 +179,16 @@ L &= \frac{A}{\pi D} = \frac{5.1129\text{ m}^2}{\pi \times 0.015\text{ m}} \appr
             </div>
           </details>
         </div>
-      </details>
+      </article>
 
-      <details class="variant-box" id="p5-v2">
-        <summary>变式 2</summary>
-        <div class="variant-content">
+      <article class="family-card" id="q5-3">
+        <div class="family-head">
+          <h2 class="family-title">场景 5-3：冷热出口等温工况下的顺流物理禁区与 $c \to 0$、$c \to 1$ 极限推导</h2>
+          <div class="badge-row">
+            <span class="badge badge-rel">顺流禁区与 0/0 极限推导</span>
+          </div>
+        </div>
+        <div class="question-block">
           <div class="q-prose">
             <p>在一台逆流双管换热器中，流量为 $68\text{ kg/min}$ 的冷却水从 $35^\circ\text{C}$ 加热至 $75^\circ\text{C}$，同时热油从 $110^\circ\text{C}$ 冷却至 $75^\circ\text{C}$。取水的比热 $c_{pc} = 4.18\text{ kJ/(kg }^\circ\text{C)}$，油的比热 $c_{ph} = 1.9\text{ kJ/(kg }^\circ\text{C)}$，总传热系数 $U = 320\text{ W/(m}^2\text{ }^\circ\text{C)}$。</p>
             <ol class="subparts subparts-alpha">
@@ -205,11 +223,16 @@ L &= \frac{A}{\pi D} = \frac{5.1129\text{ m}^2}{\pi \times 0.015\text{ m}} \appr
             </div>
           </details>
         </div>
-      </details>
+      </article>
 
-      <details class="variant-box" id="p5-v3">
-        <summary>变式 3</summary>
-        <div class="variant-content">
+      <article class="family-card" id="q5-4">
+        <div class="family-head">
+          <h2 class="family-title">场景 5-4：单台大型逆流换热器与两台水串联油并联小型换热器经济性比较</h2>
+          <div class="badge-row">
+            <span class="badge badge-rel">多台串并联效能联立进阶</span>
+          </div>
+        </div>
+        <div class="question-block">
           <div class="q-prose">
             <p>某工艺需在逆流双管换热器中将质量流量 $\dot{m}_w = 1.25\text{ kg/s}$ 的水从 $35^\circ\text{C}$ 加热至 $80^\circ\text{C}$，同时将热油从 $150^\circ\text{C}$ 冷却至 $85^\circ\text{C}$。已知水的比热 $c_{pw} = 4.18\text{ kJ/(kg K)}$，热油的比热 $c_{po} = 2.0\text{ kJ/(kg K)}$，所有方案下总传热系数均为 $U = 850\text{ W/(m}^2\text{ K)}$，逆流关系式为 $\mathrm{NTU} = \dfrac{1}{c - 1}\ln\!\left(\dfrac{\varepsilon - 1}{\varepsilon c - 1}\right)$。</p>
             <ol class="subparts subparts-alpha">
@@ -248,11 +271,11 @@ C_o &= \frac{\dot{Q}}{150 - 85} = \frac{235.125\text{ kW}}{65\text{ K}} \approx 
             </div>
           </details>
         </div>
-      </details>
+      </article>
     </section>
 
-    <nav class="bottom-pager" aria-label="题型页翻页">
-      <div><a href="type-04-ns-exact-laminar-flows.html">← Type 4</a></div>
+    <nav class="bottom-pager" aria-label="专题翻页">
+      <div><a href="topic-04-ns-exact-laminar-flows.html">← 专题四：N–S 层流精确解</a></div>
       <div><a href="index.html">目录</a></div>
       <div></div>
     </nav>

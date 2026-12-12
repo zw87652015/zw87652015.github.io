@@ -1,55 +1,51 @@
-// crazy dog 交互脚本（无外部依赖）
+// crazy dog 交互脚本
 (function () {
   "use strict";
 
-  // 1. 章节筛选（总览页）
+  // 1. 学科模块筛选：同时过滤顶部专题卡片与下方考点清单
   var filterButtons = document.querySelectorAll(".filter-btn[data-filter]");
-  var typeCards = document.querySelectorAll(".type-card[data-chapter]");
-  if (filterButtons.length && typeCards.length) {
+  var moduleBlocks = document.querySelectorAll("[data-module]");
+  if (filterButtons.length && moduleBlocks.length) {
     filterButtons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var target = btn.getAttribute("data-filter");
         filterButtons.forEach(function (b) {
           b.setAttribute("aria-pressed", b === btn ? "true" : "false");
         });
-        typeCards.forEach(function (card) {
-          if (target === "all" || card.getAttribute("data-chapter") === target) {
-            card.hidden = false;
-          } else {
-            card.hidden = true;
-          }
+        moduleBlocks.forEach(function (item) {
+          item.hidden = !(target === "all" || item.getAttribute("data-module") === target);
         });
       });
     });
   }
 
-  // 2. 一键展开 / 收起本页全部变式
-  var toggleAllBtn = document.getElementById("toggle-all-variants");
-  var variantDetails = document.querySelectorAll("details.variant-box");
-  if (toggleAllBtn && variantDetails.length) {
-    var syncToggleState = function () {
-      var allOpen = Array.prototype.every.call(variantDetails, function (d) {
+  // 2. 一键展开 / 收起本页全部解答
+  var toggleSolBtn = document.getElementById("toggle-all-solutions");
+  var solutionBoxes = document.querySelectorAll("details.solution-box");
+  if (toggleSolBtn && solutionBoxes.length) {
+    var syncSolState = function () {
+      var allOpen = Array.prototype.every.call(solutionBoxes, function (d) {
         return d.open;
       });
-      toggleAllBtn.setAttribute("aria-pressed", allOpen ? "true" : "false");
-      toggleAllBtn.textContent = allOpen ? "收起全部" : "展开全部";
+      toggleSolBtn.setAttribute("aria-pressed", allOpen ? "true" : "false");
+      toggleSolBtn.textContent = allOpen ? "收起全部解答" : "展开全部解答";
     };
-    toggleAllBtn.addEventListener("click", function () {
-      var anyClosed = Array.prototype.some.call(variantDetails, function (d) {
+    toggleSolBtn.addEventListener("click", function () {
+      var anyClosed = Array.prototype.some.call(solutionBoxes, function (d) {
         return !d.open;
       });
-      variantDetails.forEach(function (d) {
+      solutionBoxes.forEach(function (d) {
         d.open = anyClosed;
       });
-      syncToggleState();
+      syncSolState();
     });
-    variantDetails.forEach(function (d) {
-      d.addEventListener("toggle", syncToggleState);
+    solutionBoxes.forEach(function (d) {
+      d.addEventListener("toggle", syncSolState);
     });
-    syncToggleState();
+    syncSolState();
   }
 
-  // 3. URL 锚点自动展开祖先 <details> 并高亮定位
+  // 3. URL 锚点自动展开祖先 <details> 并高亮定位卡片
   function revealHashTarget() {
     var hash = window.location.hash;
     if (!hash || hash.length < 2) return;
@@ -70,7 +66,7 @@
 
     requestAnimationFrame(function () {
       target.scrollIntoView({ block: "start" });
-      var card = target.closest("details.variant-box, .question-block") || target;
+      var card = target.closest(".family-card, details.appendix-box, .question-block") || target;
       card.classList.add("flash-highlight");
       setTimeout(function () {
         card.classList.remove("flash-highlight");
