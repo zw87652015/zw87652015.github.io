@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120pt" height="28pt" viewBox="0 0 120 28">
+  <style>text { font-family: Arial, "Microsoft YaHei", sans-serif; }</style>
+  <rect x="1" y="1" width="118" height="26" rx="4" fill="#ffffff" stroke="#b91c1c" stroke-width="1.4"/>
+  <text x="60" y="17.5" font-size="9.5" text-anchor="middle" fill="#111827">Heat source<tspan dx="3.5" font-style="italic">T</tspan><tspan font-size="7" dy="2.5">H</tspan></text>
+</svg>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Type 5 — crazy dog</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, { delimiters: [ { left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false } ], throwOnError: false })"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="top-nav" aria-label="页面导航">
+      <div class="nav-crumbs">
+        <a href="index.html">← crazy dog</a>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="btn" id="toggle-all-variants" aria-pressed="false">展开全部</button>
+      </div>
+    </nav>
+
+    <header class="type-header">
+      <h1>Type 5</h1>
+    </header>
+
+    <details class="appendix-box study-guide" id="p5-guide" open>
+      <summary>思路拆解与手算巧招</summary>
+      <div class="appendix-content">
+        <h3>1. 起手第一式永远是热平衡账单：先把热容率 $C = \dot{m} c_p$ 算出来！</h3>
+        <p>不管题目让你用对数平均温差法 LMTD 还是效能单元数法 $\varepsilon$-NTU，起手第一件事永远是把冷热两股流体的热容率 $C_c = \dot{m}_c c_{pc}$ 和 $C_h = \dot{m}_h c_{ph}$ 算出来摆在最前面！外表面绝热的换热器里，热流体放出的热量一分不差全被冷流体吃掉：</p>
+        <div class="math-block">$$\dot{Q} = C_c(T_{co} - T_{ci}) = C_h(T_{hi} - T_{ho}).$$</div>
+        <p>这里藏着全题最容易栽跟头的单位陷阱：比热 $c_p$ 几乎都给的是 $\text{kJ/(kg }^\circ\text{C)}$，算出来的热容率 $C$ 是 $\text{kW/}^\circ\text{C}$、换热量 $\dot{Q}$ 是 $\text{kW}$；偏偏总传热系数 $U$ 给的却是 $\text{W/(m}^2\text{ }^\circ\text{C)}$！所以最后一步套 $A = \dfrac{\dot{Q}}{U\,\Delta T_{\text{lm}}}$ 或 $A = \dfrac{\mathrm{NTU}\,C_{\min}}{U}$ 求面积时，分子上的 $\dot{Q}$ 或 $C_{\min}$ 必须乘以 $1000$ 换成 $\text{W}$ 或 $\text{W/}^\circ\text{C}$，漏乘这 $1000$ 算出来的管子只有几厘米长！如果题目还给了薄壁内管直径 $D$ 让你求管长 $L$，薄壁管内外壁面积近似相等 $A = \pi D L$，算出 $A$ 后直接除以 $\pi D$ 就完事了！</p>
+
+        <h3>2. 对数平均温差法 LMTD：草稿纸画两条箭头，左端减左端、右端减右端！</h3>
+        <p>套 $\Delta T_{\text{lm}} = \dfrac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1 / \Delta T_2)}$ 时千万别硬背下标组合，画上下两条流向箭头，左右两头分别拿热流体温度减冷流体温度，一秒钟绝对不会混：</p>
+        <ul class="calc-list">
+          <li>顺流双管：两条箭头同向朝右画，左端全是进口 $\Delta T_1 = T_{hi} - T_{ci}$，右端全是出口 $\Delta T_2 = T_{ho} - T_{co}$。顺流里冷流体最多只能被加热到接近热流体的出口温度，一旦题目要求冷流体出口温度等于甚至高于热流体出口温度 $T_{co} \ge T_{ho}$，顺流右端温差就会归零甚至变负，需要无穷大面积，物理上根本办不到，只能上逆流！</li>
+          <li>逆流双管：热流体箭头朝右画 $T_{hi} \to T_{ho}$，冷流体箭头掉头朝左画 $T_{co} \leftarrow T_{ci}$！这时候看左右两端简直不要太清楚：左端是热进减冷出 $\Delta T_1 = T_{hi} - T_{co}$，右端是热出减冷进 $\Delta T_2 = T_{ho} - T_{ci}$！更爽的自检彩蛋是：对数平均温差 $\Delta T_{\text{lm}}$ 永远夹在 $\Delta T_1$ 与 $\Delta T_2$ 之间，而且比算术平均值 $\frac{1}{2}(\Delta T_1 + \Delta T_2)$ 略小一点，按完计算器瞄一眼在不在这个范围里，当场就知道对数有没有按错！</li>
+        </ul>
+
+        <h3>3. 效能单元数法 $\varepsilon$-NTU：五步固定流水线与小数位提醒</h3>
+        <p>题目通常会把顺流或逆流的 $\mathrm{NTU}(\varepsilon, c)$ 对数公式直接印在题面上，你只要把前面四个基础定义记牢，按五步流水线一路推到底：</p>
+        <ul class="calc-list">
+          <li>第一步比大小锁死 $C_{\min}$ 与 $C_{\max}$：把 $C_c$ 和 $C_h$ 摆一起，小的叫 $C_{\min}$，大的叫 $C_{\max}$，热容率比 $c = \dfrac{C_{\min}}{C_{\max}}$ 永远满足 $0 \le c \le 1$。</li>
+          <li>第二步写理论最大换热量 $\dot{Q}_{\max} = C_{\min}(T_{hi} - T_{ci})$：注意必须乘 $C_{\min}$！因为热容率小的那股流体升温或降温最快，它会最先撞上对方的进口温度天花板，传热也就到此为止了。</li>
+          <li>第三步算效能 $\varepsilon = \dfrac{\dot{Q}}{\dot{Q}_{\max}}$：如果已知的恰好是 $C_{\min}$ 那股流体的进出温差，分子分母里的 $C_{\min}$ 直接约掉，$\varepsilon$ 就等于这股小热容流体的温变除以全场最大进口温差 $T_{hi} - T_{ci}$，连 $\dot{Q}$ 都不用先乘出来！</li>
+          <li>第四步把 $\varepsilon$ 和 $c$ 塞进题面给的 $\mathrm{NTU}$ 公式，第五步直接套 $A = \dfrac{\mathrm{NTU}\,C_{\min}}{U}$ 出面积！这里有个极容易踩的小数位坑：当 $c$ 很小比如 $0.1$、效能 $\varepsilon$ 也不大时，顺流和逆流算出来的 $\mathrm{NTU}$ 只差千分之一左右！按计算器时中间的 $\varepsilon$ 和 $c$ 一定要保留至少四到五位有效数字或者直接用分数代进去，要是随手四舍五入成两位小数，顺流和逆流的面积差距直接就被抹没了！</li>
+        </ul>
+
+        <h3>4. 两个分母变零的极限彩蛋：$c = 1$ 与 $c = 0$</h3>
+        <p>万一撞上冷热热容率完全相等 $c = 1$ 的对称逆流换热器，热流体降几度、冷流体就升几度，左右两端温差一模一样 $\Delta T_1 = \Delta T_2$！此时 LMTD 公式和逆流 $\mathrm{NTU}$ 公式表面上都会变成 $0 / 0$：别慌，沿管长温差处处相等，对数平均温差直接就是 $\Delta T_{\text{lm}} = \Delta T_1 = \Delta T_2$；逆流单元数求极限后直接退化成极简分式 $\mathrm{NTU} = \dfrac{\varepsilon}{1 - \varepsilon}$！而如果一侧在沸腾蒸发或凝结，相变温度纹丝不动，相当于 $C_{\max} \to \infty$、$c = 0$，不管顺流还是逆流都直接退化成同一个公式 $\mathrm{NTU} = -\ln(1 - \varepsilon)$！</p>
+      </div>
+    </details>
+
+    <section class="year-list" aria-label="例题与变式">
+      <details class="variant-box" id="p5-ex" open>
+        <summary>例题</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+            <p>采用一台逆流双管套管换热器将流体 A 从 $20^\circ\text{C}$ 加热至 $80^\circ\text{C}$，流体 A 的质量流量为 $1.2\text{ kg/s}$，比热为 $4.18\text{ kJ/(kg }^\circ\text{C)}$；热源流体 B 以 $160^\circ\text{C}$、质量流量 $2\text{ kg/s}$ 进入换热器，比热为 $4.31\text{ kJ/(kg }^\circ\text{C)}$。内管为薄壁圆管，直径 $D = 1.5\text{ cm}$，总传热系数 $U = 640\text{ W/(m}^2\text{ }^\circ\text{C)}$。已知逆流换热器的传热单元数关系式为：</p>
+            <div class="math-block">$$\mathrm{NTU} = \frac{1}{c - 1}\ln\!\left(\frac{\varepsilon - 1}{\varepsilon c - 1}\right),$$</div>
+            <p>其中 $\varepsilon$ 为换热器效能，$c = C_{\min} / C_{\max}$ 为热容率之比。分别采用以下两种方法计算该换热器所需的管长 $L$：</p>
+            <ol class="subparts subparts-alpha">
+              <li class="subpart-item">
+                <span class="subpart-label">(a)</span>
+                <div class="subpart-body"><p>对数平均温差 LMTD 法；</p></div>
+              </li>
+              <li class="subpart-item">
+                <span class="subpart-label">(b)</span>
+                <div class="subpart-body"><p>效能—传热单元数 $\varepsilon$-NTU 法。</p></div>
+              </li>
+            </ol>
+          </div>
+          <details class="solution-box">
+            <summary>解答</summary>
+            <div class="solution-content">
+              <h3>1. 冷热流体热容率与总传热速率</h3>
+              <p>先分别计算冷流体 A 与热流体 B 的热容率及实际总换热量 $\dot{Q}$：</p>
+              <div class="math-block">$$\begin{aligned}
+C_c &= \dot{m}_c c_{pc} = 1.2\text{ kg/s} \times 4.18\text{ kJ/(kg }^\circ\text{C)} = 5.016\text{ kW/}^\circ\text{C}, \\[4pt]
+C_h &= \dot{m}_h c_{ph} = 2\text{ kg/s} \times 4.31\text{ kJ/(kg }^\circ\text{C)} = 8.620\text{ kW/}^\circ\text{C}, \\[4pt]
+\dot{Q} &= C_c(T_{co} - T_{ci}) = 5.016\text{ kW/}^\circ\text{C} \times (80 - 20)^\circ\text{C} = 300.96\text{ kW} = 300960\text{ W}.
+\end{aligned}$$</div>
+
+              <h3>(a) 对数平均温差 LMTD 法</h3>
+              <p>由热平衡 $\dot{Q} = C_h(T_{hi} - T_{ho})$ 求出热流体 B 的出口温度 $T_{ho}$：</p>
+              <div class="math-block">$$T_{ho} = T_{hi} - \frac{\dot{Q}}{C_h} = 160^\circ\text{C} - \frac{300.96\text{ kW}}{8.620\text{ kW/}^\circ\text{C}} = 160 - 34.914 \approx 125.09^\circ\text{C}.$$</div>
+              <p>对于逆流布置，两端温差分别为热进减冷出与热出减冷进：</p>
+              <div class="math-block">$$\Delta T_1 = T_{hi} - T_{co} = 160 - 80 = 80^\circ\text{C}, \qquad \Delta T_2 = T_{ho} - T_{ci} = 125.086 - 20 = 105.086^\circ\text{C}.$$</div>
+              <p>取 $D = 0.015\text{ m}$，计算对数平均温差 $\Delta T_{\text{lm}}$、所需传热面积 $A$ 及内管长度 $L$：</p>
+              <div class="math-block">$$\begin{aligned}
+\Delta T_{\text{lm}} &= \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1 / \Delta T_2)} = \frac{80 - 105.086}{\ln(80 / 105.086)} \approx 91.97^\circ\text{C}, \\[4pt]
+A &= \frac{\dot{Q}}{U\,\Delta T_{\text{lm}}} = \frac{300960\text{ W}}{640\text{ W/(m}^2\text{ }^\circ\text{C)} \times 91.973^\circ\text{C}} \approx 5.113\text{ m}^2, \\[4pt]
+L &= \frac{A}{\pi D} = \frac{5.1129\text{ m}^2}{\pi \times 0.015\text{ m}} \approx 108.5\text{ m}.
+\end{aligned}$$</div>
+
+              <h3>(b) 效能—传热单元数 $\varepsilon$-NTU 法</h3>
+              <p>比较冷热流体热容率，得 $C_{\min} = C_c = 5.016\text{ kW/}^\circ\text{C} = 5016\text{ W/}^\circ\text{C}$，$C_{\max} = C_h = 8.620\text{ kW/}^\circ\text{C}$，计算热容率比 $c$、最大可能传热量 $\dot{Q}_{\max}$ 与效能 $\varepsilon$：</p>
+              <div class="math-block">$$\begin{aligned}
+c &= \frac{C_{\min}}{C_{\max}} = \frac{5.016}{8.620} \approx 0.5819, \\[4pt]
+\dot{Q}_{\max} &= C_{\min}(T_{hi} - T_{ci}) = 5.016\text{ kW/}^\circ\text{C} \times (160 - 20)^\circ\text{C} = 702.24\text{ kW}, \\[4pt]
+\varepsilon &= \frac{\dot{Q}}{\dot{Q}_{\max}} = \frac{300.96}{702.24} = \frac{60}{140} \approx 0.4286.
+\end{aligned}$$</div>
+              <p>代入题给逆流 $\mathrm{NTU}$ 公式求传热单元数、换热面积 $A$ 与管长 $L$：</p>
+              <div class="math-block">$$\begin{aligned}
+\mathrm{NTU} &= \frac{1}{0.58190 - 1}\ln\!\left(\frac{0.42857 - 1}{0.42857 \times 0.58190 - 1}\right) = \frac{1}{-0.41810}\ln\!\left(\frac{-0.57143}{-0.75061}\right) \approx 0.6524, \\[4pt]
+A &= \frac{\mathrm{NTU}\,C_{\min}}{U} = \frac{0.65236 \times 5016\text{ W/}^\circ\text{C}}{640\text{ W/(m}^2\text{ }^\circ\text{C)}} \approx 5.113\text{ m}^2, \\[4pt]
+L &= \frac{A}{\pi D} = \frac{5.1129\text{ m}^2}{\pi \times 0.015\text{ m}} \approx 108.5\text{ m}.
+\end{aligned}$$</div>
+              <p>两种方法所得换热面积与管长完全一致。</p>
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <details class="variant-box" id="p5-v1">
+        <summary>变式 1</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+            <p>医疗热疗系统采用一台双管换热器将人体血液从进口温度 $37^\circ\text{C}$ 加热至出口温度 $41^\circ\text{C}$，血液侧热容率为 $\dot{m}_c c_{pc} = 0.5\text{ kW/}^\circ\text{C}$。加热侧采用进口温度为 $65^\circ\text{C}$、热容率为 $\dot{m}_h c_{ph} = 5\text{ kW/}^\circ\text{C}$ 的热水，总传热系数为 $U = 500\text{ W/(m}^2\text{ }^\circ\text{C)}$。已知顺流与逆流双管换热器的传热单元数关系式分别为：</p>
+            <div class="math-block">$$\mathrm{NTU}_{\text{parallel}} = \frac{-\ln[1 - (1 + c)\varepsilon]}{1 + c}, \qquad \mathrm{NTU}_{\text{counter}} = \frac{1}{c - 1}\ln\!\left(\frac{\varepsilon - 1}{\varepsilon c - 1}\right).$$</div>
+            <ol class="subparts subparts-alpha">
+              <li class="subpart-item">
+                <span class="subpart-label">(a)</span>
+                <div class="subpart-body"><p>分别计算采用顺流与逆流布置时该换热器所需的传热面积；</p></div>
+              </li>
+              <li class="subpart-item">
+                <span class="subpart-label">(b)</span>
+                <div class="subpart-body"><p>若将热水侧工况调整为热容率 $\dot{m}_h c_{ph} = 7\text{ kW/}^\circ\text{C}$、进口温度 $50^\circ\text{C}$，血液侧进出口温度及总传热系数 $U$ 均保持不变，重新计算顺流与逆流布置所需的传热面积。</p></div>
+              </li>
+            </ol>
+          </div>
+          <details class="solution-box">
+            <summary>解答</summary>
+            <div class="solution-content">
+              <h3>(a) 初始工况下的顺流与逆流换热面积</h3>
+              <p>血液侧热容率较小，故 $C_{\min} = C_c = 0.5\text{ kW/}^\circ\text{C} = 500\text{ W/}^\circ\text{C}$，$C_{\max} = C_h = 5\text{ kW/}^\circ\text{C}$，热容率之比 $c = \dfrac{0.5}{5} = 0.10$。由于血液正是 $C_{\min}$ 流体，实际换热量 $\dot{Q} = 0.5 \times (41 - 37) = 2.0\text{ kW}$，理论最大换热量 $\dot{Q}_{\max} = 0.5 \times (65 - 37) = 14.0\text{ kW}$，效能为：</p>
+              <div class="math-block">$$\varepsilon = \frac{\dot{Q}}{\dot{Q}_{\max}} = \frac{41 - 37}{65 - 37} = \frac{4}{28} = \frac{1}{7} \approx 0.14286.$$</div>
+              <p>注意此处 $C_{\min} / U = (500\text{ W/}^\circ\text{C}) / [500\text{ W/(m}^2\text{ }^\circ\text{C)}] = 1.000\text{ m}^2$，故面积在数值上恰好等于 $\mathrm{NTU}$：</p>
+              <ul class="calc-list">
+                <li>顺流布置：
+                  <div class="math-block">$$\mathrm{NTU}_p = \frac{-\ln\!\left[1 - (1 + 0.10)\times \frac{1}{7}\right]}{1 + 0.10} = \frac{-\ln(1 - 1.1/7)}{1.1} \approx 0.15542, \qquad A_p = \frac{\mathrm{NTU}_p\,C_{\min}}{U} \approx 0.1554\text{ m}^2.$$</div>
+                </li>
+                <li>逆流布置：
+                  <div class="math-block">$$\mathrm{NTU}_c = \frac{1}{0.10 - 1}\ln\!\left(\frac{\frac{1}{7} - 1}{\frac{0.10}{7} - 1}\right) = \frac{1}{-0.9}\ln\!\left(\frac{6}{6.9}\right) \approx 0.15529, \qquad A_c = \frac{\mathrm{NTU}_c\,C_{\min}}{U} \approx 0.1553\text{ m}^2.$$</div>
+                </li>
+              </ul>
+
+              <h3>(b) 热水降温增流后的顺流与逆流换热面积</h3>
+              <p>调整后仍有 $C_{\min} = C_c = 0.5\text{ kW/}^\circ\text{C} = 500\text{ W/}^\circ\text{C}$，$C_{\max} = C_h = 7\text{ kW/}^\circ\text{C}$，新的热容率之比与效能分别为：</p>
+              <div class="math-block">$$c = \frac{0.5}{7} = \frac{1}{14} \approx 0.07143, \qquad \varepsilon = \frac{41 - 37}{50 - 37} = \frac{4}{13} \approx 0.30769.$$</div>
+              <p>同样有 $C_{\min} / U = 1.000\text{ m}^2$，分别代入顺流与逆流公式：</p>
+              <ul class="calc-list">
+                <li>顺流布置：
+                  <div class="math-block">$$\mathrm{NTU}_p = \frac{-\ln\!\left[1 - \frac{15}{14}\times\frac{4}{13}\right]}{15/14} = \frac{14}{15}\ln\!\left(\frac{91}{61}\right) \approx 0.37332, \qquad A_p = \frac{\mathrm{NTU}_p\,C_{\min}}{U} \approx 0.3733\text{ m}^2.$$</div>
+                </li>
+                <li>逆流布置：
+                  <div class="math-block">$$\mathrm{NTU}_c = \frac{1}{\frac{1}{14} - 1}\ln\!\left(\frac{\frac{4}{13} - 1}{\frac{4}{13}\times\frac{1}{14} - 1}\right) = -\frac{14}{13}\ln\!\left(\frac{63}{89}\right) \approx 0.37208, \qquad A_c = \frac{\mathrm{NTU}_c\,C_{\min}}{U} \approx 0.3721\text{ m}^2.$$</div>
+                </li>
+              </ul>
+              <p>由于热水进口温度从 $65^\circ\text{C}$ 降至 $50^\circ\text{C}$，驱动传热的温差大幅减小，所需换热面积增大至原来的两倍以上；同时因 $c \ll 1$，热水温度沿程变化极小，顺流与逆流所需面积极为接近，逆流仍略省面积。</p>
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <details class="variant-box" id="p5-v2">
+        <summary>变式 2</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+            <p>在一台逆流双管换热器中，流量为 $68\text{ kg/min}$ 的冷却水从 $35^\circ\text{C}$ 加热至 $75^\circ\text{C}$，同时热油从 $110^\circ\text{C}$ 冷却至 $75^\circ\text{C}$。取水的比热 $c_{pc} = 4.18\text{ kJ/(kg }^\circ\text{C)}$，油的比热 $c_{ph} = 1.9\text{ kJ/(kg }^\circ\text{C)}$，总传热系数 $U = 320\text{ W/(m}^2\text{ }^\circ\text{C)}$。</p>
+            <ol class="subparts subparts-alpha">
+              <li class="subpart-item">
+                <span class="subpart-label">(a)</span>
+                <div class="subpart-body"><p>求热油的质量流量、对数平均温差及所需换热面积 $A$，并从物理上解释为何该换热任务不能改用顺流双管换热器；</p></div>
+              </li>
+              <li class="subpart-item">
+                <span class="subpart-label">(b)</span>
+                <div class="subpart-body"><p>由逆流传热单元数公式 $\mathrm{NTU} = \dfrac{1}{c - 1}\ln\!\left(\dfrac{\varepsilon - 1}{\varepsilon c - 1}\right)$ 出发，分别推导一侧发生等温相变 $c \to 0$ 与冷热热容率相等 $c \to 1$ 时的极限简化公式。</p></div>
+              </li>
+            </ol>
+          </div>
+          <details class="solution-box">
+            <summary>解答</summary>
+            <div class="solution-content">
+              <h3>(a) 逆流换热面积计算与顺流不可行原因</h3>
+              <p>将冷却水质量流量换算为每秒流量 $\dot{m}_c = \dfrac{68}{60} = 1.1333\text{ kg/s}$，由水侧温升求总传热速率 $\dot{Q}$ 与热油质量流量 $\dot{m}_h$：</p>
+              <div class="math-block">$$\begin{aligned}
+\dot{Q} &= \dot{m}_c c_{pc}(T_{co} - T_{ci}) = \frac{68}{60}\text{ kg/s} \times 4.18\text{ kJ/(kg }^\circ\text{C)} \times (75 - 35)^\circ\text{C} \approx 189.49\text{ kW} = 189493\text{ W}, \\[4pt]
+\dot{m}_h &= \frac{\dot{Q}}{c_{ph}(T_{hi} - T_{ho})} = \frac{189.493\text{ kW}}{1.9\text{ kJ/(kg }^\circ\text{C)} \times (110 - 75)^\circ\text{C}} \approx 2.85\text{ kg/s}.
+\end{aligned}$$</div>
+              <p>逆流布置下两端温差分别为 $\Delta T_1 = T_{hi} - T_{co} = 110 - 75 = 35^\circ\text{C}$ 与 $\Delta T_2 = T_{ho} - T_{ci} = 75 - 35 = 40^\circ\text{C}$，故：</p>
+              <div class="math-block">$$\Delta T_{\text{lm}} = \frac{35 - 40}{\ln(35 / 40)} \approx 37.44^\circ\text{C}, \qquad A = \frac{\dot{Q}}{U\,\Delta T_{\text{lm}}} = \frac{189493\text{ W}}{320\text{ W/(m}^2\text{ }^\circ\text{C)} \times 37.444^\circ\text{C}} \approx 15.81\text{ m}^2.$$</div>
+              <p>若改用顺流布置，冷热两股流体在同一出口端均需达到 $T_{co} = T_{ho} = 75^\circ\text{C}$，出口端温差 $\Delta T_2 = T_{ho} - T_{co} = 0^\circ\text{C}$，导致 $\Delta T_{\text{lm}} \to 0$、所需传热面积 $A \to \infty$，在有限尺寸设备中无法实现；若进一步要求 $T_{co} \gt T_{ho}$，更会违背顺流出口热平衡极限。</p>
+
+              <h3>(b) $c \to 0$ 与 $c \to 1$ 两个极限特例推导</h3>
+              <p>当一侧发生沸腾或凝结相变时，相变流体温度恒定，等效 $C_{\max} \to \infty$，故 $c = 0$。直接将 $c = 0$ 代入逆流公式，所得结果与顺流代入 $c = 0$ 完全相同：</p>
+              <div class="math-block">$$\mathrm{NTU}\big|_{c=0} = \frac{1}{0 - 1}\ln\!\left(\frac{\varepsilon - 1}{0 - 1}\right) = -\ln(1 - \varepsilon) \iff \varepsilon = 1 - e^{-\mathrm{NTU}}.$$</div>
+              <p>当冷热流体热容率相等 $c \to 1$ 时，原式分子 $\ln\!\left(\dfrac{\varepsilon - 1}{\varepsilon c - 1}\right) \to \ln 1 = 0$，分母 $c - 1 \to 0$，呈 $0 / 0$ 未定式。固定 $\varepsilon$ 对变量 $c$ 在 $c \to 1$ 处应用洛必达法则求导：</p>
+              <div class="math-block">$$\lim_{c \to 1}\mathrm{NTU} = \lim_{c \to 1}\frac{\dfrac{d}{dc}\left[\ln(1 - \varepsilon) - \ln(1 - \varepsilon c)\right]}{\dfrac{d}{dc}(c - 1)} = \lim_{c \to 1}\frac{\varepsilon}{1 - \varepsilon c} = \frac{\varepsilon}{1 - \varepsilon} \iff \varepsilon = \frac{\mathrm{NTU}}{1 + \mathrm{NTU}}.$$</div>
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <details class="variant-box" id="p5-v3">
+        <summary>变式 3</summary>
+        <div class="variant-content">
+          <div class="q-prose">
+            <p>某工艺需在逆流双管换热器中将质量流量 $\dot{m}_w = 1.25\text{ kg/s}$ 的水从 $35^\circ\text{C}$ 加热至 $80^\circ\text{C}$，同时将热油从 $150^\circ\text{C}$ 冷却至 $85^\circ\text{C}$。已知水的比热 $c_{pw} = 4.18\text{ kJ/(kg K)}$，热油的比热 $c_{po} = 2.0\text{ kJ/(kg K)}$，所有方案下总传热系数均为 $U = 850\text{ W/(m}^2\text{ K)}$，逆流关系式为 $\mathrm{NTU} = \dfrac{1}{c - 1}\ln\!\left(\dfrac{\varepsilon - 1}{\varepsilon c - 1}\right)$。</p>
+            <ol class="subparts subparts-alpha">
+              <li class="subpart-item">
+                <span class="subpart-label">(a)</span>
+                <div class="subpart-body"><p>若采用单台大型逆流套管换热器完成该任务，求所需换热面积 $A_{\text{large}}$；</p></div>
+              </li>
+              <li class="subpart-item">
+                <span class="subpart-label">(b)</span>
+                <div class="subpart-body"><p>现拟改用两台规格与面积完全相同的小型逆流套管换热器组合替代：水侧两台串联，依次流经 1 号与 2 号换热器从 $35^\circ\text{C}$ 升至 $80^\circ\text{C}$；油侧将总油流量等分为两股 $150^\circ\text{C}$ 的支流分别送入两台换热器，两股出口油汇合混合后的温度仍为 $85^\circ\text{C}$。若小型换热器单位传热面积的造价比大型换热器高 $20\%$，求两台小型换热器的总面积 $A_{\text{total}}$ 并判断哪种方案更经济。</p></div>
+              </li>
+            </ol>
+          </div>
+          <details class="solution-box">
+            <summary>解答</summary>
+            <div class="solution-content">
+              <h3>(a) 单台大型逆流换热器面积</h3>
+              <p>先求水侧热容率 $C_w$、总换热量 $\dot{Q}$ 与总油流热容率 $C_o$：</p>
+              <div class="math-block">$$\begin{aligned}
+C_w &= 1.25\text{ kg/s} \times 4.18\text{ kJ/(kg K)} = 5.225\text{ kW/K} = 5225\text{ W/K}, \\[4pt]
+\dot{Q} &= C_w(80 - 35)\text{ K} = 235.125\text{ kW}, \\[4pt]
+C_o &= \frac{\dot{Q}}{150 - 85} = \frac{235.125\text{ kW}}{65\text{ K}} \approx 3.6173\text{ kW/K} = 3617.3\text{ W/K}.
+\end{aligned}$$</div>
+              <p>因此油侧为小热容流体 $C_{\min} = C_o = 3617.3\text{ W/K}$，$c = C_o / C_w = 3617.3 / 5225 \approx 0.6923$，效能为 $\varepsilon = \dfrac{150 - 85}{150 - 35} = \dfrac{65}{115} \approx 0.5652$。代入逆流公式：</p>
+              <div class="math-block">$$\mathrm{NTU}_{\text{large}} = \frac{1}{0.69231 - 1}\ln\!\left(\frac{0.56522 - 1}{0.56522 \times 0.69231 - 1}\right) \approx 1.0935, \qquad A_{\text{large}} = \frac{\mathrm{NTU}_{\text{large}}\,C_{\min}}{U} = \frac{1.0935 \times 3617.3}{850} \approx 4.65\text{ m}^2.$$</div>
+
+              <h3>(b) 两台水串联、油并联小型逆流换热器总面积与经济性对比</h3>
+              <p>每台小型换热器中，水流全额通过 $C_{w,s} = 5225\text{ W/K}$，油流各分一半 $C_{o,s} = \frac{1}{2}C_o = 1808.65\text{ W/K} = C_{\min,s}$。由于两台小型换热器面积 $A_s$、总传热系数 $U$、热容率比 $c_s = 1808.65 / 5225 \approx 0.34615$ 及传热单元数 $\mathrm{NTU}_s = U A_s / C_{\min,s}$ 均完全相同，两台换热器具有完全相同的效能 $\varepsilon_s$！设两台之间水的中间温度为 $T_{w,\text{mid}}$，两台油出口温度分别为 $T_{oe,1}$、$T_{oe,2}$，由油侧为 $C_{\min,s}$ 列出效能相等关系与能量守恒：</p>
+              <div class="math-block">$$\varepsilon_s = \frac{150 - T_{oe,1}}{150 - 35} = \frac{150 - T_{oe,2}}{150 - T_{w,\text{mid}}}, \qquad \frac{T_{oe,1} + T_{oe,2}}{2} = 85^\circ\text{C}, \qquad C_w(80 - T_{w,\text{mid}}) = C_{o,s}(150 - T_{oe,2}).$$</div>
+              <p>由第三式将 $150 - T_{oe,2} = \dfrac{C_w}{C_{o,s}}(80 - T_{w,\text{mid}}) = \dfrac{80 - T_{w,\text{mid}}}{0.34615}$ 及 $150 - T_{oe,1} = \varepsilon_s \times 115$ 代入第二式 $(150 - T_{oe,1}) + (150 - T_{oe,2}) = 130$，同时结合 $\varepsilon_s = \dfrac{80 - T_{w,\text{mid}}}{0.34615(150 - T_{w,\text{mid}})}$，消去 $T_{oe,1}$、$T_{oe,2}$ 解得：</p>
+              <div class="math-block">$$T_{w,\text{mid}} \approx 60.26^\circ\text{C}, \qquad \varepsilon_s \approx 0.6350, \qquad T_{oe,1} \approx 76.98^\circ\text{C}, \qquad T_{oe,2} \approx 93.02^\circ\text{C}.$$</div>
+              <p>代入逆流单元数公式计算单台小型换热器面积 $A_s$ 与两台总面积 $A_{\text{total}}$：</p>
+              <div class="math-block">$$\mathrm{NTU}_s = \frac{1}{0.34615 - 1}\ln\!\left(\frac{0.63497 - 1}{0.63497 \times 0.34615 - 1}\right) \approx 1.1618, \qquad A_s = \frac{1.1618 \times 1808.65}{850} \approx 2.472\text{ m}^2.$$</div>
+              <div class="math-block">$$A_{\text{total}} = 2 A_s \approx 4.94\text{ m}^2 \gt A_{\text{large}} = 4.65\text{ m}^2.$$</div>
+              <p>由于油侧分流破坏了全程纯逆流的温度梯度匹配，两台串并联小型换热器不仅所需总传热面积比单台大型逆流换热器多出约 $6.2\%$，且单位面积造价还高出 $20\%$，总设备成本约为单台大型方案的 $1.062 \times 1.20 \approx 1.27$ 倍，故采用单台大型逆流换热器更经济。</p>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+
+    <nav class="bottom-pager" aria-label="题型页翻页">
+      <div><a href="type-04-ns-exact-laminar-flows.html">← Type 4</a></div>
+      <div><a href="index.html">目录</a></div>
+      <div></div>
+    </nav>
+  </main>
+</body>
+</html>
