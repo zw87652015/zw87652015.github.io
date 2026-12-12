@@ -405,7 +405,7 @@ table.matrix-table {
   line-height: 1.45;
 }
 
-/* 总览页全题库考点直达清单 */
+/* 总览页题目清单 */
 .topic-dir {
   margin-top: 28px;
 }
@@ -417,70 +417,47 @@ table.matrix-table {
   font-size: 1.16em;
 }
 
-.topic-dir-group {
-  margin: 14px 0;
+.topic-dir-box {
   border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
 }
 
-.topic-dir-head {
+.topic-dir-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  background: var(--surface-subtle);
+  gap: 8px 16px;
+  padding: 11px 16px;
   border-bottom: 1px solid var(--border);
 }
 
-.topic-dir-title {
-  margin: 0;
-  padding: 0;
-  border-top: 0;
-  font-size: 0.98em;
-  font-weight: 600;
-}
-
-.topic-dir-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.topic-dir-item {
-  border-bottom: 1px solid var(--border);
-}
-
-.topic-dir-item:last-child {
+.topic-dir-row:last-child {
   border-bottom: 0;
 }
 
-.topic-dir-link {
+.topic-dir-topic {
+  font-weight: 600;
+}
+
+.topic-dir-links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: 6px 14px;
-  padding: 10px 16px;
-  color: inherit;
-  text-decoration: none;
+  gap: 6px;
 }
 
-.topic-dir-link:hover {
+.q-jump {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.92em;
+}
+
+.q-jump:hover {
   background: var(--accent-soft);
   text-decoration: none;
-}
-
-.topic-dir-name {
-  font-weight: 500;
-  color: var(--accent);
-}
-
-.topic-dir-meta {
-  font-size: 0.85em;
-  opacity: 0.78;
 }
 
 .rep-banner {

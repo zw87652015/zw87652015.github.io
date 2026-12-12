@@ -17,8 +17,6 @@
     <nav class="top-nav" aria-label="页面导航">
       <div class="nav-crumbs">
         <a href="index.html">← crazy dog</a>
-        <span class="nav-sep">/</span>
-        <span>流体力学</span>
       </div>
       <div class="toolbar">
         <button type="button" class="btn" id="toggle-all-solutions" aria-pressed="false">展开全部解答</button>
@@ -26,8 +24,7 @@
     </nav>
 
     <header class="type-header">
-      <h1>专题四：Navier–Stokes 方程不可压层流精确解</h1>
-      <p class="page-sub">本专题 4 类流动真正共享同一套四刀砍项与二阶常微分积分母法，区别仅在于坐标系、驱动机制与边界条件组合。通用控制方程已统一提取至下方参考框，4 类几何场景横向并列对照。</p>
+      <h1>Navier–Stokes 方程不可压层流精确解</h1>
     </header>
 
     <details class="appendix-box study-guide" id="t4-guide" open>
@@ -58,7 +55,7 @@
     <details class="appendix-box" id="ns-ref">
       <summary>通用控制方程参考：直角坐标与柱坐标不可压连续性及 Navier–Stokes 方程</summary>
       <div class="appendix-content">
-        <h3>1. 直角坐标系 $(x, y, z)$，速度分量 $(u, v, w)$，适用于场景 4-1、4-3、4-4</h3>
+        <h3>1. 直角坐标系 $(x, y, z)$，速度分量 $(u, v, w)$，适用于题 1、题 3、题 4</h3>
         <div class="math-block">$$\begin{aligned}
 \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} &= 0, \\[4pt]
 \rho\left(\frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} + w\frac{\partial u}{\partial z}\right) &= -\frac{\partial P}{\partial x} + \rho g_x + \mu\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + \frac{\partial^2 u}{\partial z^2}\right), \\[4pt]
@@ -66,7 +63,7 @@
 \rho\left(\frac{\partial w}{\partial t} + u\frac{\partial w}{\partial x} + v\frac{\partial w}{\partial y} + w\frac{\partial w}{\partial z}\right) &= -\frac{\partial P}{\partial z} + \rho g_z + \mu\left(\frac{\partial^2 w}{\partial x^2} + \frac{\partial^2 w}{\partial y^2} + \frac{\partial^2 w}{\partial z^2}\right).
 \end{aligned}$$</div>
 
-        <h3>2. 沿管轴线为 $x$ 的柱坐标系 $(r, \theta, x)$，速度分量 $(u_r, u_\theta, u_x)$，适用于场景 4-2</h3>
+        <h3>2. 沿管轴线为 $x$ 的柱坐标系 $(r, \theta, x)$，速度分量 $(u_r, u_\theta, u_x)$，适用于题 2</h3>
         <div class="math-block">$$\begin{aligned}
 \frac{1}{r}\frac{\partial(r u_r)}{\partial r} + \frac{1}{r}\frac{\partial u_\theta}{\partial\theta} + \frac{\partial u_x}{\partial x} &= 0, \\[4pt]
 \rho\left(\frac{\partial u_r}{\partial t} + u_r\frac{\partial u_r}{\partial r} + \frac{u_\theta}{r}\frac{\partial u_r}{\partial\theta} - \frac{u_\theta^2}{r} + u_x\frac{\partial u_r}{\partial x}\right) &= -\frac{\partial P}{\partial r} + \rho g_r + \mu\left[\frac{1}{r}\frac{\partial}{\partial r}\!\left(r\frac{\partial u_r}{\partial r}\right) - \frac{u_r}{r^2} + \frac{1}{r^2}\frac{\partial^2 u_r}{\partial\theta^2} - \frac{2}{r^2}\frac{\partial u_\theta}{\partial\theta} + \frac{\partial^2 u_r}{\partial x^2}\right], \\[4pt]
@@ -78,11 +75,7 @@
     <section aria-label="专题四场景列表">
       <article class="family-card" id="q4-1">
         <div class="family-head">
-          <h2 class="family-title">场景 4-1：竖直无限大平板重力下落黏性油膜层流</h2>
-          <div class="badge-row">
-            <span class="badge badge-marks">直角坐标</span>
-            <span class="badge badge-rel">重力驱动 / 自由液面零切应力</span>
-          </div>
+          <h2 class="family-title">题 1</h2>
         </div>
         <div class="question-block">
           <div class="q-prose">
@@ -143,11 +136,7 @@
 
       <article class="family-card" id="q4-2">
         <div class="family-head">
-          <h2 class="family-title">场景 4-2：水平直圆管充分发展轴对称压差 Poiseuille 层流</h2>
-          <div class="badge-row">
-            <span class="badge badge-marks">柱坐标</span>
-            <span class="badge badge-rel">压差驱动 / 轴线有限流速消 ln r</span>
-          </div>
+          <h2 class="family-title">题 2</h2>
         </div>
         <div class="question-block">
           <div class="q-prose">
@@ -205,11 +194,7 @@
 
       <article class="family-card" id="q4-3">
         <div class="family-head">
-          <h2 class="family-title">场景 4-3：平行平板纯剪切 Couette 层流与窄环隙同心圆筒旋转黏度计</h2>
-          <div class="badge-row">
-            <span class="badge badge-marks">直角坐标</span>
-            <span class="badge badge-rel">运动壁面剪切 / 薄环隙展平</span>
-          </div>
+          <h2 class="family-title">题 3</h2>
         </div>
         <div class="question-block">
           <div class="q-prose">
@@ -259,11 +244,7 @@ z\text{ 方向：}\quad 0 &= -\frac{\partial P}{\partial z} - \rho g \implies \f
 
       <article class="family-card" id="q4-4">
         <div class="family-head">
-          <h2 class="family-title">场景 4-4：带顺流压差的平行平板 Couette–Poiseuille 复合层流</h2>
-          <div class="badge-row">
-            <span class="badge badge-marks">直角坐标</span>
-            <span class="badge badge-rel">剪切与压差叠加 / 回流判据</span>
-          </div>
+          <h2 class="family-title">题 4</h2>
         </div>
         <div class="question-block">
           <div class="q-prose">
@@ -318,9 +299,9 @@ z\text{ 方向：}\quad 0 &= -\frac{\partial P}{\partial z} - \rho g \implies \f
     </section>
 
     <nav class="bottom-pager" aria-label="专题翻页">
-      <div><a href="topic-03-second-law-entropy.html">← 专题三：第二定律与熵</a></div>
+      <div><a href="topic-03-second-law-entropy.html">← 热力学第二定律、热机极值与产熵率</a></div>
       <div><a href="index.html">目录</a></div>
-      <div><a href="topic-05-heat-exchangers-lmtd-ntu.html">专题五：双管换热器 →</a></div>
+      <div><a href="topic-05-heat-exchangers-lmtd-ntu.html">双管换热器 LMTD 与效能单元数法 →</a></div>
     </nav>
   </main>
 
