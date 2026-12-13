@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>热力学第二定律、热机极值与产熵率 — crazy dog</title>
+  <title>热力学第二定律、卡诺极限与熵产率 — crazy dog</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -24,7 +24,7 @@
     </nav>
 
     <header class="type-header">
-      <h1>热力学第二定律、热机极值与产熵率</h1>
+      <h1>热力学第二定律、卡诺极限与熵产率</h1>
     </header>
 
     <details class="appendix-box study-guide" id="t3-guide" open>
@@ -38,16 +38,16 @@
           <li>对 $x$ 求一次导令 $-T_H + T_L / x^2 = 0$，一秒钟直接蹦出 $x = (T_L / T_H)^{1/2}$！再把 $x$ 代回括号里凑完全平方 $T_H + T_L - 2\sqrt{T_H T_L} = T_H\bigl[1 - (T_L / T_H)^{1/2}\bigr]^2$，最大功率表达式也顺手出来了！</li>
         </ul>
 
-        <h3>2. 稳态产熵率怎么算？关键看你把系统边界画在哪一层温度上！</h3>
+        <h3>2. 稳态熵产率怎么算？关键看你把系统边界画在哪一层温度上！</h3>
         <p>像齿轮箱、电动机、电阻器这类本身没有流体进出的设备，处于稳态运行时自身温度和熵都不随时间变化，即 $\Delta\dot{S}_{\text{system}} = 0$。写熵平衡账单只有极简一项：$0 = \sum \dfrac{\dot{Q}_k}{T_k} + \dot{\sigma}$！功只传能量不带熵，只有热量 $\dot{Q}_k$ 穿过温度为 $T_k$ 的边界时才顺带运走熵流 $\dot{Q}_k / T_k$：</p>
         <ul class="calc-list">
-          <li>当系统只框住齿轮箱外壳本体时，热量穿过的是外壳表面，边界温度是外壳温度 $T_b$！先由能量守恒算出摩擦损耗转化的散热量 $|\dot{Q}| = \dot{W}_{\text{in}} - \dot{W}_{\text{out}}$，再用牛顿冷却定律 $|\dot{Q}| = hA(T_b - T_0)$ 算出外壳温度 $T_b$，产熵率直接就是 $\dot{\sigma}_{\text{box}} = |\dot{Q}| / T_b$。</li>
-          <li>当系统扩大到把周围空气边界层也包进去、一直画到远处恒温环境 $T_0$ 时，同样的热量 $|\dot{Q}|$ 穿过的边界温度变成了环境温度 $T_0$，总产熵率直接就是 $\dot{\sigma}_{\text{total}} = |\dot{Q}| / T_0$！因为 $T_0 \lt T_b$，扩大系统的产熵率更大，多出来的那块就是热量从热外壳 $T_b$ 传向冷空气 $T_0$ 途中的温差传热不可逆产熵。</li>
+          <li>当系统只框住齿轮箱外壳本体时，热量穿过的是外壳表面，边界温度是外壳温度 $T_b$！先由能量守恒算出摩擦损耗转化的散热量 $|\dot{Q}| = \dot{W}_{\text{in}} - \dot{W}_{\text{out}}$，再用牛顿冷却定律 $|\dot{Q}| = hA(T_b - T_0)$ 算出外壳温度 $T_b$，熵产率直接就是 $\dot{\sigma}_{\text{box}} = |\dot{Q}| / T_b$。</li>
+          <li>当系统扩大到把周围空气边界层也包进去、一直画到远处恒温环境 $T_0$ 时，同样的热量 $|\dot{Q}|$ 穿过的边界温度变成了环境温度 $T_0$，总熵产率直接就是 $\dot{\sigma}_{\text{total}} = |\dot{Q}| / T_0$！因为 $T_0 \lt T_b$，扩大系统的熵产率更大，多出来的那块就是热量从热外壳 $T_b$ 传向冷空气 $T_0$ 途中的温差传热不可逆熵产。</li>
         </ul>
 
-        <h3>3. 理想气体双熵变互推与“声称判伪”套路</h3>
-        <p>证明常比热理想气体两个熵变公式等价，从头推或直接互推都只要三行：记住两条吉布斯基本微分式 $T\,ds = du + P\,dv$ 和 $T\,ds = dh - v\,dP$，代入 $du = C_v\,dT$、$dh = C_p\,dT$ 以及理想气体状态方程 $P/T = R/v$、$v/T = R/P$，两边从状态 $1$ 积到状态 $2$ 就分别得到两个对数公式；再由 $\frac{P_1 v_1}{T_1} = \frac{P_2 v_2}{T_2}$ 取对数得 $\ln\frac{v_2}{v_1} = \ln\frac{T_2}{T_1} - \ln\frac{P_2}{P_1}$，结合 $C_v + R = C_p$ 代入第一式当场就变成第二式！</p>
-        <p>遇到“某实验员或发明家声称造出一台热机、制冷机或热泵”真伪判别题，先把所有摄氏度统统加 $273.15$ 换成开尔文，然后算两个数比大小就行：热机比热效率 $\eta = W / Q_H \le 1 - T_L / T_H$；制冷机比制冷系数 $\mathrm{COP}_R = Q_L / W_{\text{in}} \le \dfrac{T_L}{T_H - T_L}$；热泵比供热系数 $\mathrm{COP}_{HP} = Q_H / W_{\text{in}} \le \dfrac{T_H}{T_H - T_L}$。只要实际指标超过卡诺上限，直接判定违背热力学第二定律！</p>
+        <h3>3. 理想气体双熵变互推与热机热泵可行性判断套路</h3>
+        <p>证明比热容恒定的理想气体两个熵变公式等价，从头推或直接互推都只要三行：记住两条热力学基本微分关系式 $T\,ds = du + P\,dv$ 和 $T\,ds = dh - v\,dP$，代入 $du = C_v\,dT$、$dh = C_p\,dT$ 以及理想气体状态方程 $P/T = R/v$、$v/T = R/P$，两边从状态 $1$ 积到状态 $2$ 就分别得到两个对数公式；再由 $\frac{P_1 v_1}{T_1} = \frac{P_2 v_2}{T_2}$ 取对数得 $\ln\frac{v_2}{v_1} = \ln\frac{T_2}{T_1} - \ln\frac{P_2}{P_1}$，结合 $C_v + R = C_p$ 代入第一式当场就变成第二式！</p>
+        <p>遇到“某实验员或发明家声称造出一台热机、制冷机或热泵”合理性判断题，先把所有摄氏度统统加 $273.15$ 换成开尔文，然后算两个数比大小就行：热机比热效率 $\eta = W / Q_H \le 1 - T_L / T_H$；制冷机比制冷系数 $\mathrm{COP}_R = Q_L / W_{\text{in}} \le \dfrac{T_L}{T_H - T_L}$；热泵比供热系数 $\mathrm{COP}_{HP} = Q_H / W_{\text{in}} \le \dfrac{T_H}{T_H - T_L}$。只要实际指标超过卡诺理论上限，直接判定违背热力学第二定律！</p>
       </div>
     </details>
 
@@ -63,11 +63,11 @@
             <p>其中 $h$ 与 $A$ 分别为传热系数与传热面积，内部热机在 $T_H^*$ 与 $T_L^*$ 之间按可逆卡诺循环运行。当 $(hA)_H$、$(hA)_L$、$T_H$ 与 $T_L$ 均固定时：</p>
             <figure class="doc-fig">
               <div class="fig-frame">
-                <button type="button" class="fig-trigger" data-title="有限温差传热的内可逆卡诺热机示意" aria-label="放大查看 有限温差传热的内可逆卡诺热机示意">
-                  <img src="assets/figures/t3_ex/t3_ex.svg" width="315" height="373" alt="高温热源 TH 经温差向工质高温端 TH* 传入 QH，内部热机输出净功率 Wnet 并由低温端 TL* 向低温热沉 TL 排出 QL。">
+                <button type="button" class="fig-trigger" data-title="存在外部传热温差的卡诺热机示意" aria-label="放大查看 存在外部传热温差的卡诺热机示意">
+                  <img src="assets/figures/t3_ex/t3_ex.svg" width="315" height="373" alt="高温热源 TH 经温差向工质高温端 TH* 传入 QH，内部热机输出净功率 Wnet 并由低温端 TL* 向低温热源 TL 排出 QL。">
                 </button>
               </div>
-              <figcaption>有限换热面积下的内可逆热机传热与做功示意</figcaption>
+              <figcaption>有限换热面积下的卡诺热机传热与做功示意</figcaption>
             </figure>
             <ol class="subparts subparts-alpha">
               <li class="subpart-item">
@@ -118,7 +118,7 @@
           <div class="q-prose">
             <p>一台平行轴齿轮箱在稳态工况下运行，高速轴输入机械功率 $600\text{ kW}$，因内部摩擦及其他不可逆耗散，低速轴输出功率为 $588\text{ kW}$。齿轮箱外表面通过对流向周围冷却，传热关系为：</p>
             <div class="math-block">$$\dot{Q} = -hA(T_b - T_0),$$</div>
-            <p>其中表面传热系数 $h = 0.17\text{ kW/(m}^2\text{ K)}$，外表面积 $A = 1.8\text{ m}^2$，$T_b$ 为均匀外表面温度，$T_0 = 293\text{ K}$ 为远离齿轮箱的均匀环境温度。分别对以下两种系统边界求产熵率 $\dot{\sigma}$，以 $\text{kW/K}$ 表示：</p>
+            <p>其中表面传热系数 $h = 0.17\text{ kW/(m}^2\text{ K)}$，外表面积 $A = 1.8\text{ m}^2$，$T_b$ 为均匀外表面温度，$T_0 = 293\text{ K}$ 为远离齿轮箱的均匀环境温度。分别对以下两种系统边界求熵产率 $\dot{\sigma}$，以 $\text{kW/K}$ 表示：</p>
             <ol class="subparts subparts-alpha">
               <li class="subpart-item">
                 <span class="subpart-label">(a)</span>
@@ -139,14 +139,14 @@
               <p>负号表示齿轮箱每秒向外界散发 $12\text{ kW}$ 热量。代入 $\dot{Q} = -hA(T_b - T_0)$ 解出齿轮箱外表面温度 $T_b$：</p>
               <div class="math-block">$$T_b = T_0 + \frac{-\dot{Q}}{hA} = 293\text{ K} + \frac{12\text{ kW}}{0.17\text{ kW/(m}^2\text{ K)} \times 1.8\text{ m}^2} = 293 + \frac{12}{0.306} \approx 332.22\text{ K}.$$</div>
 
-              <h3>(a) 齿轮箱本体的产熵率</h3>
-              <p>取齿轮箱外表面为系统边界，边界上温度处处为 $T_b$。稳态闭口系统总熵不变 $\frac{dS}{dt} = 0$，由熵平衡方程 $0 = \dfrac{\dot{Q}}{T_b} + \dot{\sigma}_a$ 得内部摩擦引起的产熵率：</p>
+              <h3>(a) 齿轮箱本体的熵产率</h3>
+              <p>取齿轮箱外表面为系统边界，边界上温度处处为 $T_b$。稳态封闭系统总熵不变 $\frac{dS}{dt} = 0$，由熵平衡方程 $0 = \dfrac{\dot{Q}}{T_b} + \dot{\sigma}_a$ 得内部摩擦引起的熵产率：</p>
               <div class="math-block">$$\dot{\sigma}_a = -\frac{\dot{Q}}{T_b} = \frac{12\text{ kW}}{332.2157\text{ K}} \approx 0.0361\text{ kW/K}.$$</div>
 
-              <h3>(b) 扩大系统的产熵率</h3>
-              <p>扩大系统边界置于温度恒为 $T_0 = 293\text{ K}$ 的远处环境，内部同样处于稳态且传出热量仍为 $\dot{Q} = -12\text{ kW}$。对扩大系统列稳态熵平衡 $0 = \dfrac{\dot{Q}}{T_0} + \dot{\sigma}_b$ 得总产熵率：</p>
+              <h3>(b) 扩大系统的熵产率</h3>
+              <p>扩大系统边界置于温度恒为 $T_0 = 293\text{ K}$ 的远处环境，内部同样处于稳态且传出热量仍为 $\dot{Q} = -12\text{ kW}$。对扩大系统列稳态熵平衡 $0 = \dfrac{\dot{Q}}{T_0} + \dot{\sigma}_b$ 得总熵产率：</p>
               <div class="math-block">$$\dot{\sigma}_b = -\frac{\dot{Q}}{T_0} = \frac{12\text{ kW}}{293\text{ K}} \approx 0.0410\text{ kW/K}.$$</div>
-              <p>扩大系统比齿轮箱本体多出的 $0.0410 - 0.0361 = 0.0049\text{ kW/K}$ 产熵率，来自 $12\text{ kW}$ 热量从 $332.22\text{ K}$ 外壁跨越有限温差传至 $293\text{ K}$ 环境空气过程中的外部传热不可逆性。</p>
+              <p>扩大系统比齿轮箱本体多出的 $0.0410 - 0.0361 = 0.0049\text{ kW/K}$ 熵产率，来自 $12\text{ kW}$ 热量从 $332.22\text{ K}$ 外壁跨越有限温差传至 $293\text{ K}$ 环境空气过程中的外部传热不可逆性。</p>
             </div>
           </details>
         </div>
@@ -162,14 +162,14 @@
               <li class="subpart-item">
                 <span class="subpart-label">(a)</span>
                 <div class="subpart-body">
-                  <p>证明在常比热假定下，理想气体的以下两个比熵变关系式完全等价：</p>
+                  <p>证明在比热容恒定的假定下，理想气体的以下两个比熵变关系式完全等价：</p>
                   <div class="math-block">$$s_2 - s_1 = C_v\ln\frac{T_2}{T_1} + R\ln\frac{v_2}{v_1}, \qquad s_2 - s_1 = C_p\ln\frac{T_2}{T_1} - R\ln\frac{P_2}{P_1}.$$</div>
                 </div>
               </li>
               <li class="subpart-item">
                 <span class="subpart-label">(b)</span>
                 <div class="subpart-body">
-                  <p>某实验人员声称根据实测数据，一台热机从 $500\text{ K}$ 高温热源吸收 $320\text{ kJ}$ 热量，其中 $180\text{ kJ}$ 转化为输出净功，其余作为废热排向 $300\text{ K}$ 低温热沉。该组测量结果是否合理？说明理由。</p>
+                  <p>某实验人员声称根据实测数据，一台热机从 $500\text{ K}$ 高温热源吸收 $320\text{ kJ}$ 热量，其中 $180\text{ kJ}$ 转化为输出净功，其余作为废热排向 $300\text{ K}$ 低温热源。该组测量结果是否合理？说明理由。</p>
                 </div>
               </li>
             </ol>
@@ -178,14 +178,14 @@
             <summary>解答</summary>
             <div class="solution-content">
               <h3>(a) 理想气体双熵变公式等价证明</h3>
-              <p>由热力学第一与第二定律导出的两条基本微分 $T\,ds$ 关系式分别为 $T\,ds = du + P\,dv$ 与 $T\,ds = dh - v\,dP$。对理想气体有 $Pv = RT$、$du = C_v\,dT$、$dh = C_p\,dT$ 及 $C_p - C_v = R$。由第一式两边同除以 $T$ 并代入 $P/T = R/v$，在常比热条件下从状态 $1$ 积分至状态 $2$ 得：</p>
+              <p>由热力学第一与第二定律导出的两条基本微分关系式分别为 $T\,ds = du + P\,dv$ 与 $T\,ds = dh - v\,dP$。对理想气体有 $Pv = RT$、$du = C_v\,dT$、$dh = C_p\,dT$ 及 $C_p - C_v = R$。由第一式两边同除以 $T$ 并代入 $P/T = R/v$，在比热容恒定条件下从状态 $1$ 积分至状态 $2$ 得：</p>
               <div class="math-block">$$ds = C_v\frac{dT}{T} + R\frac{dv}{v} \implies s_2 - s_1 = C_v\ln\frac{T_2}{T_1} + R\ln\frac{v_2}{v_1}.$$</div>
               <p>再利用初终两态的理想气体状态方程 $\dfrac{P_1 v_1}{T_1} = R = \dfrac{P_2 v_2}{T_2}$，整理得比体积比 $\dfrac{v_2}{v_1} = \dfrac{T_2}{T_1}\dfrac{P_1}{P_2}$，两边取自然对数 $\ln\dfrac{v_2}{v_1} = \ln\dfrac{T_2}{T_1} - \ln\dfrac{P_2}{P_1}$ 并代回上式，结合 $C_v + R = C_p$：</p>
               <div class="math-block">$$\begin{aligned}
 s_2 - s_1 &= C_v\ln\frac{T_2}{T_1} + R\left(\ln\frac{T_2}{T_1} - \ln\frac{P_2}{P_1}\right) \\[4pt]
 &= (C_v + R)\ln\frac{T_2}{T_1} - R\ln\frac{P_2}{P_1} = C_p\ln\frac{T_2}{T_1} - R\ln\frac{P_2}{P_1}.
 \end{aligned}$$</div>
-              <p>两式可由理想气体状态方程与迈耶关系 $C_p - C_v = R$ 双向恒等互化，因此完全等价。</p>
+              <p>两式可由理想气体状态方程与比热容关系 $C_p - C_v = R$ 双向恒等互化，因此完全等价。</p>
 
               <h3>(b) 热机实测数据合理性判别</h3>
               <p>计算该实验人员声称的实际热机效率 $\eta_{\text{claimed}}$，并与工作在 $T_H = 500\text{ K}$ 和 $T_L = 300\text{ K}$ 之间的可逆卡诺热机最高理论效率 $\eta_{\max}$ 对比：</p>
@@ -238,9 +238,9 @@ s_2 - s_1 &= C_v\ln\frac{T_2}{T_1} + R\left(\ln\frac{T_2}{T_1} - \ln\frac{P_2}{P
     </section>
 
     <nav class="bottom-pager" aria-label="专题翻页">
-      <div><a href="topic-02-open-system-control-volume.html">← 开口控制体稳态流动分析</a></div>
+      <div><a href="topic-02-open-system-control-volume.html">← 开放系统与控制体稳态流动</a></div>
       <div><a href="index.html">目录</a></div>
-      <div><a href="topic-04-ns-exact-laminar-flows.html">Navier–Stokes 方程不可压层流精确解 →</a></div>
+      <div><a href="topic-04-ns-exact-laminar-flows.html">Navier–Stokes 方程不可压缩层流精确解 →</a></div>
     </nav>
   </main>
 

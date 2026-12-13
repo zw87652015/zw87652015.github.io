@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>Navier–Stokes 方程不可压层流精确解 — crazy dog</title>
+  <title>Navier–Stokes 方程不可压缩层流精确解 — crazy dog</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -24,7 +24,7 @@
     </nav>
 
     <header class="type-header">
-      <h1>Navier–Stokes 方程不可压层流精确解</h1>
+      <h1>Navier–Stokes 方程不可压缩层流精确解</h1>
     </header>
 
     <details class="appendix-box study-guide" id="t4-guide" open>
@@ -33,9 +33,9 @@
         <h3>1. 四刀砍项流水线：看着吓人的偏微分方程其实全是纸老虎</h3>
         <p>全套展开的连续性方程与 Navier–Stokes 动量方程一般都会附在参考公式里，根本不需要死记硬背那三大行偏导数！真正要练熟的是把参考公式拿过来逐项划零的四刀流水线：</p>
         <ul class="calc-list">
-          <li>第一刀先砍连续性方程：把所有等于零的速度分量直接划掉，比如平行流动中垂直壁面的速度为零，二维或轴对称无旋流动中展向或周向速度也为零。剩下的连续性方程必定只剩顺流向导数一项，比如 $\partial w / \partial z = 0$ 或 $\partial u_x / \partial x = 0$！它的物理含义极其关键——顺流向速度根本不随流动下游位置变化，只取决于横截面坐标，即 $w = w(x)$ 或 $u_x = u_x(r)$，所有偏导数当场退化成一元常导数！</li>
-          <li>第二刀砍横向动量方程定压强：去看垂直于流动方向的那一行 N–S 方程，左边速度全为零，右边黏性项也全为零，若该方向没有重力分量，直接只剩 $\partial P / \partial x = 0$ 或 $\partial P / \partial r = 0$，说明同一横截面上压强处处相等！更爽的是竖直壁面自由下落液膜：液膜外表面 $x = h$ 直接暴露在空气中，压强恒为大气压 $P_{\text{atm}}$，既然横截面压强不随 $x$ 变、外表面又不随高度 $z$ 变，那整层液膜内部处处都是 $P_{\text{atm}}$，连顺流向压差 $\partial P / \partial z = 0$ 也直接砍光！</li>
-          <li>第三刀砍顺流向动量方程解二阶常微分方程：因为稳态 $\partial / \partial t = 0$、横向速度为零、顺流向速度导数刚在第一刀被砍成零，顺流向 N–S 方程左边括号里那串非线性对流加速项全军覆没，整块左边直接等于 $0$！右边黏性项也只剩横截面方向的一个二阶导数，连续积分两次就能写出带 $C_1$、$C_2$ 的速度通解。</li>
+          <li>第一刀先砍连续性方程：把所有等于零的速度分量直接划掉，比如平行流动中垂直壁面的速度为零，二维或轴对称无旋流动中展向或周向速度也为零。剩下的连续性方程必定只剩沿流动方向的导数一项，比如 $\partial w / \partial z = 0$ 或 $\partial u_x / \partial x = 0$！它的物理含义极其关键——主流速度根本不随下游位置变化，只取决于横截面坐标，即 $w = w(x)$ 或 $u_x = u_x(r)$，所有偏导数当场退化成一元常导数！</li>
+          <li>第二刀砍横向动量方程定压强：去看垂直于流动方向的那一行 N–S 方程，左边速度全为零，右边黏性项也全为零，若该方向没有重力分量，直接只剩 $\partial P / \partial x = 0$ 或 $\partial P / \partial r = 0$，说明同一横截面上压强处处相等！更爽的是竖直壁面自由下落液膜：液膜外表面 $x = h$ 直接暴露在空气中，压强恒为大气压 $P_{\text{atm}}$，既然横截面压强不随 $x$ 变、外表面又不随高度 $z$ 变，那整层液膜内部处处都是 $P_{\text{atm}}$，连沿流动方向的压强梯度 $\partial P / \partial z = 0$ 也直接砍光！</li>
+          <li>第三刀砍流向动量方程解二阶常微分方程：因为稳态 $\partial / \partial t = 0$、横向速度为零、流向速度导数刚在第一刀被砍成零，流向 N–S 方程左边括号里那串非线性对流加速项全军覆没，整块左边直接等于 $0$！右边黏性项也只剩横截面方向的一个二阶导数，连续积分两次就能写出带 $C_1$、$C_2$ 的速度通解。</li>
           <li>第四刀代两个边界条件锁死 $C_1$ 和 $C_2$：一个二阶微分方程配两个边界条件，往通解和一阶导数里一代，两行就能解完收工！</li>
         </ul>
 
@@ -53,7 +53,7 @@
     </details>
 
     <details class="appendix-box" id="ns-ref">
-      <summary>通用控制方程参考：直角坐标与柱坐标不可压连续性及 Navier–Stokes 方程</summary>
+      <summary>通用控制方程参考：直角坐标与柱坐标不可压缩连续性及 Navier–Stokes 方程</summary>
       <div class="appendix-content">
         <h3>1. 直角坐标系 $(x, y, z)$，速度分量 $(u, v, w)$，适用于题 1、题 3、题 4</h3>
         <div class="math-block">$$\begin{aligned}
@@ -79,19 +79,19 @@
         </div>
         <div class="question-block">
           <div class="q-prose">
-            <p>如图所示，黏性油液在重力作用下沿位于 $yz$ 平面内的无限大竖直平板向下作稳态定常平行层流，形成厚度恒为 $h$ 的均匀薄液膜。取垂直于竖直壁面向外为 $x$ 轴，壁面位于 $x = 0$，油膜与空气接触的自由液面位于 $x = h$；竖直向上为 $z$ 轴，重力加速度分量为 $g_x = g_y = 0$、$g_z = -g$。油液视为常密度 $\rho$、常动力黏度 $\mu$ 的不可压缩牛顿流体，周围空气压强恒为大气压 $P_{\text{atm}}$，忽略空气对液面的剪切阻力及空气自身的静水压强随高度变化。</p>
+            <p>如图所示，黏性油液在重力作用下沿位于 $yz$ 平面内的无限大竖直平板向下作稳态平行层流，形成厚度恒为 $h$ 的均匀薄液膜。取垂直于竖直壁面向外为 $x$ 轴，壁面位于 $x = 0$，油膜与空气接触的自由液面位于 $x = h$；竖直向上为 $z$ 轴，重力加速度分量为 $g_x = g_y = 0$、$g_z = -g$。油液视为密度 $\rho$ 与动力黏度 $\mu$ 恒定的不可压缩牛顿流体，周围空气压强恒为大气压 $P_{\text{atm}}$，忽略空气对液面的剪切阻力及空气压强随高度的变化。</p>
             <figure class="doc-fig">
               <div class="fig-frame">
                 <button type="button" class="fig-trigger" data-title="竖直平板重力下落油膜层流示意" aria-label="放大查看 竖直平板重力下落油膜层流示意">
                   <img src="assets/figures/t4_ex/t4_ex.svg" width="323" height="256" alt="x=0 处为竖直静止固壁，x=h 处为暴露于大气压 Patm 的自由液面，重力沿 -z 向下驱动半抛物线速度剖面 w(x)。">
                 </button>
               </div>
-              <figcaption>沿竖直平板在重力作用下定常下落的黏性液膜</figcaption>
+              <figcaption>沿竖直平板在重力作用下稳态下落的黏性液膜</figcaption>
             </figure>
             <ol class="subparts subparts-alpha">
               <li class="subpart-item">
                 <span class="subpart-label">(a)</span>
-                <div class="subpart-body"><p>归纳简化直角坐标控制方程的物理假设，化简控制方程并写出定解边界条件；</p></div>
+                <div class="subpart-body"><p>归纳简化直角坐标控制方程的物理假设，化简控制方程并写出边界条件；</p></div>
               </li>
               <li class="subpart-item">
                 <span class="subpart-label">(b)</span>
@@ -103,13 +103,13 @@
             <summary>解答</summary>
             <div class="solution-content">
               <h3>(a) 简化假设、控制方程逐项化简与边界条件</h3>
-              <p>汇总流动简化条件如下：竖直平板在 $yz$ 平面内无限延伸，消去边界端部效应；流动定常 $\partial / \partial t = 0$；平行流动，无垂直壁面速度分量 $u = 0$；流体不可压缩、牛顿层流且 $\rho$、$\mu$ 为常数；二维流动，展向无运动 $v = 0$ 且所有物理量对 $y$ 的偏导数 $\partial / \partial y = 0$；无外加机械压差，自由液面 $x = h$ 处恒受大气压 $P_{\text{atm}}$；重力分量为 $g_x = g_y = 0$、$g_z = -g$。</p>
+              <p>汇总流动简化条件如下：竖直平板在 $yz$ 平面内无限延伸，消去边界端部效应；流动处于稳态 $\partial / \partial t = 0$；平行流动，无垂直壁面速度分量 $u = 0$；流体不可压缩、牛顿层流且 $\rho$、$\mu$ 为常数；二维流动，展向无运动 $v = 0$ 且所有物理量对 $y$ 的偏导数 $\partial / \partial y = 0$；无外加机械压差，自由液面 $x = h$ 处恒受大气压 $P_{\text{atm}}$；重力分量为 $g_x = g_y = 0$、$g_z = -g$。</p>
               <p>将 $u = 0$、$v = 0$ 代入直角坐标连续性方程得：</p>
               <div class="math-block">$$0 + 0 + \frac{\partial w}{\partial z} = 0 \implies \frac{\partial w}{\partial z} = 0.$$</div>
-              <p>结合定常与二维条件 $\partial w / \partial t = \partial w / \partial y = 0$，可知竖直速度仅是壁面法向坐标 $x$ 的一元函数，即 $w = w(x)$，充分发展段速度剖面沿 $z$ 保持不变。</p>
+              <p>结合稳态与二维条件 $\partial w / \partial t = \partial w / \partial y = 0$，可知竖直速度仅是壁面法向坐标 $x$ 的一元函数，即 $w = w(x)$，充分发展段速度剖面沿 $z$ 保持不变。</p>
               <p>代入 $x$ 方向与 $y$ 方向动量方程，左端与右端重力项、黏性项全部消去，仅余：</p>
               <div class="math-block">$$0 = -\frac{\partial P}{\partial x}, \qquad 0 = -\frac{\partial P}{\partial y} \implies P = P(z).$$</div>
-              <p>由于在自由表面 $x = h$ 处对任意高度 $z$ 均有 $P(h, z) = P_{\text{atm}} = \text{const}$，而同一高度 $z$ 上压强又不随 $x$ 变化，故油膜内各处压强恒为 $P(x, z) = P_{\text{atm}}$，从而顺流向压强梯度亦为零：</p>
+              <p>由于在自由表面 $x = h$ 处对任意高度 $z$ 均有 $P(h, z) = P_{\text{atm}} = \text{const}$，而同一高度 $z$ 上压强又不随 $x$ 变化，故油膜内各处压强恒为 $P(x, z) = P_{\text{atm}}$，从而沿流动方向的压强梯度亦为零：</p>
               <div class="math-block">$$\frac{\partial P}{\partial z} = \frac{dP}{dz} = 0.$$</div>
               <p>再看 $z$ 方向动量方程：左端 $\partial w / \partial t = 0$、$u = v = 0$、$w(\partial w / \partial z) = 0$；右端 $-\partial P / \partial z = 0$、$\rho g_z = -\rho g$、$\partial^2 w / \partial y^2 = \partial^2 w / \partial z^2 = 0$，方程化简为常微分方程：</p>
               <div class="math-block">$$0 = -\rho g + \mu\frac{d^2 w}{dx^2} \implies \frac{d^2 w}{dx^2} = \frac{\rho g}{\mu}.$$</div>
@@ -140,7 +140,7 @@
         </div>
         <div class="question-block">
           <div class="q-prose">
-            <p>如图所示，常密度 $\rho$、常动力黏度 $\mu$ 的不可压缩牛顿流体在直径 $D = 2R$ 的水平刚性直圆管内作稳态充分发展层流。采用沿管轴线为 $x$、径向为 $r$、周向为 $\theta$ 的柱坐标系 $(r, \theta, x)$，对应速度分量记为 $(u_r, u_\theta, u_x)$。流动轴对称且无周向旋流，忽略重力影响，流体在恒定轴向压强梯度 $\dfrac{\partial P}{\partial x} = \dfrac{P_2 - P_1}{x_2 - x_1} \lt 0$ 驱动下沿 $+x$ 方向流动。</p>
+            <p>如图所示，密度 $\rho$ 与动力黏度 $\mu$ 恒定的不可压缩牛顿流体在直径 $D = 2R$ 的水平刚性直圆管内作稳态充分发展层流。采用沿管轴线为 $x$、径向为 $r$、周向为 $\theta$ 的柱坐标系 $(r, \theta, x)$，对应速度分量记为 $(u_r, u_\theta, u_x)$。流动轴对称且无周向旋流，忽略重力影响，流体在恒定轴向压强梯度 $\dfrac{\partial P}{\partial x} = \dfrac{P_2 - P_1}{x_2 - x_1} \lt 0$ 驱动下沿 $+x$ 方向流动。</p>
             <figure class="doc-fig">
               <div class="fig-frame">
                 <button type="button" class="fig-trigger" data-title="水平圆管充分发展层流 Poiseuille 流示意" aria-label="放大查看 水平圆管充分发展层流 Poiseuille 流示意">
@@ -152,7 +152,7 @@
             <ol class="subparts subparts-alpha">
               <li class="subpart-item">
                 <span class="subpart-label">(a)</span>
-                <div class="subpart-body"><p>依据流动条件逐项化简柱坐标连续性方程与径向、轴向动量方程，并写出定解边界条件；</p></div>
+                <div class="subpart-body"><p>依据流动条件逐项化简柱坐标连续性方程与径向、轴向动量方程，并写出边界条件；</p></div>
               </li>
               <li class="subpart-item">
                 <span class="subpart-label">(b)</span>
@@ -164,12 +164,12 @@
             <summary>解答</summary>
             <div class="solution-content">
               <h3>(a) 控制方程化简与边界条件</h3>
-              <p>由定常条件有 $\partial / \partial t = 0$；平行轴向流动无径向速度 $u_r = 0$；无旋轴对称流动有 $u_\theta = 0$ 且所有变量对周向角 $\theta$ 的偏导数 $\partial / \partial\theta = 0$；忽略重力有 $g_r = g_x = 0$。代入柱坐标连续性方程得：</p>
+              <p>由稳态条件有 $\partial / \partial t = 0$；平行轴向流动无径向速度 $u_r = 0$；无旋轴对称流动有 $u_\theta = 0$ 且所有变量对周向角 $\theta$ 的偏导数 $\partial / \partial\theta = 0$；忽略重力有 $g_r = g_x = 0$。代入柱坐标连续性方程得：</p>
               <div class="math-block">$$0 + 0 + \frac{\partial u_x}{\partial x} = 0 \implies \frac{\partial u_x}{\partial x} = 0 \implies u_x = u_x(r).$$</div>
               <p>代入径向 $r$ 动量方程，左端与右端黏性项全部为零，故 $\dfrac{\partial P}{\partial r} = 0$；又因轴对称 $\dfrac{\partial P}{\partial\theta} = 0$，故压强仅随轴向坐标变化 $P = P(x)$，轴向压强梯度为常导数 $\dfrac{\partial P}{\partial x} = \dfrac{dP}{dx} = \text{const}$。</p>
               <p>代入轴向 $x$ 动量方程，左端惯性项因 $\partial u_x / \partial t = 0$、$u_r = u_\theta = 0$ 及 $\partial u_x / \partial x = 0$ 全部消去，右端周向与轴向二阶黏性项亦为零，简化为一元二阶常微分方程：</p>
               <div class="math-block">$$0 = -\frac{dP}{dx} + \mu\frac{1}{r}\frac{d}{dr}\!\left(r\frac{du_x}{dr}\right) \implies \frac{d}{dr}\!\left(r\frac{du_x}{dr}\right) = \frac{r}{\mu}\frac{dP}{dx}.$$</div>
-              <p>两条定解边界条件为：</p>
+              <p>两条边界条件为：</p>
               <ul class="calc-list">
                 <li>管轴线 $r = 0$ 处流速有限且满足轴对称条件：$\dfrac{du_x}{dr}\Big|_{r=0} = 0$；</li>
                 <li>圆管内壁 $r = R$ 处满足无滑移条件：$u_x(R) = 0$。</li>
@@ -198,7 +198,7 @@
         </div>
         <div class="question-block">
           <div class="q-prose">
-            <p>如图所示，两块水平放置的无限大平行平板间距为 $h$，下板位于 $y = 0$ 保持静止，上板位于 $y = h$ 以恒定速率 $V$ 沿 $+x$ 方向平移。板间充满密度为 $\rho$、动力黏度为 $\mu$ 的不可压缩牛顿流体，流动处于稳态层流，顺流向无外加压强梯度 $\dfrac{\partial P}{\partial x} = 0$，重力沿垂直纸面的 $-z$ 方向，即 $g_x = g_y = 0$、$g_z = -g$。</p>
+            <p>如图所示，两块水平放置的无限大平行平板间距为 $h$，下板位于 $y = 0$ 保持静止，上板位于 $y = h$ 以恒定速率 $V$ 沿 $+x$ 方向平移。板间充满密度 $\rho$ 与动力黏度 $\mu$ 恒定的不可压缩牛顿流体，流动处于稳态层流，沿流动方向无外加压强梯度 $\dfrac{\partial P}{\partial x} = 0$，重力沿垂直纸面的 $-z$ 方向，即 $g_x = g_y = 0$、$g_z = -g$。</p>
             <figure class="doc-fig">
               <div class="fig-frame">
                 <button type="button" class="fig-trigger" data-title="平行平板纯剪切 Couette 层流示意" aria-label="放大查看 平行平板纯剪切 Couette 层流示意">
@@ -222,14 +222,14 @@
             <summary>解答</summary>
             <div class="solution-content">
               <h3>(a) 平行平板 Couette 流动推导</h3>
-              <p>流动定常 $\partial / \partial t = 0$，平行流动且展向无运动 $v = 0$、$w = 0$，速度场沿展向均匀 $\partial u / \partial z = 0$。代入连续性方程 $\dfrac{\partial u}{\partial x} + 0 + 0 = 0$，即得顺流向速度仅随壁面法向坐标变化 $u = u(y)$。</p>
+              <p>流动处于稳态 $\partial / \partial t = 0$，平行流动且展向无运动 $v = 0$、$w = 0$，速度场沿展向均匀 $\partial u / \partial z = 0$。代入连续性方程 $\dfrac{\partial u}{\partial x} + 0 + 0 = 0$，即得主流速度仅随壁面法向坐标变化 $u = u(y)$。</p>
               <p>代入三个方向的动量方程：</p>
               <div class="math-block">$$\begin{aligned}
 x\text{ 方向：}\quad 0 &= -\frac{\partial P}{\partial x} + 0 + \mu\frac{d^2 u}{dy^2} = \mu\frac{d^2 u}{dy^2} \implies \frac{d^2 u}{dy^2} = 0, \\[4pt]
 y\text{ 方向：}\quad 0 &= -\frac{\partial P}{\partial y}, \\[4pt]
 z\text{ 方向：}\quad 0 &= -\frac{\partial P}{\partial z} - \rho g \implies \frac{dP}{dz} = -\rho g.
 \end{aligned}$$</div>
-              <p>对压强方程积分得静水压强分布 $P(z) = P_0 - \rho g z$，其中 $P_0$ 为 $z = 0$ 参考面压强。对速度方程 $\dfrac{d^2 u}{dy^2} = 0$ 连续积分两次得线性通解 $u(y) = C_1 y + C_2$。代入下板无滑移条件 $u(0) = 0$ 得 $C_2 = 0$；代入上板无滑移条件 $u(h) = V$ 得 $C_1 = V / h$，故速度剖面与流层切应力为：</p>
+              <p>对压强方程积分得流体静压强分布 $P(z) = P_0 - \rho g z$，其中 $P_0$ 为 $z = 0$ 参考面压强。对速度方程 $\dfrac{d^2 u}{dy^2} = 0$ 连续积分两次得线性通解 $u(y) = C_1 y + C_2$。代入下板无滑移条件 $u(0) = 0$ 得 $C_2 = 0$；代入上板无滑移条件 $u(h) = V$ 得 $C_1 = V / h$，故速度剖面与流层切应力为：</p>
               <div class="math-block">$$u(y) = V\frac{y}{h}, \qquad \tau_{yx} = \mu\frac{du}{dy} = \mu\frac{V}{h}.$$</div>
 
               <h3>(b) 薄环隙同心圆筒旋转黏度计公式</h3>
@@ -248,14 +248,14 @@ z\text{ 方向：}\quad 0 &= -\frac{\partial P}{\partial z} - \rho g \implies \f
         </div>
         <div class="question-block">
           <div class="q-prose">
-            <p>如图所示，两块无限大水平平行平板间距为 $h$，下板 $y = 0$ 静止，上板 $y = h$ 以恒定速率 $V$ 沿 $+x$ 方向平移，同时沿 $+x$ 方向存在恒定外加压强梯度 $\dfrac{\partial P}{\partial x} = \dfrac{P_2 - P_1}{x_2 - x_1} = \text{const} \neq 0$。板间常密度 $\rho$、常黏度 $\mu$ 的不可压缩牛顿流体作二维稳态平行层流，重力分量为 $g_x = g_y = 0$、$g_z = -g$。</p>
+            <p>如图所示，两块无限大水平平行平板间距为 $h$，下板 $y = 0$ 静止，上板 $y = h$ 以恒定速率 $V$ 沿 $+x$ 方向平移，同时沿 $+x$ 方向存在恒定外加压强梯度 $\dfrac{\partial P}{\partial x} = \dfrac{P_2 - P_1}{x_2 - x_1} = \text{const} \neq 0$。板间密度 $\rho$ 与动力黏度 $\mu$ 恒定的不可压缩牛顿流体作二维稳态平行层流，重力分量为 $g_x = g_y = 0$、$g_z = -g$。</p>
             <figure class="doc-fig">
               <div class="fig-frame">
                 <button type="button" class="fig-trigger" data-title="带压差平行平板 Couette–Poiseuille 复合层流示意" aria-label="放大查看 带压差平行平板 Couette–Poiseuille 复合层流示意">
                   <img src="assets/figures/t4_v3/t4_v3.svg" width="411" height="211" alt="平行平板上板以速度 V 平移且同时存在轴向压差 dP/dx，线性剪切剖面与抛物线压差剖面叠加成复合速度分布 u(y)。">
                 </button>
               </div>
-              <figcaption>上板剪切与顺流压差共同驱动的 Couette–Poiseuille 复合层流</figcaption>
+              <figcaption>上板剪切与压差共同驱动的 Couette–Poiseuille 复合层流</figcaption>
             </figure>
             <ol class="subparts subparts-alpha">
               <li class="subpart-item">
@@ -272,9 +272,9 @@ z\text{ 方向：}\quad 0 &= -\frac{\partial P}{\partial z} - \rho g \implies \f
             <summary>解答</summary>
             <div class="solution-content">
               <h3>(a) 复合流动的速度场、压强场与流量</h3>
-              <p>与纯剪切 Couette 流相同，定常二维平行流动满足 $v = w = 0$，由连续性方程 $\partial u / \partial x = 0$ 得 $u = u(y)$。由 $y$、$z$ 方向动量方程得 $\partial P / \partial y = 0$、$\partial P / \partial z = -\rho g$，结合恒定顺流向压强梯度 $\partial P / \partial x = \text{const}$，积分得压强场：</p>
+              <p>与纯剪切 Couette 流相同，稳态二维平行流动满足 $v = w = 0$，由连续性方程 $\partial u / \partial x = 0$ 得 $u = u(y)$。由 $y$、$z$ 方向动量方程得 $\partial P / \partial y = 0$、$\partial P / \partial z = -\rho g$，结合沿 $x$ 方向的恒定压强梯度 $\partial P / \partial x = \text{const}$，积分得压强场：</p>
               <div class="math-block">$$P(x, z) = P_0 + \frac{\partial P}{\partial x}x - \rho g z.$$</div>
-              <p>$x$ 方向动量方程左端全部为零，右端保留顺流向压强梯度与黏性二阶导数：</p>
+              <p>$x$ 方向动量方程左端全部为零，右端保留压强梯度与黏性二阶导数：</p>
               <div class="math-block">$$0 = -\frac{\partial P}{\partial x} + \mu\frac{d^2 u}{dy^2} \implies \frac{d^2 u}{dy^2} = \frac{1}{\mu}\frac{\partial P}{\partial x}.$$</div>
               <p>关于 $y$ 连续积分两次：</p>
               <div class="math-block">$$u(y) = \frac{1}{2\mu}\frac{\partial P}{\partial x}y^2 + C_1 y + C_2.$$</div>
@@ -299,9 +299,9 @@ z\text{ 方向：}\quad 0 &= -\frac{\partial P}{\partial z} - \rho g \implies \f
     </section>
 
     <nav class="bottom-pager" aria-label="专题翻页">
-      <div><a href="topic-03-second-law-entropy.html">← 热力学第二定律、热机极值与产熵率</a></div>
+      <div><a href="topic-03-second-law-entropy.html">← 热力学第二定律、卡诺极限与熵产率</a></div>
       <div><a href="index.html">目录</a></div>
-      <div><a href="topic-05-heat-exchangers-lmtd-ntu.html">双管换热器 LMTD 与效能单元数法 →</a></div>
+      <div><a href="topic-05-heat-exchangers-lmtd-ntu.html">套管式换热器：LMTD 法与 ε-NTU 法 →</a></div>
     </nav>
   </main>
 
