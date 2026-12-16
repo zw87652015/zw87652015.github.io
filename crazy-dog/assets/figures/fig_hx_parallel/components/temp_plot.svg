@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156pt" height="96pt" viewBox="0 0 156 96"><style>text { font-family: Arial, "Microsoft YaHei", sans-serif; }</style><line x1="0" y1="92" x2="152" y2="92" stroke="#111827" stroke-width="1.2"/>
+  <polygon points="150,89.8 156,92 150,94.2" fill="#111827"/>
+  <line x1="0" y1="92" x2="0" y2="4" stroke="#111827" stroke-width="1.2"/>
+  <polygon points="-2.2,6 0,0 2.2,6" fill="#111827"/>
+  <path d="M 0 14 Q 64 38 144 46" fill="none" stroke="#b91c1c" stroke-width="1.7"/>
+  <path d="M 0 80 Q 64 62 144 55" fill="none" stroke="#2f528f" stroke-width="1.7"/>
+  <circle cx="0" cy="14" r="2.2" fill="#b91c1c"/>
+  <circle cx="144" cy="46" r="2.2" fill="#b91c1c"/>
+  <circle cx="0" cy="80" r="2.2" fill="#2f528f"/>
+  <circle cx="144" cy="55" r="2.2" fill="#2f528f"/></svg>

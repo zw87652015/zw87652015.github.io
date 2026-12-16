@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256pt" height="190pt" viewBox="0 0 256 190">
+  <style>text { font-family: Arial, "Microsoft YaHei", sans-serif; }</style>
+  <g id="u-b1" transform="translate(96, 10)">
+    <rect x="0" y="0" width="96" height="24" fill="#ffffff" stroke="#b91c1c" stroke-width="1.3"/>
+  <text x="16" y="15.5" font-size="9" fill="#111827">边界 k=1 (<tspan font-style="italic">T</tspan><tspan font-size="6.8" dy="2.3">1</tspan><tspan dy="-2.3">)</tspan></text>
+  </g>
+  <line x1="144.0" y1="38.0" x2="144.0" y2="55.0" stroke="#b91c1c" stroke-width="1.4"/>
+  <polygon points="141.6,53.5 144.0,60.0 146.4,53.5" fill="#b91c1c"/>
+  <text x="154" y="52" font-size="8.5" fill="#b91c1c"><tspan font-style="italic">Q</tspan><tspan font-size="6.5" dy="2.2">1</tspan><tspan dy="-2.2"> 带入熵 </tspan><tspan font-style="italic">Q</tspan><tspan font-size="6.5" dy="2.2">1</tspan><tspan dy="-2.2">/</tspan><tspan font-style="italic">T</tspan><tspan font-size="6.5" dy="2.2">1</tspan></text>
+
+  <line x1="32.0" y1="96.0" x2="77.0" y2="96.0" stroke="#111827" stroke-width="1.4"/>
+  <polygon points="75.5,93.6 82.0,96.0 75.5,98.4" fill="#111827"/>
+  <text x="41" y="88" font-size="8.5" fill="#111827">轴功 <tspan font-style="italic">W</tspan></text>
+  <text x="56" y="110" font-size="8" text-anchor="middle" fill="#475569">熵流 = 0</text>
+
+  <g id="u-sys" transform="translate(86, 64)">
+    <rect x="0" y="0" width="116" height="64" fill="#dae3f3" stroke="#2f528f" stroke-width="1.4"/>
+  <text x="58" y="27" font-size="9.5" text-anchor="middle" fill="#111827">稳态系统 (dS/dt = 0)</text>
+  <text x="58" y="46" font-size="9" text-anchor="middle" fill="#2f528f">内部新生成熵 σ</text>
+  </g>
+
+  <line x1="144.0" y1="132.0" x2="144.0" y2="149.0" stroke="#b91c1c" stroke-width="1.4"/>
+  <polygon points="141.6,147.5 144.0,154.0 146.4,147.5" fill="#b91c1c"/>
+  <text x="154" y="146" font-size="8.5" fill="#b91c1c"><tspan font-style="italic">Q</tspan><tspan font-size="6.5" dy="2.2">2</tspan><tspan dy="-2.2"> 排走熵 </tspan><tspan font-style="italic">Q</tspan><tspan font-size="6.5" dy="2.2">2</tspan><tspan dy="-2.2">/</tspan><tspan font-style="italic">T</tspan><tspan font-size="6.5" dy="2.2">2</tspan></text>
+
+  <g id="u-b2" transform="translate(96, 158)">
+    <rect x="0" y="0" width="96" height="24" fill="#ffffff" stroke="#2f528f" stroke-width="1.3"/>
+  <text x="16" y="15.5" font-size="9" fill="#111827">边界 k=2 (<tspan font-style="italic">T</tspan><tspan font-size="6.8" dy="2.3">2</tspan><tspan dy="-2.3">)</tspan></text>
+  </g>
+</svg>

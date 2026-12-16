@@ -745,8 +745,22 @@ figure.sol-fig {
   margin: 0.9em 0 1em;
 }
 
-.sol-fig-pair > figure.sol-fig {
+.fig-pair-eq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+  margin: 0.9em 0 1em;
+}
+
+.sol-fig-pair > figure.sol-fig,
+.fig-pair-eq > figure.sol-fig {
   margin: 0;
+}
+
+.family-jump {
+  font-size: 0.88em;
+  white-space: nowrap;
 }
 
 details.calc-steps {
@@ -915,7 +929,8 @@ dialog#img-lightbox::backdrop {
   .family-card { padding: 14px 14px; }
   .subpart-item { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .subpart-label { padding-top: 0; }
-  .sol-fig-pair { grid-template-columns: minmax(0, 1fr); }
+  .sol-fig-pair,
+  .fig-pair-eq { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (forced-colors: active) {

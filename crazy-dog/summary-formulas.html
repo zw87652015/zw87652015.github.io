@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>公式与要点速查 — crazy dog</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, { delimiters: [ { left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false } ], throwOnError: false })"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="top-nav" aria-label="页面导航">
+      <div class="nav-crumbs">
+        <a href="index.html">← crazy dog</a>
+      </div>
+    </nav>
+
+    <header class="type-header">
+      <h1>公式与要点速查</h1>
+    </header>
+
+    <section aria-label="五大专题公式与要点汇总">
+      <article class="family-card" id="sum-1">
+        <div class="family-head">
+          <h2 class="family-title">1. 封闭系统能量守恒与边界功</h2>
+          <a class="family-jump" href="topic-01-closed-system-energy.html">前往题目 →</a>
+        </div>
+        <div class="question-block">
+          <h3>必记公式</h3>
+          <div class="math-block">$$Q - W = \Delta U + \Delta KE + \Delta PE, \qquad E_{\text{in}} - E_{\text{out}} = \Delta E_{\text{system}}$$</div>
+          <div class="math-block">$$PV = mRT, \qquad \Delta U = m C_v \Delta T, \qquad \Delta H = m C_p \Delta T, \qquad C_p - C_v = R$$</div>
+          <ul class="calc-list">
+            <li>定容过程：$W_b = 0 \implies Q = \Delta U = m C_v \Delta T$，且理想气体定容压强比满足 $\dfrac{P_2}{P_1} = \dfrac{T_2}{T_1}$。</li>
+            <li>定压过程：$W_b = P(V_2 - V_1) = mR\Delta T \implies Q = \Delta U + W_b = \Delta H = m C_p \Delta T$。</li>
+            <li>理想气体等温过程：温度不变故 $\Delta U = 0$，$Q = W_b = mRT\ln\dfrac{V_2}{V_1} = mRT\ln\dfrac{P_1}{P_2}$。</li>
+            <li>多方过程 $PV^n = \text{const}$ 且 $n \neq 1$：$W_b = \dfrac{P_2 V_2 - P_1 V_1}{1 - n} = \dfrac{mR(T_2 - T_1)}{1 - n}$，再由 $Q = \Delta U + W_b$ 求传热量。</li>
+          </ul>
+          <h3>条件与单位要点</h3>
+          <ul class="calc-list">
+            <li>符号规矩：系统吸热 $Q \gt 0$、放热 $Q \lt 0$；系统对外做功 $W \gt 0$、外界对系统输入功 $W \lt 0$。怕搞混时直接列进出账 $E_{\text{in}} - E_{\text{out}} = \Delta E$。</li>
+            <li>单位千倍坑：动能 $\frac{1}{2}m\mathcal{V}^2$ 算出来是 $\text{J}$，比热容给的是 $\text{kJ/(kg K)}$，写进同一个等号前必须统一成 $\text{J}$ 或 $\text{kJ}$。</li>
+            <li>绝对温度：算温差 $\Delta T$ 时摄氏度与开尔文等价；只要公式里单独出现 $T$，如 $PV = mRT$、等温功、定容压强比，必须加 $273.15$ 换算为 $\text{K}$。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="family-card" id="sum-2">
+        <div class="family-head">
+          <h2 class="family-title">2. 开放系统与控制体稳态流动</h2>
+          <a class="family-jump" href="topic-02-open-system-control-volume.html">前往题目 →</a>
+        </div>
+        <div class="question-block">
+          <h3>必记公式</h3>
+          <div class="math-block">$$\dot{m} = \rho \dot{\mathcal{V}} = \rho A \mathcal{V}, \qquad A = \frac{\pi D^2}{4}$$</div>
+          <div class="math-block">$$\dot{Q} - \dot{W} = \dot{m}\left[C_p(T_2 - T_1) + \frac{\mathcal{V}_2^2 - \mathcal{V}_1^2}{2} + g(z_2 - z_1)\right]$$</div>
+          <div class="math-block">$$\text{绝热间壁式换热器：}\quad \dot{m}_h C_{p,h}(T_{h1} - T_{h2}) = \dot{m}_c C_{p,c}(T_{c2} - T_{c1})$$</div>
+          <h3>条件与单位要点</h3>
+          <ul class="calc-list">
+            <li>稳态流动自带流动功 $Pv$ 与内能 $u$ 合并为比焓 $h = u + Pv$，理想气体算焓变永远配定压比热容 $C_p$。</li>
+            <li>风冷机箱求风扇出口体积流量 $\dot{\mathcal{V}}_2 = \dot{m} / \rho_2$ 时，出口密度 $\rho_2 = \dfrac{P_2}{R T_2}$ 必须代出口绝对温度 $T_2$；进出口均直通大气，压强均取环境大气压。</li>
+            <li>高速喷管比动能项 $\dfrac{\mathcal{V}_2^2 - \mathcal{V}_1^2}{2}$ 单位是 $\text{J/kg}$，与 $\text{kJ/kg}$ 的比焓合并前必须除以 $1000$，即写成 $\dfrac{\mathcal{V}_2^2 - \mathcal{V}_1^2}{2000}$。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="family-card" id="sum-3">
+        <div class="family-head">
+          <h2 class="family-title">3. 热力学第二定律、卡诺极限与熵产率</h2>
+          <a class="family-jump" href="topic-03-second-law-entropy.html">前往题目 →</a>
+        </div>
+        <div class="question-block">
+          <h3>必记公式</h3>
+          <p>热机效率、制冷系数、热泵供热系数的记忆逻辑永远是收益除以代价：先把功 $W$ 写成热量差 $Q_H - Q_L$，到了可逆卡诺极限时直接把每个 $Q$ 原地换成对应绝对温度 $T$：</p>
+          <div class="math-block">$$\eta = \frac{W}{Q_H} \le 1 - \frac{T_L}{T_H}, \qquad \mathrm{COP}_R = \frac{Q_L}{W_{\text{in}}} \le \frac{T_L}{T_H - T_L}, \qquad \mathrm{COP}_{HP} = \frac{Q_H}{W_{\text{in}}} \le \frac{T_H}{T_H - T_L}$$</div>
+          <div class="math-block">$$\text{内部可逆卡诺循环：}\quad \frac{\dot{Q}_L}{\dot{Q}_H} = \frac{T_L^*}{T_H^*}, \qquad \text{稳态封闭系统熵平衡：}\quad 0 = \sum_k \frac{\dot{Q}_k}{T_k} + \dot{\sigma}$$</div>
+          <div class="math-block">$$\text{理想气体微分熵变：}\quad T\,ds = du + P\,dv, \qquad T\,ds = dh - v\,dP$$</div>
+          <h3>条件与解题抓手</h3>
+          <ul class="calc-list">
+            <li>有限温差卡诺热机最大功率证明：设 $x = T_L^* / T_H^*$，用内部可逆比例 $\dot{Q}_L / \dot{Q}_H = x$ 解出 $T_H^*(x)$，塞入目标功率 $\dot{W} = (1 - x)\dot{Q}_H$ 消去多余未知数 $T_H^*$，再对唯一变量 $x$ 求导令其为零。</li>
+            <li>熵平衡符号与记号：做功不携带熵，仅传热面 $k$ 按 $\dot{Q}_k / T_k$ 搬运熵流，进系统写正、出系统写负；功率题全套带点，总量题全套去点；$\sigma$ 与 $S_{\text{gen}}$ 是同一个物理量，必须满足 $\ge 0$。</li>
+            <li>双边界熵产率问题：先由稳态能量平衡求散热率 $|\dot{Q}|$ 和外壁温度 $T_b$，看清边界紧贴外壳除 $T_b$ 还是扩大到远处环境除 $T_0$；所有温度一律先换开尔文。</li>
+          </ul>
+          <div class="sol-fig-pair">
+            <figure class="sol-fig">
+              <div class="fig-frame">
+                <button type="button" class="fig-trigger" data-title="齿轮箱本体边界与扩大至环境边界的熵产率对比" aria-label="放大查看 齿轮箱本体边界与扩大至环境边界的熵产率对比">
+                  <img src="assets/figures/fig_entropy_boundary/fig_entropy_boundary.svg" width="541" height="219" alt="齿轮箱本体含摩擦熵产 sigma1，贴壁空气层含温差熵产 sigma2；边界 a 只包住本体故除 Tb，扩大边界 b 同时包入空气层故除 T0。">
+                </button>
+              </div>
+              <figcaption>不同系统边界包入的不可逆熵产来源</figcaption>
+            </figure>
+            <figure class="sol-fig">
+              <div class="fig-frame">
+                <button type="button" class="fig-trigger" data-title="稳态系统各传热边界 k 的熵流与轴功零熵流示意" aria-label="放大查看 稳态系统各传热边界 k 的熵流与轴功零熵流示意">
+                  <img src="assets/figures/fig_entropy_k/fig_entropy_k.svg" width="341" height="253" alt="轴功 W 不带熵流，只有处于不同温度 Tk 的传热边界 k 按 Qk/Tk 进出熵流，与系统内部熵产 sigma 平衡。">
+                </button>
+              </div>
+              <figcaption>下标 k 对应不同温度的传热边界表面</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="family-card" id="sum-4">
+        <div class="family-head">
+          <h2 class="family-title">4. Navier–Stokes 方程不可压缩层流精确解</h2>
+          <a class="family-jump" href="topic-04-ns-exact-laminar-flows.html">前往题目 →</a>
+        </div>
+        <div class="question-block">
+          <h3>固定四步砍项法与边界字典</h3>
+          <p>完整四行直角坐标或柱坐标连续性与 Navier–Stokes 方程通常随题附带参考，无需死背。解题统一按四步推进：</p>
+          <ul class="calc-list">
+            <li>第一步砍连续性方程：按平行流动与二维或轴对称条件划掉零速度分量，得出主流速度仅取决于横截面坐标，偏导退化为常导。</li>
+            <li>第二步砍横向动量方程定压强：敞开在空气中的竖直自由液面压强被锁死为 $P = P_{\text{atm}}$，连流向压差也归零；充满流体的封闭间隙若某方向受重力且无自由面，重力被流体静压强 $P = P_0 - \rho g z$ 平衡，该方向不产生流速。</li>
+            <li>第三步砍主流动量方程并连积两次：稳态、零横向速度加连续性结论让左边对流项全死为 $0$。直角坐标 $\dfrac{d^2 u}{dy^2} = K$ 积两次分母出 $2$；柱坐标 $\dfrac{1}{r}\dfrac{d}{dr}\!\left(r\dfrac{du_x}{dr}\right) = K$ 积两次分母出 $4$ 且带一项 $C_1 \ln r$。</li>
+            <li>第四步按三种边界条件字典定 $C_1$ 和 $C_2$：固体壁面无滑移，流体速度等于壁面自身速度，静止壁面为 $0$、平移上板为 $V$；液体贴空气的自由液面写零切应力 $\dfrac{dw}{dx} = 0$；圆管中心轴线 $r = 0$ 不是管壁而是对称最大流速处，直接令 $C_1 = 0$ 消掉发散的 $\ln r$。</li>
+          </ul>
+          <h3>常用衍生公式</h3>
+          <div class="math-block">$$\text{平板单位宽度流量：}\;\frac{\dot{\mathcal{V}}}{b} = \int_0^h u\,dy, \qquad \text{圆管流量：}\;\dot{\mathcal{V}} = \int_0^R u_x(r)\,2\pi r\,dr$$</div>
+          <div class="math-block">$$\text{薄环隙旋转黏度计 } (R_o - R_i \ll R_i)\text{：}\quad \tau = \mu\frac{\omega R_i}{R_o - R_i}, \qquad T_{\text{applied}} = \tau(2\pi R_i L)R_i$$</div>
+          <div class="fig-pair-eq">
+            <figure class="sol-fig">
+              <div class="fig-frame">
+                <button type="button" class="fig-trigger" data-title="竖直平板下落油膜：固壁无滑移与自由液面零切应力" aria-label="放大查看 竖直平板下落油膜示意图">
+                  <img src="assets/figures/t4_ex/t4_ex.svg" width="323" height="256" alt="x=0 固壁速度为零，x=h 自由液面速度梯度为零且压强恒为大气压。">
+                </button>
+              </div>
+              <figcaption>直角坐标边界：x=0 固壁无滑移，x=h 自由液面零切应力</figcaption>
+            </figure>
+            <figure class="sol-fig">
+              <div class="fig-frame">
+                <button type="button" class="fig-trigger" data-title="水平圆管层流：轴线有限对称与管壁无滑移" aria-label="放大查看 水平圆管层流示意图">
+                  <img src="assets/figures/t4_v1/t4_v1.svg" width="429" height="211" alt="r=0 管轴线处流速最大对称用于消去 ln r，r=R 管壁处无滑移速度为零。">
+                </button>
+              </div>
+              <figcaption>柱坐标边界：r=0 轴线对称消 ln r，r=R 管壁无滑移</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="family-card" id="sum-5">
+        <div class="family-head">
+          <h2 class="family-title">5. 套管式换热器：LMTD 法与 $\varepsilon$-NTU 法</h2>
+          <a class="family-jump" href="topic-05-heat-exchangers-lmtd-ntu.html">前往题目 →</a>
+        </div>
+        <div class="question-block">
+          <h3>必记公式</h3>
+          <p>带对数的顺逆流 $\mathrm{NTU}(\varepsilon, c)$ 关系式通常直接给出，自己必须牢记热平衡与下列基础定义，注意区分小写比热容 $c_p$、大写热容率 $C = \dot{m} c_p$ 与小写热容率比 $c = C_{\min} / C_{\max}$：</p>
+          <div class="math-block">$$C_c = \dot{m}_c c_{pc}, \qquad C_h = \dot{m}_h c_{ph}, \qquad \dot{Q} = C_c(T_{co} - T_{ci}) = C_h(T_{hi} - T_{ho})$$</div>
+          <div class="math-block">$$\text{LMTD 法：}\quad \dot{Q} = U A\,\Delta T_{\text{lm}}, \qquad \Delta T_{\text{lm}} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1 / \Delta T_2)}, \qquad A = \pi D L$$</div>
+          <div class="math-block">$$\varepsilon\text{-NTU 法：}\quad C_{\min} = \min(C_c, C_h), \quad c = \frac{C_{\min}}{C_{\max}}, \quad \dot{Q}_{\max} = C_{\min}(T_{hi} - T_{ci}), \quad \varepsilon = \frac{\dot{Q}}{\dot{Q}_{\max}}, \quad \mathrm{NTU} = \frac{UA}{C_{\min}}$$</div>
+          <div class="math-block">$$\text{两个极限特例：}\quad c = 0 \implies \mathrm{NTU} = -\ln(1 - \varepsilon), \qquad c = 1 \text{ 逆流} \implies \mathrm{NTU} = \frac{\varepsilon}{1 - \varepsilon}$$</div>
+          <h3>条件与计算要点</h3>
+          <ul class="calc-list">
+            <li>单位对齐：算面积 $A$ 前必须把 $\dot{Q}$ 由 $\text{kW}$ 换算为 $\text{W}$，或把 $C_{\min}$ 由 $\text{kW/}^\circ\text{C}$ 换算为 $\text{W/}^\circ\text{C}$，与 $U$ 的 $\text{W/(m}^2\text{ }^\circ\text{C)}$ 对齐。</li>
+            <li>精度提醒：当 $c \ll 1$ 时顺流与逆流面积极为接近，中间计算的 $\varepsilon$ 与 $c$ 至少保留四到五位有效数字或直接代分数。</li>
+            <li>反算出口温度：若已知面积 $A$ 和两股进口温度求出口温度，把 $\varepsilon$-NTU 流程倒过来走：先算 $\mathrm{NTU} = UA / C_{\min}$，求 $\varepsilon$，再算 $\dot{Q} = \varepsilon C_{\min}(T_{hi} - T_{ci})$，最后用热平衡解出两出口温度。</li>
+          </ul>
+          <div class="fig-pair-eq">
+            <figure class="sol-fig">
+              <div class="fig-frame">
+                <button type="button" class="fig-trigger" data-title="顺流套管结构与沿程温度曲线" aria-label="放大查看 顺流套管结构与沿程温度曲线">
+                  <img src="assets/figures/fig_hx_parallel/fig_hx_parallel.svg" width="357" height="253" alt="顺流套管冷热同向流动，左端为热进减冷进，右端为热出减冷出，冷出口温度必低于热出口温度。">
+                </button>
+              </div>
+              <figcaption>顺流：左端热进减冷进，右端热出减冷出</figcaption>
+            </figure>
+            <figure class="sol-fig">
+              <div class="fig-frame">
+                <button type="button" class="fig-trigger" data-title="逆流套管结构与沿程温度曲线" aria-label="放大查看 逆流套管结构与沿程温度曲线">
+                  <img src="assets/figures/fig_hx_counter/fig_hx_counter.svg" width="357" height="256" alt="逆流套管冷热反向流动，左端热进减冷出，右端热出减冷进，允许冷出口高于热出口。">
+                </button>
+              </div>
+              <figcaption>逆流：左端热进减冷出，右端热出减冷进</figcaption>
+            </figure>
+          </div>
+          <figure class="sol-fig">
+            <div class="fig-frame">
+              <button type="button" class="fig-trigger" data-title="双机水串联油并联等效能联立流路示意" aria-label="放大查看 双机水串联油并联等效能联立流路示意">
+                <img src="assets/figures/fig_hx_sp/fig_hx_sp.svg" width="501" height="216" alt="水流全量依次经过两台同规格逆流换热器，热油等分两股并联通过后汇合混温，两台效能相等。">
+              </button>
+            </div>
+            <figcaption>多台串并联进阶：同规格两机效能相等，联立求中间水温与出口油温</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <nav class="bottom-pager" aria-label="页面导航">
+      <div></div>
+      <div><a href="index.html">目录</a></div>
+      <div></div>
+    </nav>
+  </main>
+
+  <dialog id="img-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-head">
+      <h2 id="lightbox-title">示意图</h2>
+      <form method="dialog">
+        <button type="submit" class="lightbox-close" aria-label="关闭大图">关闭</button>
+      </form>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" alt="">
+    </div>
+  </dialog>
+</body>
+</html>

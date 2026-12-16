@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="376pt" height="162pt" viewBox="0 0 376 162">
+  <style>text { font-family: Arial, "Microsoft YaHei", sans-serif; }</style>
+  <line x1="126" y1="22" x2="262" y2="22" stroke="#b91c1c" stroke-width="1.4"/>
+  <line x1="194" y1="6" x2="194" y2="22" stroke="#b91c1c" stroke-width="1.4"/>
+  <text x="201" y="15" font-size="8.5" fill="#b91c1c">热油 150°C (等分两股)</text>
+  <line x1="126.0" y1="22.0" x2="126.0" y2="51.5" stroke="#b91c1c" stroke-width="1.4"/>
+  <polygon points="123.7,50.0 126.0,56.0 128.3,50.0" fill="#b91c1c"/>
+  <line x1="262.0" y1="22.0" x2="262.0" y2="51.5" stroke="#b91c1c" stroke-width="1.4"/>
+  <polygon points="259.7,50.0 262.0,56.0 264.3,50.0" fill="#b91c1c"/>
+  <text x="90" y="42" font-size="8" fill="#b91c1c">0.5 <tspan font-style="italic">C</tspan><tspan font-size="6.3" dy="2">o</tspan></text>
+  <text x="268" y="42" font-size="8" fill="#b91c1c">0.5 <tspan font-style="italic">C</tspan><tspan font-size="6.3" dy="2">o</tspan></text>
+
+  <g id="u-hx1" transform="translate(84, 60)">
+    <rect x="0" y="0" width="84" height="46" fill="#dae3f3" stroke="#2f528f" stroke-width="1.4"/>
+    <text x="42" y="20" font-size="9" text-anchor="middle" fill="#111827">逆流换热器 1</text>
+    <text x="9" y="36" font-size="8" fill="#2f528f">面积 <tspan font-style="italic">A</tspan><tspan font-size="6.2" dy="2">s</tspan><tspan dy="-2">，效能 ε</tspan><tspan font-size="6.2" dy="2">s</tspan></text>
+  </g>
+
+  <g id="u-hx2" transform="translate(220, 60)">
+    <rect x="0" y="0" width="84" height="46" fill="#dae3f3" stroke="#2f528f" stroke-width="1.4"/>
+    <text x="42" y="20" font-size="9" text-anchor="middle" fill="#111827">逆流换热器 2</text>
+    <text x="9" y="36" font-size="8" fill="#2f528f">面积 <tspan font-style="italic">A</tspan><tspan font-size="6.2" dy="2">s</tspan><tspan dy="-2">，效能 ε</tspan><tspan font-size="6.2" dy="2">s</tspan></text>
+  </g>
+
+  <line x1="12.0" y1="83.0" x2="75.5" y2="83.0" stroke="#2f528f" stroke-width="1.5"/>
+  <polygon points="74.0,80.7 80.0,83.0 74.0,85.3" fill="#2f528f"/>
+  <text x="10" y="75" font-size="8.5" fill="#2f528f">水 35°C (全量)</text>
+
+  <line x1="172.0" y1="83.0" x2="211.5" y2="83.0" stroke="#2f528f" stroke-width="1.5"/>
+  <polygon points="210.0,80.7 216.0,83.0 210.0,85.3" fill="#2f528f"/>
+  <text x="178" y="75" font-size="8.5" fill="#2f528f"><tspan font-style="italic">T</tspan><tspan font-size="6.3" dy="2">w,mid</tspan></text>
+
+  <line x1="308.0" y1="83.0" x2="361.5" y2="83.0" stroke="#2f528f" stroke-width="1.5"/>
+  <polygon points="360.0,80.7 366.0,83.0 360.0,85.3" fill="#2f528f"/>
+  <text x="314" y="75" font-size="8.5" fill="#2f528f">水 80°C</text>
+
+  <line x1="126.0" y1="110.0" x2="126.0" y2="133.5" stroke="#b91c1c" stroke-width="1.4"/>
+  <polygon points="123.7,132.0 126.0,138.0 128.3,132.0" fill="#b91c1c"/>
+  <line x1="262.0" y1="110.0" x2="262.0" y2="133.5" stroke="#b91c1c" stroke-width="1.4"/>
+  <polygon points="259.7,132.0 262.0,138.0 264.3,132.0" fill="#b91c1c"/>
+  <text x="132" y="127" font-size="8.5" fill="#b91c1c"><tspan font-style="italic">T</tspan><tspan font-size="6.3" dy="2">oe,1</tspan></text>
+  <text x="268" y="127" font-size="8.5" fill="#b91c1c"><tspan font-style="italic">T</tspan><tspan font-size="6.3" dy="2">oe,2</tspan></text>
+  <line x1="126" y1="138" x2="262" y2="138" stroke="#b91c1c" stroke-width="1.4"/>
+  <line x1="194.0" y1="138.0" x2="194.0" y2="153.5" stroke="#b91c1c" stroke-width="1.4"/>
+  <polygon points="191.7,152.0 194.0,158.0 196.3,152.0" fill="#b91c1c"/>
+  <text x="201" y="153" font-size="8.5" fill="#b91c1c">汇合混温 85°C</text>
+</svg>
