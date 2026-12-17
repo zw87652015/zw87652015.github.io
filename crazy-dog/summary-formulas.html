@@ -31,20 +31,27 @@
           <a class="family-jump" href="topic-01-closed-system-energy.html">前往题目 →</a>
         </div>
         <div class="question-block">
-          <h3>必记公式</h3>
-          <div class="math-block">$$Q - W = \Delta U + \Delta KE + \Delta PE, \qquad E_{\text{in}} - E_{\text{out}} = \Delta E_{\text{system}}$$</div>
-          <div class="math-block">$$PV = mRT, \qquad \Delta U = m C_v \Delta T, \qquad \Delta H = m C_p \Delta T, \qquad C_p - C_v = R$$</div>
+          <h3>真正要背的底座公式</h3>
+          <div class="math-block">$$Q - W = \Delta U + \Delta KE + \Delta PE, \qquad W = W_{\text{other}} + W_b, \qquad W_b = \int_1^2 P\,dV$$</div>
+          <div class="math-block">$$PV = mRT, \qquad H = U + PV, \qquad \Delta U = m C_v \Delta T, \qquad \Delta H = m C_p \Delta T, \qquad C_p - C_v = R$$</div>
+          <h3>下面这些不用死背，由底座 1 行现场推出</h3>
           <ul class="calc-list">
-            <li>定容过程：$W_b = 0 \implies Q = \Delta U = m C_v \Delta T$，且理想气体定容压强比满足 $\dfrac{P_2}{P_1} = \dfrac{T_2}{T_1}$。</li>
-            <li>定压过程：$W_b = P(V_2 - V_1) = mR\Delta T \implies Q = \Delta U + W_b = \Delta H = m C_p \Delta T$。</li>
-            <li>理想气体等温过程：温度不变故 $\Delta U = 0$，$Q = W_b = mRT\ln\dfrac{V_2}{V_1} = mRT\ln\dfrac{P_1}{P_2}$。</li>
-            <li>多方过程 $PV^n = \text{const}$ 且 $n \neq 1$：$W_b = \dfrac{P_2 V_2 - P_1 V_1}{1 - n} = \dfrac{mR(T_2 - T_1)}{1 - n}$，再由 $Q = \Delta U + W_b$ 求传热量。</li>
+            <li>定容过程：体积不变 $dV = 0$，故 $W_b = \int P\,dV = 0 \implies Q = \Delta U = m C_v \Delta T$；由 $\dfrac{P_1 V}{T_1} = \dfrac{P_2 V}{T_2}$ 约去 $V$ 即得压强比 $\dfrac{P_2}{P_1} = \dfrac{T_2}{T_1}$。</li>
+            <li>定压过程：$P$ 为常数提到积分外得 $W_b = P\int_1^2 dV = P(V_2 - V_1) = P_2 V_2 - P_1 V_1 = mR\Delta T$；代入第一定律合并 $U + PV = H$ 即得 $Q = (U_2 - U_1) + (P_2 V_2 - P_1 V_1) = H_2 - H_1 = \Delta H = m C_p \Delta T$。</li>
+            <li>理想气体等温过程：温度恒定故 $\Delta U = m C_v \Delta T = 0$；由状态方程把 $P = \dfrac{mRT}{V}$ 代入边界功积分，将常数 $mRT$ 提到积分外：
+              <div class="math-block">$$Q = W_b = \int_{V_1}^{V_2} \frac{mRT}{V}\,dV = mRT\ln\frac{V_2}{V_1} = mRT\ln\frac{P_1}{P_2}$$</div>
+              最后一步由等温条件 $P_1 V_1 = P_2 V_2 \implies \dfrac{V_2}{V_1} = \dfrac{P_1}{P_2}$ 替换得到。
+            </li>
+            <li>多方过程 $PV^n = C$ 且 $n \neq 1$：把 $P = C V^{-n}$ 代入积分，积完再把两端的常数 $C$ 分别换回 $P_2 V_2^n$ 与 $P_1 V_1^n$：
+              <div class="math-block">$$W_b = \int_{V_1}^{V_2} C V^{-n}\,dV = \left[\frac{C V^{1-n}}{1 - n}\right]_{V_1}^{V_2} = \frac{P_2 V_2 - P_1 V_1}{1 - n} = \frac{mR(T_2 - T_1)}{1 - n}$$</div>
+              随后另算 $\Delta U = m C_v \Delta T$，再由 $Q = \Delta U + W_b$ 得传热量。
+            </li>
           </ul>
           <h3>条件与单位要点</h3>
           <ul class="calc-list">
-            <li>符号规矩：系统吸热 $Q \gt 0$、放热 $Q \lt 0$；系统对外做功 $W \gt 0$、外界对系统输入功 $W \lt 0$。怕搞混时直接列进出账 $E_{\text{in}} - E_{\text{out}} = \Delta E$。</li>
-            <li>单位千倍坑：动能 $\frac{1}{2}m\mathcal{V}^2$ 算出来是 $\text{J}$，比热容给的是 $\text{kJ/(kg K)}$，写进同一个等号前必须统一成 $\text{J}$ 或 $\text{kJ}$。</li>
-            <li>绝对温度：算温差 $\Delta T$ 时摄氏度与开尔文等价；只要公式里单独出现 $T$，如 $PV = mRT$、等温功、定容压强比，必须加 $273.15$ 换算为 $\text{K}$。</li>
+            <li>符号规矩：系统吸热 $Q \gt 0$、放热 $Q \lt 0$；系统对外做功 $W \gt 0$、外界输入功 $W \lt 0$。怕搞反时直接用进出账 $E_{\text{in}} - E_{\text{out}} = \Delta E_{\text{system}}$。</li>
+            <li>单位千倍坑：动能 $\frac{1}{2}m\mathcal{V}^2$ 算出来是 $\text{J}$，比热容给的是 $\text{kJ/(kg K)}$，放进同一等式前必须统一乘除 $1000$。</li>
+            <li>绝对温度：算温差 $\Delta T$ 时摄氏度与开尔文等价；只要式子里单独出现 $T$，如 $PV = mRT$、等温功、定容压强比，必须加 $273.15$ 换成 $\text{K}$。</li>
           </ul>
         </div>
       </article>
@@ -55,15 +62,19 @@
           <a class="family-jump" href="topic-02-open-system-control-volume.html">前往题目 →</a>
         </div>
         <div class="question-block">
-          <h3>必记公式</h3>
+          <h3>真正要背的底座公式</h3>
           <div class="math-block">$$\dot{m} = \rho \dot{\mathcal{V}} = \rho A \mathcal{V}, \qquad A = \frac{\pi D^2}{4}$$</div>
-          <div class="math-block">$$\dot{Q} - \dot{W} = \dot{m}\left[C_p(T_2 - T_1) + \frac{\mathcal{V}_2^2 - \mathcal{V}_1^2}{2} + g(z_2 - z_1)\right]$$</div>
-          <div class="math-block">$$\text{绝热间壁式换热器：}\quad \dot{m}_h C_{p,h}(T_{h1} - T_{h2}) = \dot{m}_c C_{p,c}(T_{c2} - T_{c1})$$</div>
+          <div class="math-block">$$\dot{Q} - \dot{W} = \dot{m}\left[(h_2 - h_1) + \frac{\mathcal{V}_2^2 - \mathcal{V}_1^2}{2} + g(z_2 - z_1)\right], \qquad h_2 - h_1 = C_p(T_2 - T_1)$$</div>
+          <h3>常见场景怎么从底座直接退化</h3>
+          <ul class="calc-list">
+            <li>风冷机箱算体积流量与风道直径：由稳态电功换焓升 $\dot{W}_{\text{e,in}} = \dot{m} C_p (T_2 - T_1)$ 解出 $\dot{m}$；再由理想气体状态方程 $PV = mRT \implies \rho_2 = \dfrac{P_2}{R T_2}$ 得出口体积流量 $\dot{\mathcal{V}}_2 = \dfrac{\dot{m}}{\rho_2}$；最后由 $\dot{\mathcal{V}}_2 = \dfrac{\pi D^2}{4}\mathcal{V}_2$ 反解 $D = \sqrt{\dfrac{4\dot{\mathcal{V}}_2}{\pi \mathcal{V}_2}}$。</li>
+            <li>绝热间壁式换热器流量比：对外绝热 $\dot{Q} = 0$、无轴功 $\dot{W} = 0$、忽略动能势能，多股稳态能量进出平衡 $\dot{m}_h h_{h1} + \dot{m}_c h_{c1} = \dot{m}_h h_{h2} + \dot{m}_c h_{c2}$，移项代入 $\Delta h = C_p\Delta T$ 即得 $\dot{m}_h C_{p,h}(T_{h1} - T_{h2}) = \dot{m}_c C_{p,c}(T_{c2} - T_{c1})$。</li>
+            <li>水平绝热高速喷管：$\dot{Q} = 0$、$\dot{W} = 0$、$\Delta z = 0$，稳态方程两边约去 $\dot{m}$ 直接退化为 $C_p(T_2 - T_1) + \dfrac{\mathcal{V}_2^2 - \mathcal{V}_1^2}{2000} = 0$，其中分母多出的 $1000$ 用来把 $\text{J/kg}$ 换算为 $\text{kJ/kg}$。</li>
+          </ul>
           <h3>条件与单位要点</h3>
           <ul class="calc-list">
-            <li>稳态流动自带流动功 $Pv$ 与内能 $u$ 合并为比焓 $h = u + Pv$，理想气体算焓变永远配定压比热容 $C_p$。</li>
-            <li>风冷机箱求风扇出口体积流量 $\dot{\mathcal{V}}_2 = \dot{m} / \rho_2$ 时，出口密度 $\rho_2 = \dfrac{P_2}{R T_2}$ 必须代出口绝对温度 $T_2$；进出口均直通大气，压强均取环境大气压。</li>
-            <li>高速喷管比动能项 $\dfrac{\mathcal{V}_2^2 - \mathcal{V}_1^2}{2}$ 单位是 $\text{J/kg}$，与 $\text{kJ/kg}$ 的比焓合并前必须除以 $1000$，即写成 $\dfrac{\mathcal{V}_2^2 - \mathcal{V}_1^2}{2000}$。</li>
+            <li>流体进出控制体自带流动功 $Pv$ 与内能 $u$ 合并成比焓 $h = u + Pv$，所以稳态流动算理想气体温变永远配定压比热容 $C_p$。</li>
+            <li>求风扇出口体积流量时，出口密度 $\rho_2 = \dfrac{P_2}{R T_2}$ 必须代出口绝对温度 $T_2$；进出口均直通大气，压强均取环境大气压。</li>
           </ul>
         </div>
       </article>
@@ -74,16 +85,23 @@
           <a class="family-jump" href="topic-03-second-law-entropy.html">前往题目 →</a>
         </div>
         <div class="question-block">
-          <h3>必记公式</h3>
-          <p>热机效率、制冷系数、热泵供热系数的记忆逻辑永远是收益除以代价：先把功 $W$ 写成热量差 $Q_H - Q_L$，到了可逆卡诺极限时直接把每个 $Q$ 原地换成对应绝对温度 $T$：</p>
-          <div class="math-block">$$\eta = \frac{W}{Q_H} \le 1 - \frac{T_L}{T_H}, \qquad \mathrm{COP}_R = \frac{Q_L}{W_{\text{in}}} \le \frac{T_L}{T_H - T_L}, \qquad \mathrm{COP}_{HP} = \frac{Q_H}{W_{\text{in}}} \le \frac{T_H}{T_H - T_L}$$</div>
-          <div class="math-block">$$\text{内部可逆卡诺循环：}\quad \frac{\dot{Q}_L}{\dot{Q}_H} = \frac{T_L^*}{T_H^*}, \qquad \text{稳态封闭系统熵平衡：}\quad 0 = \sum_k \frac{\dot{Q}_k}{T_k} + \dot{\sigma}$$</div>
-          <div class="math-block">$$\text{理想气体微分熵变：}\quad T\,ds = du + P\,dv, \qquad T\,ds = dh - v\,dP$$</div>
-          <h3>条件与解题抓手</h3>
+          <h3>真正要背的底座公式</h3>
+          <div class="math-block">$$W = Q_H - Q_L, \qquad \eta = \frac{W}{Q_H}, \qquad \mathrm{COP}_R = \frac{Q_L}{W_{\text{in}}}, \qquad \mathrm{COP}_{HP} = \frac{Q_H}{W_{\text{in}}}$$</div>
+          <div class="math-block">$$\text{可逆卡诺等号：}\;\frac{\dot{Q}_L}{\dot{Q}_H} = \frac{T_L^*}{T_H^*}, \qquad \text{稳态封闭熵平衡：}\;0 = \sum_k \frac{\dot{Q}_k}{T_k} + \dot{\sigma}, \qquad \dot{\sigma} \ge 0$$</div>
+          <div class="math-block">$$\text{热力学基本微分式：}\quad T\,ds = du + P\,dv, \qquad T\,ds = dh - v\,dP$$</div>
+          <h3>下面这些不用死背，由底座 1 到 2 行现场推出</h3>
           <ul class="calc-list">
-            <li>有限温差卡诺热机最大功率证明：设 $x = T_L^* / T_H^*$，用内部可逆比例 $\dot{Q}_L / \dot{Q}_H = x$ 解出 $T_H^*(x)$，塞入目标功率 $\dot{W} = (1 - x)\dot{Q}_H$ 消去多余未知数 $T_H^*$，再对唯一变量 $x$ 求导令其为零。</li>
-            <li>熵平衡符号与记号：做功不携带熵，仅传热面 $k$ 按 $\dot{Q}_k / T_k$ 搬运熵流，进系统写正、出系统写负；功率题全套带点，总量题全套去点；$\sigma$ 与 $S_{\text{gen}}$ 是同一个物理量，必须满足 $\ge 0$。</li>
-            <li>双边界熵产率问题：先由稳态能量平衡求散热率 $|\dot{Q}|$ 和外壁温度 $T_b$，看清边界紧贴外壳除 $T_b$ 还是扩大到远处环境除 $T_0$；所有温度一律先换开尔文。</li>
+            <li>三个卡诺上限公式：记住性能指标永远是收益除以代价，先把定义式里的功 $W$ 写成热量差 $Q_H - Q_L$，到了可逆卡诺极限时按 $\dfrac{Q_L}{Q_H} = \dfrac{T_L}{T_H}$ 直接把式子里每个 $Q$ 原地换成对应绝对温度 $T$：
+              <div class="math-block">$$\eta = \frac{Q_H - Q_L}{Q_H} \le 1 - \frac{T_L}{T_H}, \qquad \mathrm{COP}_R = \frac{Q_L}{Q_H - Q_L} \le \frac{T_L}{T_H - T_L}, \qquad \mathrm{COP}_{HP} = \frac{Q_H}{Q_H - Q_L} \le \frac{T_H}{T_H - T_L}$$</div>
+            </li>
+            <li>理想气体两个熵变对数公式与等价互推：把 $T\,ds = du + P\,dv$ 两边同除以 $T$，代入 $du = C_v\,dT$ 与 $P/T = R/v$，积分即得 $s_2 - s_1 = C_v\ln\dfrac{T_2}{T_1} + R\ln\dfrac{v_2}{v_1}$；再用理想气体状态方程 $\dfrac{P_1 v_1}{T_1} = \dfrac{P_2 v_2}{T_2}$ 取对数得 $\ln\dfrac{v_2}{v_1} = \ln\dfrac{T_2}{T_1} - \ln\dfrac{P_2}{P_1}$，代回并利用 $C_v + R = C_p$ 合并同类项，立刻化为 $s_2 - s_1 = C_p\ln\dfrac{T_2}{T_1} - R\ln\dfrac{P_2}{P_1}$。</li>
+            <li>有限温差卡诺热机最大功率推导主线：目标输出功率 $\dot{W} = (1 - x)(hA)_H(T_H - T_H^*)$ 中同时含 $x = T_L^* / T_H^*$ 与 $T_H^*$ 两个未知数，先用内部可逆比例 $\dfrac{\dot{Q}_L}{\dot{Q}_H} = x$ 解出 $T_H^*(x)$，塞回 $\dot{W}$ 消去 $T_H^*$ 化为单变量函数 $\dot{W}(x)$，再求导 $\dfrac{d\dot{W}}{dx} = 0$ 即得 $x = (T_L / T_H)^{1/2}$。</li>
+            <li>稳态单外表面熵产率：对无流体进出的稳态部件列 $0 = \dfrac{\dot{Q}}{T_{\text{边界}}} + \dot{\sigma}$，因对外散热 $\dot{Q} \lt 0$，移项直接得 $\dot{\sigma} = \dfrac{|\dot{Q}|}{T_{\text{边界}}}$。先由稳态能量平衡求散热 $|\dot{Q}|$ 和外壁温 $T_b$，系统只框外壳时分母代 $T_b$，扩大到远处环境时分母代 $T_0$。</li>
+          </ul>
+          <h3>符号与温度提醒</h3>
+          <ul class="calc-list">
+            <li>功不携带熵，仅传热面 $k$ 按 $\dot{Q}_k / T_k$ 搬运熵流，进系统写正、出系统写负；功率题全套带点，总量题全套去点；$\sigma$ 与 $S_{\text{gen}}$ 是同一个量。</li>
+            <li>第二定律与熵相关公式里出现的所有温度一律先加 $273.15$ 换算为开尔文 $\text{K}$。</li>
           </ul>
           <div class="sol-fig-pair">
             <figure class="sol-fig">
@@ -112,17 +130,26 @@
           <a class="family-jump" href="topic-04-ns-exact-laminar-flows.html">前往题目 →</a>
         </div>
         <div class="question-block">
-          <h3>固定四步砍项法与边界字典</h3>
-          <p>完整四行直角坐标或柱坐标连续性与 Navier–Stokes 方程通常随题附带参考，无需死背。解题统一按四步推进：</p>
+          <h3>真正要背的底座：三条边界条件字典与牛顿切应力</h3>
+          <p>完整四行直角坐标或柱坐标连续性与 Navier–Stokes 方程通常随题附带参考，无需死背。真正要记住的只有牛顿切应力 $\tau = \mu \dfrac{du}{dy}$ 以及三条物理边界条件：</p>
+          <ul class="calc-list">
+            <li>固体壁面无滑移：紧贴固壁处流体速度等于壁面自身速度，静止固壁为 $0$，平移上板为 $V$。</li>
+            <li>液体贴空气的自由液面：忽略空气黏性拖拽，切应力为零 $\tau = \mu\dfrac{dw}{dx} = 0 \implies \dfrac{dw}{dx} = 0$。</li>
+            <li>圆管中心轴线 $r = 0$：此处是管心不是管壁，流速有限且对称 $\dfrac{du_x}{dr}\Big|_{r=0} = 0$，直接令发散项 $\ln r$ 的系数 $C_1 = 0$。</li>
+          </ul>
+          <h3>固定四步砍项与关键积分推导过程</h3>
           <ul class="calc-list">
             <li>第一步砍连续性方程：按平行流动与二维或轴对称条件划掉零速度分量，得出主流速度仅取决于横截面坐标，偏导退化为常导。</li>
-            <li>第二步砍横向动量方程定压强：敞开在空气中的竖直自由液面压强被锁死为 $P = P_{\text{atm}}$，连流向压差也归零；充满流体的封闭间隙若某方向受重力且无自由面，重力被流体静压强 $P = P_0 - \rho g z$ 平衡，该方向不产生流速。</li>
-            <li>第三步砍主流动量方程并连积两次：稳态、零横向速度加连续性结论让左边对流项全死为 $0$。直角坐标 $\dfrac{d^2 u}{dy^2} = K$ 积两次分母出 $2$；柱坐标 $\dfrac{1}{r}\dfrac{d}{dr}\!\left(r\dfrac{du_x}{dr}\right) = K$ 积两次分母出 $4$ 且带一项 $C_1 \ln r$。</li>
-            <li>第四步按三种边界条件字典定 $C_1$ 和 $C_2$：固体壁面无滑移，流体速度等于壁面自身速度，静止壁面为 $0$、平移上板为 $V$；液体贴空气的自由液面写零切应力 $\dfrac{dw}{dx} = 0$；圆管中心轴线 $r = 0$ 不是管壁而是对称最大流速处，直接令 $C_1 = 0$ 消掉发散的 $\ln r$。</li>
+            <li>第二步砍横向动量方程定压强：敞开在空气中的自由液面憋不出静压强梯度，整层液膜压强恒为 $P = P_{\text{atm}}$ 且流向压差为零；封闭间隙里若某方向受重力且无自由面，该方向动量方程给出流体静压强 $P = P_0 - \rho g z$ 平衡重力，不产生该方向流速。</li>
+            <li>第三步砍主流动量方程并连积两次：稳态、零横向速度加连续性结论让左边对流项全死为 $0$。注意两种坐标系的积分过程差别：
+              <div class="math-block">$$\text{直角坐标：}\;\frac{d^2 u}{dy^2} = K \xrightarrow{\text{积一次}} \frac{du}{dy} = Ky + C_1 \xrightarrow{\text{再积一次}} u(y) = \frac{1}{2}Ky^2 + C_1 y + C_2$$</div>
+              <div class="math-block">$$\text{柱坐标：}\;\frac{1}{r}\frac{d}{dr}\!\left(r\frac{du_x}{dr}\right) = K \xrightarrow{\times r\text{ 积一次}} r\frac{du_x}{dr} = \frac{1}{2}Kr^2 + C_1 \xrightarrow{\div r\text{ 再积一次}} u_x(r) = \frac{1}{4}Kr^2 + C_1\ln r + C_2$$</div>
+            </li>
+            <li>第四步代两条边界条件定 $C_1$ 和 $C_2$，随后可现场积分得体积流量与平均流速：平板单位宽度微元为 $dy$，积 $\int_0^h u\,dy$；圆管微元是同心圆环 $2\pi r\,dr$，把 $u_x(r) = u_{\max}\left(1 - \dfrac{r^2}{R^2}\right)$ 代入 $\dot{\mathcal{V}} = \int_0^R u_x(r)\,2\pi r\,dr = 2\pi u_{\max}\left[\dfrac{r^2}{2} - \dfrac{r^4}{4R^2}\right]_0^R = \dfrac{1}{2}\pi R^2 u_{\max}$，除以截面积 $\pi R^2$ 即证 $V_{\text{avg}} = \dfrac{1}{2}u_{\max}$。</li>
+            <li>薄环隙旋转黏度计公式由平行板纯剪切直接推来：当 $R_o - R_i \ll R_i$ 时把环形薄层展开成板距 $h = R_o - R_i$、上板速度 $V = \omega R_i$ 的平行平板流，切应力 $\tau = \mu\dfrac{V}{h} = \mu\dfrac{\omega R_i}{R_o - R_i}$，再按扭矩等于切应力乘内筒侧面积再乘力臂写出：
+              <div class="math-block">$$T_{\text{applied}} = \tau(2\pi R_i L)R_i = \frac{2\pi\mu\omega R_i^3 L}{R_o - R_i} \implies \mu = \frac{T_{\text{applied}}(R_o - R_i)}{2\pi\omega R_i^3 L}$$</div>
+            </li>
           </ul>
-          <h3>常用衍生公式</h3>
-          <div class="math-block">$$\text{平板单位宽度流量：}\;\frac{\dot{\mathcal{V}}}{b} = \int_0^h u\,dy, \qquad \text{圆管流量：}\;\dot{\mathcal{V}} = \int_0^R u_x(r)\,2\pi r\,dr$$</div>
-          <div class="math-block">$$\text{薄环隙旋转黏度计 } (R_o - R_i \ll R_i)\text{：}\quad \tau = \mu\frac{\omega R_i}{R_o - R_i}, \qquad T_{\text{applied}} = \tau(2\pi R_i L)R_i$$</div>
           <div class="fig-pair-eq">
             <figure class="sol-fig">
               <div class="fig-frame">
@@ -150,17 +177,27 @@
           <a class="family-jump" href="topic-05-heat-exchangers-lmtd-ntu.html">前往题目 →</a>
         </div>
         <div class="question-block">
-          <h3>必记公式</h3>
-          <p>带对数的顺逆流 $\mathrm{NTU}(\varepsilon, c)$ 关系式通常直接给出，自己必须牢记热平衡与下列基础定义，注意区分小写比热容 $c_p$、大写热容率 $C = \dot{m} c_p$ 与小写热容率比 $c = C_{\min} / C_{\max}$：</p>
+          <h3>真正要背的底座公式</h3>
+          <p>带对数的顺逆流 $\mathrm{NTU}(\varepsilon, c)$ 关系式通常直接给出，自己必须牢记热平衡与下列定义，注意区分小写比热容 $c_p$、大写热容率 $C = \dot{m} c_p$ 与小写热容率比 $c = C_{\min} / C_{\max}$：</p>
           <div class="math-block">$$C_c = \dot{m}_c c_{pc}, \qquad C_h = \dot{m}_h c_{ph}, \qquad \dot{Q} = C_c(T_{co} - T_{ci}) = C_h(T_{hi} - T_{ho})$$</div>
           <div class="math-block">$$\text{LMTD 法：}\quad \dot{Q} = U A\,\Delta T_{\text{lm}}, \qquad \Delta T_{\text{lm}} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1 / \Delta T_2)}, \qquad A = \pi D L$$</div>
           <div class="math-block">$$\varepsilon\text{-NTU 法：}\quad C_{\min} = \min(C_c, C_h), \quad c = \frac{C_{\min}}{C_{\max}}, \quad \dot{Q}_{\max} = C_{\min}(T_{hi} - T_{ci}), \quad \varepsilon = \frac{\dot{Q}}{\dot{Q}_{\max}}, \quad \mathrm{NTU} = \frac{UA}{C_{\min}}$$</div>
-          <div class="math-block">$$\text{两个极限特例：}\quad c = 0 \implies \mathrm{NTU} = -\ln(1 - \varepsilon), \qquad c = 1 \text{ 逆流} \implies \mathrm{NTU} = \frac{\varepsilon}{1 - \varepsilon}$$</div>
-          <h3>条件与计算要点</h3>
+          <h3>下面这些不用死背，由题给公式现场推出</h3>
+          <ul class="calc-list">
+            <li>效能约简：当已知进出口温差的那股流体正好就是 $C_{\min}$ 时，上下约去 $C_{\min}$，效能直接等于该流体实际温变除以全场进口最大温差：$\varepsilon = \dfrac{C_{\min}\Delta T_{\min}}{C_{\min}(T_{hi} - T_{ci})} = \dfrac{\Delta T_{\min}}{T_{hi} - T_{ci}}$。</li>
+            <li>相变极限 $c = 0$：一侧沸腾或凝结时温度恒定，等效 $C_{\max} \to \infty$ 故 $c = 0$。直接把 $c = 0$ 代入题给逆流式 $\mathrm{NTU} = \dfrac{1}{c - 1}\ln\!\left(\dfrac{\varepsilon - 1}{\varepsilon c - 1}\right)$ 得：
+              <div class="math-block">$$\mathrm{NTU}\big|_{c=0} = \frac{1}{-1}\ln\!\left(\frac{\varepsilon - 1}{-1}\right) = -\ln(1 - \varepsilon) \iff \varepsilon = 1 - e^{-\mathrm{NTU}}$$</div>
+            </li>
+            <li>等热容逆流极限 $c \to 1$：代入题给逆流式出现 $0 / 0$ 未定式，固定 $\varepsilon$ 对分子分母关于 $c$ 用洛必达法则求导：
+              <div class="math-block">$$\lim_{c \to 1}\frac{\ln(1 - \varepsilon) - \ln(1 - \varepsilon c)}{c - 1} = \lim_{c \to 1}\frac{\varepsilon / (1 - \varepsilon c)}{1} = \frac{\varepsilon}{1 - \varepsilon} \iff \varepsilon = \frac{\mathrm{NTU}}{1 + \mathrm{NTU}}$$</div>
+              同时冷热温变幅度相同使左右两端温差处处相等 $\Delta T_1 = \Delta T_2$，对数平均温差直接退化为 $\Delta T_{\text{lm}} = \Delta T_1$。
+            </li>
+            <li>已知面积求出口温度的反算路线：将 $\varepsilon$-NTU 流程倒过来走，先算 $\mathrm{NTU} = UA / C_{\min}$，代入题给关系求 $\varepsilon$，再算 $\dot{Q} = \varepsilon C_{\min}(T_{hi} - T_{ci})$，最后由热平衡解出两出口温度。</li>
+          </ul>
+          <h3>单位与精度要点</h3>
           <ul class="calc-list">
             <li>单位对齐：算面积 $A$ 前必须把 $\dot{Q}$ 由 $\text{kW}$ 换算为 $\text{W}$，或把 $C_{\min}$ 由 $\text{kW/}^\circ\text{C}$ 换算为 $\text{W/}^\circ\text{C}$，与 $U$ 的 $\text{W/(m}^2\text{ }^\circ\text{C)}$ 对齐。</li>
             <li>精度提醒：当 $c \ll 1$ 时顺流与逆流面积极为接近，中间计算的 $\varepsilon$ 与 $c$ 至少保留四到五位有效数字或直接代分数。</li>
-            <li>反算出口温度：若已知面积 $A$ 和两股进口温度求出口温度，把 $\varepsilon$-NTU 流程倒过来走：先算 $\mathrm{NTU} = UA / C_{\min}$，求 $\varepsilon$，再算 $\dot{Q} = \varepsilon C_{\min}(T_{hi} - T_{ci})$，最后用热平衡解出两出口温度。</li>
           </ul>
           <div class="fig-pair-eq">
             <figure class="sol-fig">
